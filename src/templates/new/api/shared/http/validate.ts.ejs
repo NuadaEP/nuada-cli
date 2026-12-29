@@ -1,0 +1,45 @@
+import type { NextFunction, Request, RequestHandler, Response } from 'express';
+import type { z } from 'zod';
+
+function sendValidationError(response: Response, error: z.ZodError): void {
+  response.status(400).json({
+    message: 'Validation failed',
+    issues: error.flatten(),
+  });
+}
+
+export function validateBody<T extends z.ZodType>(schema: T): RequestHandler {
+  return (request: Request, response: Response, next: NextFunction): void => {
+    const parsed = schema.safeParse(request.body);
+    if (!parsed.success) {
+      sendValidationError(response, parsed.error);
+      return;
+    }
+    request.body = parsed.data;
+    next();
+  };
+}
+
+export function validateQuery<T extends z.ZodType>(schema: T): RequestHandler {
+  return (request: Request, response: Response, next: NextFunction): void => {
+    const parsed = schema.safeParse(request.query);
+    if (!parsed.success) {
+      sendValidationError(response, parsed.error);
+      return;
+    }
+    request.query = parsed.data as Request['query'];
+    next();
+  };
+}
+
+export function validateParams<T extends z.ZodType>(schema: T): RequestHandler {
+  return (request: Request, response: Response, next: NextFunction): void => {
+    const parsed = schema.safeParse(request.params);
+    if (!parsed.success) {
+      sendValidationError(response, parsed.error);
+      return;
+    }
+    request.params = parsed.data as Request['params'];
+    next();
+  };
+}

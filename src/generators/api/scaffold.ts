@@ -2,6 +2,7 @@ import { type FieldSpec } from '../../parsers/fields';
 import { fail, ok, type Processor } from '../../shared/domain';
 import { generateController } from './controller';
 import { generateModel } from './model';
+import { generatePresentationValidator } from './presentation-validator';
 import { generateValidator } from './validator';
 import { buildApiProps } from './props';
 import { loadProject, requireApi } from './project';
@@ -47,6 +48,16 @@ export async function generateScaffold(input: {
     return validator;
   }
 
+  const presentationValidator = await generatePresentationValidator({
+    context: input.context,
+    name: input.name,
+    fields: input.fields,
+    cwd: input.cwd,
+  });
+  if (!presentationValidator.success) {
+    return presentationValidator;
+  }
+
   const { root, config } = project.data.data;
   const { names, props } = buildApiProps(
     config,
@@ -58,6 +69,7 @@ export async function generateScaffold(input: {
     ...(model.data.data?.files ?? []),
     ...(controller.data.data?.files ?? []),
     ...(validator.data.data?.files ?? []),
+    ...(presentationValidator.data.data?.files ?? []),
   ];
 
   if (config.apps.web) {

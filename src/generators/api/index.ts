@@ -7,3 +7,4 @@ export * from './multer';
 export * from './names';
 export * from './scaffold';
 export * from './validator';
+export * from './presentation-validator';

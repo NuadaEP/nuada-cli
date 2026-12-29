@@ -40,7 +40,7 @@ const COMMAND_HELP: Record<string, string[]> = {
   'make:scaffold': [
     'Usage: nuada make:scaffold <context> <name> <field:type> [...]',
     '',
-    'Generate a full context module with model, API, and optional pages.',
+    'Generate a full context module with model, Zod HTTP validators, SDK schema, API, and optional pages.',
   ],
   'make:validator': [
     'Usage: nuada make:validator <name> <field:type> [...]',

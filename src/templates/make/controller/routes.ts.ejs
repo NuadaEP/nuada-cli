@@ -1,14 +1,28 @@
 import { Router } from 'express';
 import { container } from 'tsyringe';
 
+import { validateBody, validateQuery } from '../../../../shared/http/validate';
+
 import { <%- props.pascal %>Controller } from './<%- props.kebab %>.controller';
+import {
+  create<%- props.pascal %>BodySchema,
+  list<%- props.pluralPascal %>QuerySchema,
+} from './validators/<%- props.kebab %>.validator';
 
 export const <%- props.camel %>Routes: Router = Router();
 
-<%- props.camel %>Routes.get('/<%- props.pluralKebab %>', (request, response) => {
-  void container.resolve(<%- props.pascal %>Controller).index(request, response);
-});
+<%- props.camel %>Routes.get(
+  '/<%- props.pluralKebab %>',
+  validateQuery(list<%- props.pluralPascal %>QuerySchema),
+  (request, response) => {
+    void container.resolve(<%- props.pascal %>Controller).index(request, response);
+  },
+);
 
-<%- props.camel %>Routes.post('/<%- props.pluralKebab %>', (request, response) => {
-  void container.resolve(<%- props.pascal %>Controller).store(request, response);
-});
+<%- props.camel %>Routes.post(
+  '/<%- props.pluralKebab %>',
+  validateBody(create<%- props.pascal %>BodySchema),
+  (request, response) => {
+    void container.resolve(<%- props.pascal %>Controller).store(request, response);
+  },
+);

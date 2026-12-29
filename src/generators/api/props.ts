@@ -34,6 +34,7 @@ export interface ApiGeneratorProps extends TemplateProps {
   entityImportFromResolverTest: string;
   entityImportFromUsecaseTest: string;
   entityImportFromRepositoryTest: string;
+  presentationValidatorImportFromTest: string;
   mapperImportFromTest: string;
   repositoryImportFromTest: string;
   usecaseImportFromTest: string;
@@ -73,6 +74,8 @@ export function buildApiProps(
   const usecaseTest = `${names.testDir}/application/usecases/list-${names.pluralKebab}.usecase.test.ts`;
   const controllerTest = `${names.testDir}/infra/presentation/${names.kebab}.controller.test.ts`;
   const resolverTest = `${names.testDir}/infra/presentation/${names.kebab}.resolver.test.ts`;
+  const presentationValidatorPath = `${names.sourceDir}/infra/presentation/validators/${names.kebab}.validator.ts`;
+  const presentationValidatorTest = `${names.testDir}/infra/presentation/validators/${names.kebab}.validator.test.ts`;
 
   const props: ApiGeneratorProps = {
     ...base,
@@ -105,6 +108,10 @@ export function buildApiProps(
     entityImportFromResolverTest: relativeImport(resolverTest, entityPath),
     entityImportFromUsecaseTest: relativeImport(usecaseTest, entityPath),
     entityImportFromRepositoryTest: relativeImport(repositoryTest, entityPath),
+    presentationValidatorImportFromTest: relativeImport(
+      presentationValidatorTest,
+      presentationValidatorPath,
+    ),
     mapperImportFromTest: relativeImport(mapperTest, mapperPath),
     repositoryImportFromTest: relativeImport(repositoryTest, repositoryPath),
     usecaseImportFromTest: relativeImport(usecaseTest, usecasePath),

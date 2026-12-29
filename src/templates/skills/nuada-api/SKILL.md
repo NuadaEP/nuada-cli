@@ -21,7 +21,7 @@ Requires `apps/api` in `nuada.config.json`. Map the request to a command. Then e
 
 ## After the command
 
-Check `apps/api/src/context/<context>/`, parallel tests in `apps/api/test/context/<context>/`, and SDK validators in `packages/sdk`.
+Check `apps/api/src/context/<context>/`, HTTP Zod validators in `infra/presentation/validators/`, parallel tests in `apps/api/test/context/<context>/`, and SDK schemas in `packages/sdk`.
 
 ## Do not
 

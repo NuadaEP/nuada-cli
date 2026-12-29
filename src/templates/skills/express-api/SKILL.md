@@ -29,6 +29,8 @@ Use `types-ddd` `Result` (`Ok`, `Fail`, `isOk`, `isFail`, `value`, `error`) in d
 
 Repository ports extend `BaseRepository<TEntity>` in `apps/api/src/shared/domain/base.repository.ts` (`list`, `findById`, `save` as upsert, `destroy`). Prisma adapters use `upsert` for `save`.
 
+HTTP payloads are validated with Zod in `infra/presentation/validators/` and `validateBody` / `validateQuery` / `validateParams` from `apps/api/src/shared/http/validate.ts` on Express routes. SDK packages mirror DTO schemas for clients.
+
 ## Auth
 
 `@Public()` marks a public endpoint. Without it the endpoint is private. JWT is the default.

@@ -142,6 +142,23 @@ describe('api make commands', () => {
     expect(fs.readFileSync(path.join(root, 'apps/api/src/app.ts'), 'utf8')).toContain(
       'invoiceRoutes',
     );
+    expect(
+      fs.existsSync(
+        path.join(
+          root,
+          'apps/api/src/context/billing/infra/presentation/validators/invoice.validator.ts',
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      fs.readFileSync(
+        path.join(
+          root,
+          'apps/api/src/context/billing/infra/presentation/invoice.routes.ts',
+        ),
+        'utf8',
+      ),
+    ).toContain('validateBody(createInvoiceBodySchema)');
 
     expect(
       run(['make:validator', 'invoice', 'amount:number', 'paid:boolean'], root).status,
@@ -205,6 +222,33 @@ describe('api make commands', () => {
     expect(
       fs.readFileSync(path.join(root, 'apps/api/src/shared/http/upload.ts'), 'utf8'),
     ).toContain('const allowed: string[] = [];');
+  });
+
+  it('generates a rest scaffold with zod HTTP validators', () => {
+    const root = createProject('rest');
+    const result = run(
+      ['make:scaffold', 'catalog', 'product', 'title:string', 'price:number'],
+      root,
+    );
+    expect(result.status).toBe(0);
+    expect(
+      fs.existsSync(
+        path.join(
+          root,
+          'apps/api/src/context/catalog/infra/presentation/validators/product.validator.ts',
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      fs.readFileSync(
+        path.join(
+          root,
+          'apps/api/src/context/catalog/infra/presentation/product.routes.ts',
+        ),
+        'utf8',
+      ),
+    ).toContain('validateBody(createProductBodySchema)');
+    expect(fs.existsSync(path.join(root, 'packages/sdk/src/product.ts'))).toBe(true);
   });
 
   it('generates a graphql scaffold with resolver wiring', () => {

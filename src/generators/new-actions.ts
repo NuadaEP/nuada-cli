@@ -169,6 +169,11 @@ function apiActions(props: TemplateProps): Action[] {
     file('new/api/shared/env.ts.ejs', 'apps/api/src/shared/env.ts', props),
     file('new/api/shared/errors.ts.ejs', 'apps/api/src/shared/errors.ts', props),
     file(
+      'new/api/shared/http/validate.ts.ejs',
+      'apps/api/src/shared/http/validate.ts',
+      props,
+    ),
+    file(
       'new/api/shared/domain/base.repository.ts.ejs',
       'apps/api/src/shared/domain/base.repository.ts',
       props,
@@ -224,9 +229,11 @@ function apiActions(props: TemplateProps): Action[] {
       'apps/api/src/context/sample/infra/repositories/prisma-sample.repository.ts',
       props,
     ),
-    file(
-      'new/api/sample/sample.schema.ts.ejs',
-      'apps/api/src/context/sample/infra/presentation/sample.schema.ts',
+    withTest(
+      'new/api/sample/sample.validator.ts.ejs',
+      'apps/api/src/context/sample/infra/presentation/validators/sample.validator.ts',
+      'new/api/sample/sample.validator.test.ts.ejs',
+      'apps/api/test/context/sample/infra/presentation/validators/sample.validator.test.ts',
       props,
     ),
     file(
