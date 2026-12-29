@@ -141,6 +141,17 @@ function packageActions(props: TemplateProps): Action[] {
       file('new/packages/ui/package.json.ejs', 'packages/ui/package.json', props),
       file('new/packages/ui/tsconfig.json.ejs', 'packages/ui/tsconfig.json', props),
       file('new/packages/jest.config.cjs.ejs', 'packages/ui/jest.config.cjs', props),
+      file(
+        'new/packages/ui/tailwind-preset.cjs.ejs',
+        'packages/ui/tailwind-preset.cjs',
+        props,
+      ),
+      file('new/packages/ui/styles.ts.ejs', 'packages/ui/src/styles.ts', props),
+      file(
+        'new/packages/ui/nuada-layout.tsx.ejs',
+        'packages/ui/src/nuada-layout.tsx',
+        props,
+      ),
       withTest(
         'new/packages/ui/index.ts.ejs',
         'packages/ui/src/index.ts',
@@ -295,6 +306,9 @@ function webActions(props: TemplateProps): Action[] {
     file('new/web/tsconfig.json.ejs', 'apps/web/tsconfig.json', props),
     file('new/packages/jest.config.cjs.ejs', 'apps/web/jest.config.cjs', props),
     file('new/web/env.example.ejs', 'apps/web/.env.example', props),
+    file('new/web/globals.css.ejs', 'apps/web/src/globals.css', props),
+    file('new/web/tailwind.config.ts.ejs', 'apps/web/tailwind.config.ts', props),
+    file('new/web/postcss.config.mjs.ejs', 'apps/web/postcss.config.mjs', props),
     withTest(
       'new/web/samples.ts.ejs',
       'apps/web/src/lib/samples.ts',

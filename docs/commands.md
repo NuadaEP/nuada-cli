@@ -34,6 +34,8 @@ Canonical path: `apps/api/src/context/`. Tests: `apps/api/test/`.
 
 ### Web and mobile
 
+Web apps ship with Tailwind; Expo apps with NativeWind. Shared `packages/ui` tokens and layout components (`NuadaPage`, `nuadaStyles`) are used in sample pages and generator output.
+
 - `nuada make:page --web|--mobile <name>`
 - `nuada make:component --web|--mobile <name>`
 - `nuada make:context --web|--mobile <name> [field:type ...]`
@@ -69,6 +71,8 @@ O comando grava `nuada.config.json`, skills, CI e o quality gate.
 Caminho canônico: `apps/api/src/context/`. Testes: `apps/api/test/`.
 
 ### Web e mobile
+
+Web com Tailwind; mobile com NativeWind. Tokens e layouts compartilhados em `packages/ui` (`NuadaPage`, `nuadaStyles`) nas páginas de exemplo e na saída dos geradores.
 
 - `nuada make:page --web|--mobile <name>`
 - `nuada make:component --web|--mobile <name>`

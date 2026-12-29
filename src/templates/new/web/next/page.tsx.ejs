@@ -1,10 +1,16 @@
+import { NuadaCard, NuadaPage } from '<%= props.scope %>/ui';
+
 import { projectTitle } from '../lib/samples';
 
 export default function HomePage() {
   return (
-    <main>
-      <h1>{projectTitle()}</h1>
-      <p>Nuada sample web app.</p>
-    </main>
+    <NuadaPage title={projectTitle()} subtitle="Nuada sample web app — API-connected UI with shared tokens.">
+      <NuadaCard>
+        <p className="text-sm text-slate-200">
+          Start from <code className="text-nuada-brand-soft">nuada make:page</code> and{' '}
+          <code className="text-nuada-brand-soft">nuada make:component</code> to extend this shell.
+        </p>
+      </NuadaCard>
+    </NuadaPage>
   );
 }

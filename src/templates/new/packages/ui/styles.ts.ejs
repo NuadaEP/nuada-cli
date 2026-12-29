@@ -1,0 +1,23 @@
+export const uiTokens = {
+  brand: '<%= props.name %>',
+  radius: 12,
+} as const;
+
+export function brandLabel(): string {
+  return uiTokens.brand;
+}
+
+/** Tailwind utility bundles for the Nuada CLI visual identity. */
+export const nuadaStyles = {
+  screen:
+    'min-h-screen bg-gradient-to-b from-nuada-ink via-slate-900 to-slate-950 font-sans text-slate-100',
+  container: 'mx-auto w-full max-w-5xl px-6 py-10',
+  card: 'rounded-2xl border border-white/10 bg-white/5 p-6 shadow-nuada backdrop-blur-sm',
+  h1: 'text-3xl font-semibold tracking-tight text-white',
+  h2: 'text-xl font-semibold text-indigo-100',
+  subtitle: 'max-w-2xl text-sm leading-relaxed text-slate-300',
+  badge:
+    'inline-flex items-center rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-indigo-200',
+  body: 'text-base leading-relaxed text-slate-200',
+  link: 'font-medium text-nuada-brand-soft underline-offset-4 hover:underline',
+} as const;

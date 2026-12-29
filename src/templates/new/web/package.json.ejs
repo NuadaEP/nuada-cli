@@ -29,7 +29,10 @@
     "@types/react-dom": "<%= props.versions.reactDomTypes %>",
     "jest": "<%= props.versions.jest %>",
     "ts-jest": "<%= props.versions.tsJest %>",
-    "typescript": "<%= props.versions.typescript %>"<% if (props.isReactWeb) { %>,
+    "typescript": "<%= props.versions.typescript %>",
+    "autoprefixer": "<%= props.versions.autoprefixer %>",
+    "postcss": "<%= props.versions.postcss %>",
+    "tailwindcss": "<%= props.versions.tailwindcss3 %>"<% if (props.isReactWeb) { %>,
     "@vitejs/plugin-react": "<%= props.versions.viteReact %>",
     "vite": "<%= props.versions.vite %>"<% } %>
   }

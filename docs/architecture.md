@@ -7,9 +7,9 @@ English first. Português abaixo.
 Nuada generates a pnpm + Turborepo monorepo.
 
 - `apps/api`: Express, TypeScript, ports and adapters, `tsyringe`, Prisma, Zod. REST or GraphQL Yoga.
-- `apps/web`: Next.js by default, or React + Vite with `--react`.
-- `apps/mobile`: Expo + NativeWind + Context API.
-- `packages/database`, `packages/domain-types`, `packages/sdk`, and optional `packages/ui`.
+- `apps/web`: Next.js by default, or React + Vite with `--react`. Tailwind CSS is preconfigured; sample pages and `make:*` web output use `packages/ui` layout primitives.
+- `apps/mobile`: Expo + NativeWind + Context API, sharing `packages/ui` tokens via `tailwind-preset.cjs`.
+- `packages/database`, `packages/domain-types`, `packages/sdk`, and `packages/ui` when web and/or mobile are enabled.
 
 Canonical API path: `apps/api/src/context/<bounded-context>/`.
 

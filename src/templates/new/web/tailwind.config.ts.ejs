@@ -1,0 +1,18 @@
+import type { Config } from 'tailwindcss';
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const nuadaPreset = require('../../packages/ui/tailwind-preset.cjs');
+
+const config: Config = {
+  content: [
+    './src/**/*.{js,ts,jsx,tsx}',
+    '../../packages/ui/src/**/*.{js,ts,jsx,tsx}',
+  ],
+  presets: [nuadaPreset],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+
+export default config;

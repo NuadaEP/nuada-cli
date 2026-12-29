@@ -1,13 +1,21 @@
 import { Text, View } from 'react-native';
 
+import { nuadaStyles } from '<%= props.scope %>/ui';
+
 import { <%= props.camel %>Title } from './<%= props.kebab %>-title';
 
 export { <%= props.camel %>Title };
 
 export function <%= props.pascal %>Screen() {
   return (
-    <View className="flex-1 items-center justify-center bg-white">
-      <Text className="text-xl font-bold">{<%= props.camel %>Title()}</Text>
+    <View className={`${nuadaStyles.screen} px-6 py-10`}>
+      <View className={nuadaStyles.card}>
+        <Text className={nuadaStyles.badge}>Nuada</Text>
+        <Text className={`${nuadaStyles.h1} mt-4 text-2xl`}>{<%= props.camel %>Title()}</Text>
+        <Text className={`${nuadaStyles.subtitle} mt-2`}>
+          Generated screen — extend with your native UI.
+        </Text>
+      </View>
     </View>
   );
 }

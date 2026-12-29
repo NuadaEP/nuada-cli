@@ -5,6 +5,6 @@ description: Style Nuada Expo screens with NativeWind. Use when apps/mobile exis
 
 # expo-tailwind-setup
 
-Mobile uses Expo + NativeWind. Global styles live in `apps/mobile/global.css`. Tailwind config is `apps/mobile/tailwind.config.js`.
+Mobile uses **Expo + NativeWind v4** (`apps/mobile/global.css`, `tailwind.config.js` with `nativewind/preset` plus `packages/ui/tailwind-preset.cjs`). Import `nuadaStyles` from `packages/ui` for class bundles aligned with web.
 
 Generate screens and components with `nuada make:page --mobile` and `nuada make:component --mobile` before editing NativeWind classes.

@@ -1,5 +1,6 @@
-import { brandLabel, uiTokens } from '../src/index';
+import { brandLabel, nuadaStyles, uiTokens } from '../src/styles';
 
 test('exposes shared ui tokens', () => {
   expect(brandLabel()).toBe(uiTokens.brand);
+  expect(nuadaStyles.card).toContain('rounded-2xl');
 });

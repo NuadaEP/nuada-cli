@@ -1,0 +1,36 @@
+import { type ReactNode } from 'react';
+
+import { brandLabel, nuadaStyles } from './styles';
+
+export function NuadaBadge({ children }: { children?: ReactNode }) {
+  return (
+    <span className={nuadaStyles.badge}>{children ?? brandLabel()}</span>
+  );
+}
+
+export function NuadaCard({ children }: { children: ReactNode }) {
+  return <section className={nuadaStyles.card}>{children}</section>;
+}
+
+export function NuadaPage({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={nuadaStyles.screen}>
+      <main className={nuadaStyles.container}>
+        <header className="mb-8 space-y-3">
+          <NuadaBadge />
+          <h1 className={nuadaStyles.h1}>{title}</h1>
+          {subtitle ? <p className={nuadaStyles.subtitle}>{subtitle}</p> : null}
+        </header>
+        <div className="space-y-4">{children}</div>
+      </main>
+    </div>
+  );
+}
