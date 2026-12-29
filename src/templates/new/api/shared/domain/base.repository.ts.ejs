@@ -1,0 +1,12 @@
+import { type Result } from 'types-ddd';
+
+/**
+ * Shared repository port for domain persistence.
+ * `save` upserts (create or update); `destroy` removes by id.
+ */
+export interface BaseRepository<TEntity> {
+  list(): Promise<Result<TEntity[]>>;
+  findById(id: string): Promise<Result<TEntity | undefined>>;
+  save(entity: TEntity): Promise<Result<TEntity>>;
+  destroy(id: string): Promise<Result<void>>;
+}

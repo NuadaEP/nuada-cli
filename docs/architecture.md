@@ -24,6 +24,10 @@ infra/repositories/
 
 Flow: controller → use-case → domain. The Prisma adapter implements the domain port. Domain does not import HTTP, Express, or the database.
 
+Generated API code uses `types-ddd` `Result` in domain, repositories, use-cases, and non-HTTP infra. Controllers and resolvers translate `Result` to HTTP or GraphQL responses at the edge.
+
+Context repository ports extend `BaseRepository<T>` (`apps/api/src/shared/domain/base.repository.ts`): `list`, `findById`, `save` (upsert), `destroy`.
+
 `@Public()` marks a public endpoint. Without it the endpoint is private.
 
 `nuada.config.json` stores the slice, apps, database, protocol, auth, web framework, and HTTP client. Later `make:*` commands read that file.
@@ -42,6 +46,10 @@ A Nuada gera um monorepo pnpm + Turborepo.
 Caminho canônico da API: `apps/api/src/context/<bounded-context>/`.
 
 Fluxo: controller → use-case → domain. O adapter Prisma implementa a porta do domain. O domain não conhece HTTP, Express nem banco.
+
+Domain, repositórios, use-cases e infra (exceto HTTP) usam `Result` do `types-ddd`. Controllers e resolvers traduzem `Result` na borda.
+
+Portas de repositório estendem `BaseRepository<T>` (`list`, `findById`, `save` como upsert, `destroy`).
 
 `@Public()` marca endpoint público. Sem o decorator o endpoint é privado.
 

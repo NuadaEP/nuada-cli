@@ -19,6 +19,7 @@ export async function generateModel(input: {
   context: string;
   name: string;
   fields: FieldSpec[];
+  isAggregate?: boolean;
   cwd?: string;
 }): Promise<Processor<{ files: string[] }>> {
   const project = loadProject(input.cwd);
@@ -37,21 +38,22 @@ export async function generateModel(input: {
     input.context,
     input.name,
     input.fields,
+    { isAggregate: input.isAggregate },
   );
   const mongodb = config.database ? usesPrisma6(config.database) : false;
 
   return runApiGeneration({
     projectRoot: root,
-    message: `Generated model ${names.pascal}.`,
+    message: `Generated model ${props.domainClass}.`,
     updateConfig: (current) => ensureContextListed(current, names.contextKebab),
     actions: [
       fileAction(
-        'make/model/entity.ts.ejs',
-        `${names.sourceDir}/domain/modules/entities/${names.kebab}.entity.ts`,
+        'make/model/domain-module.ts.ejs',
+        `${names.sourceDir}/${props.domainModulePath}.ts`,
         props,
         {
           template: 'make/model/entity.test.ts.ejs',
-          target: `${names.testDir}/domain/modules/entities/${names.kebab}.entity.test.ts`,
+          target: `${names.testDir}/${props.domainModulePath}.test.ts`,
         },
       ),
       fileAction(

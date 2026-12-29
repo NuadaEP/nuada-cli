@@ -1,0 +1,87 @@
+import {
+  <%- props.domainBase %>,
+  Fail,
+  ID,
+  Ok,
+  type Result,
+  type UID,
+} from 'types-ddd';
+
+import { type <%- props.pascal %>Record } from '<%- props.scope %>/domain-types';
+
+export type <%- props.pascal %>Props = {
+  id?: UID;
+<% props.fields.forEach(function(field) { %>
+  <%- field.camel %>: <%- field.tsType %>;
+<% }) %>
+  createdAt?: Date;
+  updatedAt?: Date;
+};
+
+export type Create<%- props.pascal %>Input = {
+  id?: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+} & Omit<<%- props.pascal %>Record, 'id'>;
+
+export class <%- props.domainClass %> extends <%- props.domainBase %><<%- props.pascal %>Props> {
+  private constructor(props: <%- props.pascal %>Props) {
+    super(props);
+  }
+
+  public static create(input: Create<%- props.pascal %>Input): Result<<%- props.domainClass %>> {
+    const validation = <%- props.domainClass %>.validation(input);
+    if (validation.isFail()) {
+      return Fail(validation.error());
+    }
+
+    const props: <%- props.pascal %>Props = {
+      id: input.id ? ID.create(input.id) : ID.create(),
+<% props.fields.forEach(function(field) { %>
+      <%- field.camel %>: input.<%- field.camel %>,
+<% }) %>
+      createdAt: input.createdAt ?? new Date(),
+      updatedAt: input.updatedAt ?? new Date(),
+    };
+
+    return Ok(new <%- props.domainClass %>(props));
+  }
+<% props.fields.forEach(function(field) { %>
+
+  get <%- field.camel %>(): <%- field.tsType %> {
+    return this.props.<%- field.camel %>;
+  }
+<% }); %>
+
+  toRecord(): <%- props.pascal %>Record {
+    return {
+      id: this.id.value(),
+<% props.fields.forEach(function(field) { %>
+      <%- field.camel %>: this.props.<%- field.camel %>,
+<% }); %>
+    };
+  }
+
+  private static validation(input: Create<%- props.pascal %>Input): Result<void> {
+<% props.fields.forEach(function(field) { -%>
+<% if (field.type === 'number') { -%>
+    if (typeof input.<%- field.camel %> !== 'number' || !Number.isFinite(input.<%- field.camel %>)) {
+      return Fail('<%- field.camel %> must be a number');
+    }
+<% } else if (field.type === 'boolean') { -%>
+    if (typeof input.<%- field.camel %> !== 'boolean') {
+      return Fail('<%- field.camel %> must be a boolean');
+    }
+<% } else if (field.type === 'date') { -%>
+    if (typeof input.<%- field.camel %> !== 'string' || Number.isNaN(Date.parse(input.<%- field.camel %>))) {
+      return Fail('<%- field.camel %> must be a valid date');
+    }
+<% } else { -%>
+    if (typeof input.<%- field.camel %> !== 'string' || !input.<%- field.camel %>.trim()) {
+      return Fail('<%- field.camel %> is required');
+    }
+<% } -%>
+<% }); -%>
+    return Ok();
+  }
+}

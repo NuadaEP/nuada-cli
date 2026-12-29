@@ -1,6 +1,7 @@
-import { to<%- props.pascal %>Entity } from '<%- props.mapperImportFromTest %>';
+import { <%- props.mapperFnName %> } from '<%- props.mapperImportFromTest %>';
 
 test('maps a <%- props.kebab %> row to an entity', () => {
-  const entity = to<%- props.pascal %>Entity(<%- props.sampleRecord %>);
-  expect(entity.toRecord()).toEqual(<%- props.sampleRecord %>);
+  const mapped = <%- props.mapperFnName %>(<%- props.sampleRecord %>);
+  expect(mapped.isOk()).toBe(true);
+  expect(mapped.value().toRecord()).toEqual(<%- props.sampleRecord %>);
 });

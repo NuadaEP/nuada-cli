@@ -1,13 +1,13 @@
 import { <%- props.pascal %>Controller } from '<%- props.controllerImportFromTest %>';
 import { makeCreate<%- props.pascal %>UseCase } from '<%- props.controllerImportFromTest.replace("/infra/presentation/" + props.kebab + ".controller", "/application/usecases/create-" + props.kebab + ".usecase") %>';
 import { makeList<%- props.pluralPascal %>UseCase } from '<%- props.controllerImportFromTest.replace("/infra/presentation/" + props.kebab + ".controller", "/application/usecases/list-" + props.pluralKebab + ".usecase") %>';
-import { <%- props.pascal %>Entity } from '<%- props.controllerImportFromTest.replace("/infra/presentation/" + props.kebab + ".controller", "/domain/modules/entities/" + props.kebab + ".entity") %>';
+import { <%- props.domainClass %> } from '<%- props.entityImportFromControllerTest %>';
 import { InMemory<%- props.pascal %>Repository } from '<%- props.inMemoryImportFromControllerTest %>';
 
 test('returns <%- props.pluralKebab %> from the controller', async () => {
-  const repository = new InMemory<%- props.pascal %>Repository([
-    <%- props.pascal %>Entity.from(<%- props.sampleRecord %>),
-  ]);
+  const seeded = <%- props.domainClass %>.create(<%- props.sampleRecord %>);
+  expect(seeded.isOk()).toBe(true);
+  const repository = new InMemory<%- props.pascal %>Repository([seeded.value()]);
   const controller = new <%- props.pascal %>Controller(
     makeList<%- props.pluralPascal %>UseCase(repository),
     makeCreate<%- props.pascal %>UseCase(repository),

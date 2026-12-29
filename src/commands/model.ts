@@ -28,6 +28,7 @@ module.exports = {
       context: context.data.data,
       name: name.data.data,
       fields: fields.data.data,
+      isAggregate: Boolean(toolbox.parameters.options.aggregate),
     });
     return reportProcessor(toolbox, generated);
   },

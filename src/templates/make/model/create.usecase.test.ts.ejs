@@ -9,6 +9,8 @@ test('creates a <%- props.kebab %>', async () => {
 <% }) %>
   });
 
-  expect(result.ok).toBe(true);
-  expect(await repository.list()).toHaveLength(1);
+  expect(result.isOk()).toBe(true);
+  const listed = await repository.list();
+  expect(listed.isOk()).toBe(true);
+  expect(listed.value()).toHaveLength(1);
 });

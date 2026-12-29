@@ -167,8 +167,12 @@ function apiActions(props: TemplateProps): Action[] {
     file('new/api/main.ts.ejs', 'apps/api/src/main.ts', props),
     file('new/api/app.ts.ejs', 'apps/api/src/app.ts', props),
     file('new/api/shared/env.ts.ejs', 'apps/api/src/shared/env.ts', props),
-    file('new/api/shared/result.ts.ejs', 'apps/api/src/shared/result.ts', props),
     file('new/api/shared/errors.ts.ejs', 'apps/api/src/shared/errors.ts', props),
+    file(
+      'new/api/shared/domain/base.repository.ts.ejs',
+      'apps/api/src/shared/domain/base.repository.ts',
+      props,
+    ),
     file(
       'new/api/shared/di/container.ts.ejs',
       'apps/api/src/shared/di/container.ts',
@@ -194,6 +198,13 @@ function apiActions(props: TemplateProps): Action[] {
       'apps/api/src/context/sample/domain/modules/entities/sample.entity.ts',
       'new/api/sample/sample.entity.test.ts.ejs',
       'apps/api/test/context/sample/domain/modules/entities/sample.entity.test.ts',
+      props,
+    ),
+    withTest(
+      'new/api/sample/sample.aggregate.ts.ejs',
+      'apps/api/src/context/sample/domain/modules/aggregates/sample-catalog.aggregate.ts',
+      'new/api/sample/sample.aggregate.test.ts.ejs',
+      'apps/api/test/context/sample/domain/modules/aggregates/sample-catalog.aggregate.test.ts',
       props,
     ),
     file(

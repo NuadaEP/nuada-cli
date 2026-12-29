@@ -22,12 +22,12 @@ export class <%- props.pascal %>Controller {
 <% } %>
   async index(_request: Request, response: Response): Promise<void> {
     const result = await this.listItems.execute();
-    if (!result.ok) {
-      response.status(400).json({ message: result.error });
+    if (result.isFail()) {
+      response.status(400).json({ message: String(result.error()) });
       return;
     }
 
-    response.json(result.value);
+    response.json(result.value());
   }
 
 <% if (props.isPublic) { %>
@@ -35,11 +35,11 @@ export class <%- props.pascal %>Controller {
 <% } %>
   async store(request: Request, response: Response): Promise<void> {
     const result = await this.createItem.execute(request.body);
-    if (!result.ok) {
-      response.status(400).json({ message: result.error });
+    if (result.isFail()) {
+      response.status(400).json({ message: String(result.error()) });
       return;
     }
 
-    response.status(201).json(result.value);
+    response.status(201).json(result.value());
   }
 }

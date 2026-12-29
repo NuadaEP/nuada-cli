@@ -24,7 +24,7 @@ The command writes `nuada.config.json`, skills, CI, and the quality gate.
 
 - `nuada make:authentication` (`make:auth`): `--jwt` (default) or `--oauth:<strategy>`
 - `nuada make:controller <context> <name> [--public]`
-- `nuada make:model <context> <name> <field:type> [...]`
+- `nuada make:model <context> <name> <field:type> [...] [--aggregate]`
 - `nuada make:scaffold <context> <name> <field:type> [...]`
 - `nuada make:validator <name> <field:type> [...]`
 - `nuada make:http [--fetch|--axios]`
@@ -60,7 +60,7 @@ O comando grava `nuada.config.json`, skills, CI e o quality gate.
 
 - `nuada make:authentication` (`make:auth`)
 - `nuada make:controller <context> <name> [--public]`
-- `nuada make:model <context> <name> <field:type> [...]`
+- `nuada make:model <context> <name> <field:type> [...] [--aggregate]`
 - `nuada make:scaffold <context> <name> <field:type> [...]`
 - `nuada make:validator <name> <field:type> [...]`
 - `nuada make:http [--fetch|--axios]`

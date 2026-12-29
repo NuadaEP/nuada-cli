@@ -3,7 +3,7 @@
 ```shell
 nuada make:authentication [--jwt] [--oauth:<strategy>]
 nuada make:controller <context> <name> [--public]
-nuada make:model <context> <name> <field:type> [...]
+nuada make:model <context> <name> <field:type> [...] [--aggregate]
 nuada make:scaffold <context> <name> <field:type> [...]
 nuada make:validator <name> <field:type> [...]
 nuada make:http [--fetch|--axios]

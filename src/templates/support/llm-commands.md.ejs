@@ -7,7 +7,7 @@ Read `nuada.config.json` first. Pass `--yes` and answer flags. Do not start inte
 | Create project | `nuada new <name>` | `--yes`, slice, `--next`/`--react`, `--database`, `--protocol`, `--auth` | No `nuada.config.json` |
 <% if (props.apps.api) { %>| Add auth | `nuada make:authentication` | `--jwt` or `--oauth:<strategy>` | `apps.api` |
 | Add controller | `nuada make:controller <context> <name>` | `--public` | `apps.api` |
-| Add model | `nuada make:model <context> <name> <field:type>` | field list | `apps.api` |
+| Add model | `nuada make:model <context> <name> <field:type>` | field list; `--aggregate` for aggregates | `apps.api` |
 | Add scaffold | `nuada make:scaffold <context> <name> <field:type>` | field list | `apps.api` |
 | Add validator | `nuada make:validator <name> <field:type>` | field list | `apps.api` |
 | Add HTTP client | `nuada make:http` | `--fetch` or `--axios` | `apps.api` or SDK consumers |

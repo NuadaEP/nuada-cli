@@ -1,12 +1,56 @@
+import { Entity, Fail, ID, Ok, type Result, type UID } from 'types-ddd';
+
 import { type SampleRecord } from '<%= props.scope %>/domain-types';
 
-export class SampleEntity {
-  constructor(
-    public readonly id: string,
-    public readonly name: string,
-  ) {}
+export type SampleProps = {
+  id?: UID;
+  name: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+};
+
+export type CreateSampleInput = {
+  id?: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+} & Omit<SampleRecord, 'id'>;
+
+export class SampleEntity extends Entity<SampleProps> {
+  private constructor(props: SampleProps) {
+    super(props);
+  }
+
+  public static create(input: CreateSampleInput): Result<SampleEntity> {
+    const validation = SampleEntity.validation(input);
+    if (validation.isFail()) {
+      return Fail(validation.error());
+    }
+
+    const props: SampleProps = {
+      id: input.id ? ID.create(input.id) : ID.create(),
+      name: input.name,
+      createdAt: input.createdAt ?? new Date(),
+      updatedAt: input.updatedAt ?? new Date(),
+    };
+
+    return Ok(new SampleEntity(props));
+  }
+
+  get name(): string {
+    return this.props.name;
+  }
 
   toRecord(): SampleRecord {
-    return { id: this.id, name: this.name };
+    return {
+      id: this.id.value(),
+      name: this.props.name,
+    };
+  }
+
+  private static validation(input: CreateSampleInput): Result<void> {
+    if (typeof input.name !== 'string' || !input.name.trim()) {
+      return Fail('name is required');
+    }
+    return Ok();
   }
 }

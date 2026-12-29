@@ -1,9 +1,5 @@
-import { type <%- props.pascal %>Entity } from '../modules/entities/<%- props.kebab %>.entity';
+import { type BaseRepository } from '../../../../shared/domain/base.repository';
 
-export interface <%- props.pascal %>Repository {
-  list(): Promise<<%- props.pascal %>Entity[]>;
-  findById(id: string): Promise<<%- props.pascal %>Entity | undefined>;
-  create(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity>;
-  update(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity>;
-  delete(id: string): Promise<void>;
-}
+import { type <%- props.domainClass %> } from '<%- props.domainRepositoryImport %>';
+
+export interface <%- props.pascal %>Repository extends BaseRepository<<%- props.domainClass %>> {}

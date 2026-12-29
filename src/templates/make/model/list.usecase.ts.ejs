@@ -1,8 +1,8 @@
 import 'reflect-metadata';
+import { Fail, Ok, type Result } from 'types-ddd';
 import { inject, injectable } from 'tsyringe';
 
 import { type <%- props.pascal %>Repository } from '../../domain/repositories/<%- props.kebab %>.repository';
-import { ok, type Result } from '../../../../shared/result';
 import { type <%- props.pascal %>Record } from '<%- props.scope %>/domain-types';
 
 @injectable()
@@ -13,8 +13,12 @@ export class List<%- props.pluralPascal %>UseCase {
   ) {}
 
   async execute(): Promise<Result<<%- props.pascal %>Record[]>> {
-    const items = await this.items.list();
-    return ok(items.map((item) => item.toRecord()));
+    const listed = await this.items.list();
+    if (listed.isFail()) {
+      return Fail(listed.error());
+    }
+
+    return Ok(listed.value().map((item) => item.toRecord()));
   }
 }
 

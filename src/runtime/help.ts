@@ -33,9 +33,9 @@ const COMMAND_HELP: Record<string, string[]> = {
     'Generate an Express controller in apps/api/src/context.',
   ],
   'make:model': [
-    'Usage: nuada make:model <context> <name> <field:type> [...]',
+    'Usage: nuada make:model <context> <name> <field:type> [...] [--aggregate]',
     '',
-    'Generate a Prisma model, domain entity, mapper, and repository.',
+    'Generate a Prisma model, domain entity or aggregate, mapper, and repository.',
   ],
   'make:scaffold': [
     'Usage: nuada make:scaffold <context> <name> <field:type> [...]',

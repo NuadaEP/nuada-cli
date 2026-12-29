@@ -14,7 +14,7 @@ module.exports = {
     );
     print.info('  nuada make:authentication [--jwt]');
     print.info('  nuada make:controller <context> <name>');
-    print.info('  nuada make:model <context> <name> <field:type>');
+    print.info('  nuada make:model <context> <name> <field:type> [--aggregate]');
     print.info('  nuada make:scaffold <context> <name> <field:type>');
     print.info('  nuada make:validator <name> <field:type>');
     print.info('  nuada make:http [--fetch|--axios]');

@@ -16,7 +16,7 @@ No slice flag means `--full`. Default web framework is Next.js (`--next`). Defau
 nuada make:authentication --jwt
 nuada make:authentication --oauth:google --oauth:github
 nuada make:controller <context> <name> [--public]
-nuada make:model <context> <name> <field:type> [...]
+nuada make:model <context> <name> <field:type> [...] [--aggregate]
 nuada make:scaffold <context> <name> <field:type> [...]
 nuada make:validator <name> <field:type> [...]
 nuada make:http [--fetch|--axios]

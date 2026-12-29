@@ -23,6 +23,12 @@ apps/api/test/context/
 
 Flow: controller → use-case → domain. The Prisma adapter implements the domain port. Domain does not import HTTP, Express, or the database.
 
+## Results
+
+Use `types-ddd` `Result` (`Ok`, `Fail`, `isOk`, `isFail`, `value`, `error`) in domain factories, repository ports and adapters, use-cases, and mappers. Controllers and GraphQL resolvers are the boundary: they map a failed `Result` to HTTP status or thrown errors and return DTOs on success — not `Result` in JSON payloads.
+
+Repository ports extend `BaseRepository<TEntity>` in `apps/api/src/shared/domain/base.repository.ts` (`list`, `findById`, `save` as upsert, `destroy`). Prisma adapters use `upsert` for `save`.
+
 ## Auth
 
 `@Public()` marks a public endpoint. Without it the endpoint is private. JWT is the default.

@@ -1,0 +1,7 @@
+import { SampleCatalogAggregate } from '../../../../../../src/context/sample/domain/modules/aggregates/sample-catalog.aggregate';
+
+test('creates a sample catalog aggregate via create()', () => {
+  const created = SampleCatalogAggregate.create({ label: 'default' });
+  expect(created.isOk()).toBe(true);
+  expect(created.value().label).toBe('default');
+});

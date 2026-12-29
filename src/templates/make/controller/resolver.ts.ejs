@@ -17,10 +17,10 @@ export class <%- props.pascal %>Resolver {
 
   async list(): Promise<<%- props.pascal %>Record[]> {
     const result = await this.listItems.execute();
-    if (!result.ok) {
-      throw new Error(result.error);
+    if (result.isFail()) {
+      throw new Error(String(result.error()));
     }
-    return result.value;
+    return result.value();
   }
 
   async get(id: string): Promise<<%- props.pascal %>Record | null> {
@@ -32,9 +32,9 @@ export class <%- props.pascal %>Resolver {
     const result = await this.createItem.execute(
       input as Omit<<%- props.pascal %>Record, 'id'>,
     );
-    if (!result.ok) {
-      throw new Error(result.error);
+    if (result.isFail()) {
+      throw new Error(String(result.error()));
     }
-    return result.value;
+    return result.value();
   }
 }
