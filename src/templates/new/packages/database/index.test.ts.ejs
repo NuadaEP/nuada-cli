@@ -1,3 +1,5 @@
+import { prisma } from '../src/index';
+
 test('database package exports a prisma client factory surface', () => {
-  expect(true).toBe(true);
+  expect(prisma).toBeDefined();
 });

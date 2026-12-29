@@ -55,6 +55,18 @@ describe('generated skills, ci, and llm docs', () => {
     );
     expect(lock.version).toBe(1);
     expect(lock.skills['nuada-cli'].computedHash).toHaveLength(64);
+    expect(
+      fs.readFileSync(path.join(root, 'packages/database/test/index.test.ts'), 'utf8'),
+    ).toContain("from '../src/index'");
+    expect(
+      fs.readFileSync(path.join(root, 'packages/database/jest.config.cjs'), 'utf8'),
+    ).toContain('!src/generated/**');
+    expect(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).toContain(
+      '"tar": "7.5.24"',
+    );
+    expect(fs.readFileSync(path.join(root, 'quality/config.json'), 'utf8')).toContain(
+      'packages/database/src/generated/',
+    );
   });
 
   it('installs next and mobile skills on a full project', () => {

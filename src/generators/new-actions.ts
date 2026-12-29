@@ -102,7 +102,7 @@ function packageActions(props: TemplateProps): Action[] {
         props,
       ),
       file(
-        'new/packages/jest.config.cjs.ejs',
+        'new/packages/database/jest.config.cjs.ejs',
         'packages/database/jest.config.cjs',
         props,
       ),
