@@ -1,0 +1,14 @@
+{
+  "toleranciaCobertura": 0.25,
+  "duplicacao": { "linhasMinimas": 6 },
+  "medir": {
+    "raizes": ["src/"],
+    "extensoes": [".ts", ".mjs", ".cjs"],
+    "excluirSufixos": [".d.ts"],
+    "excluirPrefixos": ["src/templates/"]
+  },
+  "areas": [
+    { "nome": "cli", "prefixos": ["src/"], "limiteLinhas": 500, "limiteBytes": 25000 },
+    { "nome": "default", "prefixos": [], "limiteLinhas": 400, "limiteBytes": 20000 }
+  ]
+}

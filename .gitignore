@@ -3,6 +3,7 @@ node_modules
 dist
 demo
 coverage
+.quality-report
 build
 .DS_Store
 *.log

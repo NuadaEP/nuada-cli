@@ -1,141 +1,60 @@
 # Nuada CLI
 
-Nuada CLI was designed to improve your development experience by using ExpressJS and Mongoose tools.
+English first. Português abaixo.
 
-# Nuada CLI v1.0.0 🎉🎉🎉
+## English
 
-## Installation Guide
+Nuada CLI 2.0.0 generates pnpm + Turborepo monorepos with an Express API, Next.js or React web, and Expo mobile.
 
-To install the Nuada package globally you can run:
-
-```shell
-$ npm install nuada -g
-```
-
-or
+### Install
 
 ```shell
-$ yarn global add nuada
+npm install nuada -g
+yarn global add nuada
 ```
 
-## Usage
+Node.js `>=20`. Generated projects use pnpm.
 
-Now the project will bootstrap with _nuada-config.json_ witch going to map the routes of the project.
-So do not edit, move or delete this file 😉
-
-### Create a new project
-
-To start a new project just run:
+### Create a project
 
 ```shell
-$ nuada new <project-name>
+nuada new my-app --yes --full
 ```
 
-This command creates an entire folder and pattern structure that will be used to help you to develop. And now it coming up using Typescript 🎉
-If you do not specify the project name argument, Nuada CLI will ask you for one.
+Slice flags: `--full`, `--api-only`, `--web-only`, `--mobile-only`, `--api-web`, `--api-mobile`, `--mobile-web`. No slice flag means `--full`.
 
-### Create a controller
+Web: `--next` (default) or `--react`.
+
+`nuada new` writes `nuada.config.json`, command skills, stack skills, CI, and the quality gate.
+
+### Generate structure
+
+Read `nuada.config.json`, then run `make:*` from the project root. See [docs/commands.md](docs/commands.md).
+
+Canonical API path: `apps/api/src/context/`.
+
+### Docs
+
+- [docs/commands.md](docs/commands.md)
+- [docs/architecture.md](docs/architecture.md)
+- [docs/setup.md](docs/setup.md)
+- [docs/migration-v1.md](docs/migration-v1.md)
+- [docs/llm/commands.md](docs/llm/commands.md)
+- [AGENTS.md](AGENTS.md)
+
+## Português
+
+A Nuada CLI 2.0.0 gera monorepos pnpm + Turborepo com API Express, web Next.js ou React, e mobile Expo.
 
 ```shell
-$ nuada make:controller <controller-name>
+npm install nuada -g
+nuada new my-app --yes --full
 ```
 
-This command generates a simple controller and route file to use in your application.
-You don't have to import your new controller inside _router/index.ts_, the CLI is going to handle everything for you 🎉.
+Sem flag de recorte, `nuada new` equivale a `--full`. O padrão do web é Next.js.
 
-### Create a validator
+O projeto gerado recebe `nuada.config.json`, skills, CI e quality gate. Use os `make:*` para criar estrutura. Não migramos projetos v1 automaticamente; veja [docs/migration-v1.md](docs/migration-v1.md).
 
-```shell
-$ nuada make:validator <validator-name> <field:type>
-```
-
-The _make:validator_ creates a validation file based on the passed parameters.
-
-### Create a model
-
-```shell
-$ nuada make:model <model-name> <field:type>
-```
-
-The _make:model_ creates a simple model file with fields and types based on Mongo type rules.
-A validation file is also created following the same rules.
-
-Now you can relate your model with some other one just running:
-
-```shell
-$ nuada make:model <model-name> <field:relational=<another-model-name>>
-```
-
-The _relational_ field type does not generate a validatable field inside the validation file.
-
-### Create a full module
-
-```shell
-$ nuada make:scaffold <scaffold-name> <field:type>
-```
-
-The _make:scaffold_ command generates a **controller**, **model** and **validator** file ready to use.
-The _field:relational=<another-model-name>_ flag also works here 🎉.
-
-Above you can get a list of valid types:
-
-- String => <field:string>,
-- Number => <field:number>
-- Date => <field:date>
-- Buffer => <field:buffer>
-- Boolean => <field:boolean>
-- Mixed => <field:mixed>
-- Relational => <field:relational=<another-model-name>>
-
-### Create an Authentication module
-
-```shell
-$ nuada make:auth
-```
-
-The _make:auth_ command creates a simple authentication structure using [JWT](https://jwt.io/) ready to use.
-
-### Create an HTTP client
-
-```shell
-$ nuada make:axios
-```
-
-The _make:axios_ command creates an HTTP communication module using [Axios](https://github.com/axios/axios).
-
-### Create upload configuration
-
-```shell
-$ nuada make:multer
-```
-
-The _make:multer_ creates an upload config file using [Multer](https://github.com/expressjs/multer).
-
-Don't forget to import the _multer_ config inside the _route_ file that's going to use the upload service.
-
-```shell
-import Multer from 'multer';
-
-import MulterConfig from '../config/MulterConfig';
-```
-
-and then use as a middleware:
-
-```shell
-routes.post(
-  '/user/:id',
-  Multer(MulterConfig).single('image'),
-  controllers.UserController.store
-);
-```
-
-# Some Other Commands
-
-```shell
-$ nuada version (-v)
-$ nuada help (-h)
-```
-
-# License
+## License
 
 MIT - see LICENSE

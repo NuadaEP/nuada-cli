@@ -7,7 +7,9 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
+    "typecheck": "turbo run lint",
     "test": "turbo run test",
+    "test:coverage": "turbo run test -- --coverage --coverageReporters=json-summary --coverageReporters=cobertura --coverageReporters=text",
     "clean": "turbo run clean"
   },
   "devDependencies": {

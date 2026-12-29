@@ -6,5 +6,6 @@ module.exports = {
   testMatch: ['**/*.test.ts'],
   collectCoverageFrom: ['src/**/*.ts', '!src/templates/**'],
   coverageDirectory: 'coverage',
+  coverageReporters: ['json-summary', 'cobertura', 'text', 'lcov'],
   clearMocks: true,
 };

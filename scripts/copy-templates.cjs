@@ -12,3 +12,10 @@ if (!fs.existsSync(source)) {
 fs.mkdirSync(path.dirname(destination), { recursive: true });
 fs.rmSync(destination, { recursive: true, force: true });
 fs.cpSync(source, destination, { recursive: true });
+
+const qualitySource = path.join(root, 'scripts', 'quality');
+const qualityDestination = path.join(destination, 'support', 'quality');
+if (fs.existsSync(qualitySource)) {
+  fs.mkdirSync(path.dirname(qualityDestination), { recursive: true });
+  fs.cpSync(qualitySource, qualityDestination, { recursive: true });
+}

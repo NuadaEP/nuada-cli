@@ -1,0 +1,48 @@
+# Architecture
+
+English first. Português abaixo.
+
+## English
+
+Nuada generates a pnpm + Turborepo monorepo.
+
+- `apps/api`: Express, TypeScript, ports and adapters, `tsyringe`, Prisma, Zod. REST or GraphQL Yoga.
+- `apps/web`: Next.js by default, or React + Vite with `--react`.
+- `apps/mobile`: Expo + NativeWind + Context API.
+- `packages/database`, `packages/domain-types`, `packages/sdk`, and optional `packages/ui`.
+
+Canonical API path: `apps/api/src/context/<bounded-context>/`.
+
+```
+application/usecases/
+domain/modules/{aggregates,entities,value-objects}/
+domain/repositories/
+infra/presentation/
+infra/repositories/
+<context>.container.ts
+```
+
+Flow: controller → use-case → domain. The Prisma adapter implements the domain port. Domain does not import HTTP, Express, or the database.
+
+`@Public()` marks a public endpoint. Without it the endpoint is private.
+
+`nuada.config.json` stores the slice, apps, database, protocol, auth, web framework, and HTTP client. Later `make:*` commands read that file.
+
+Generated projects receive `.agents/skills`, `.cursor/skills`, `skills-lock.json`, `AGENTS.md`, CI, and `quality/baseline.json`.
+
+## Português
+
+A Nuada gera um monorepo pnpm + Turborepo.
+
+- `apps/api`: Express, TypeScript, ports and adapters, `tsyringe`, Prisma, Zod. REST ou GraphQL Yoga.
+- `apps/web`: Next.js por padrão, ou React + Vite com `--react`.
+- `apps/mobile`: Expo + NativeWind + Context API.
+- `packages/database`, `packages/domain-types`, `packages/sdk` e `packages/ui` quando houver interface.
+
+Caminho canônico da API: `apps/api/src/context/<bounded-context>/`.
+
+Fluxo: controller → use-case → domain. O adapter Prisma implementa a porta do domain. O domain não conhece HTTP, Express nem banco.
+
+`@Public()` marca endpoint público. Sem o decorator o endpoint é privado.
+
+`nuada.config.json` guarda o recorte e as respostas do setup. Os `make:*` leem esse arquivo.

@@ -1,0 +1,29 @@
+{
+  "coverage": {
+    "branches": 53.53,
+    "functions": 72.0,
+    "lines": 69.37,
+    "statements": 69.45
+  },
+  "duplication": {
+    "fragments": 68,
+    "percentage": 9.32
+  },
+  "oversized": {
+    "arquivos": {},
+    "limites": {
+      "cli": {
+        "limiteBytes": 25000,
+        "limiteLinhas": 500
+      },
+      "default": {
+        "limiteBytes": 20000,
+        "limiteLinhas": 400
+      }
+    }
+  },
+  "violations": {
+    "porArquivo": {},
+    "total": 0
+  }
+}
