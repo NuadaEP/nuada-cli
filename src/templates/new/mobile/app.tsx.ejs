@@ -1,12 +1,24 @@
+import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { Text, View } from 'react-native';
-
+import { createSdk, type SampleRecord } from '<%= props.scope %>/sdk';
 import { nuadaStyles } from '<%= props.scope %>/ui';
 
 import { SampleProvider, useSample } from './src/contexts/sample-context';
 
 function HomeScreen() {
   const { title } = useSample();
+  const [samples, setSamples] = useState<SampleRecord[]>([]);
+  const [error, setError] = useState<string>();
+
+  useEffect(() => {
+    void createSdk('http://localhost:3333')
+      .listSamples()
+      .then(setSamples)
+      .catch((cause: unknown) => {
+        setError(cause instanceof Error ? cause.message : 'Could not load samples');
+      });
+  }, []);
 
   return (
     <View className={`${nuadaStyles.screen} items-center justify-center px-6`}>
@@ -16,6 +28,12 @@ function HomeScreen() {
         <Text className={`${nuadaStyles.subtitle} mt-2`}>
           Expo + NativeWind sample with shared Nuada tokens.
         </Text>
+        {error ? <Text className="mt-3 text-sm text-rose-300">{error}</Text> : null}
+        {samples.map((sample) => (
+          <Text key={sample.id} className="mt-2 text-sm text-slate-100">
+            {sample.name}
+          </Text>
+        ))}
       </View>
       <StatusBar style="light" />
     </View>

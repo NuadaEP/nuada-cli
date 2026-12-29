@@ -102,6 +102,21 @@ export async function generateModel(input: {
           target: `${names.testDir}/application/usecases/create-${names.kebab}.usecase.test.ts`,
         },
       ),
+      fileAction(
+        'make/model/entity.contract.test.ts.ejs',
+        `${names.testDir}/contracts/${names.kebab}.entity.contract.test.ts`,
+        props,
+      ),
+      fileAction(
+        'make/model/repository.contract.test.ts.ejs',
+        `${names.testDir}/contracts/${names.kebab}.repository.contract.test.ts`,
+        props,
+      ),
+      fileAction(
+        'make/model/usecase.contract.test.ts.ejs',
+        `${names.testDir}/contracts/${names.kebab}.usecase.contract.test.ts`,
+        props,
+      ),
     ],
     after: () => {
       const prisma = ensurePrismaModel(

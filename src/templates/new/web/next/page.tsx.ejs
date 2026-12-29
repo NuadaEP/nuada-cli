@@ -1,15 +1,41 @@
-import { NuadaCard, NuadaPage } from '<%= props.scope %>/ui';
+'use client';
 
-import { projectTitle } from '../lib/samples';
+import { useEffect, useState } from 'react';
+import { NuadaCard, NuadaPage } from '<%= props.scope %>/ui';
+import { type SampleRecord } from '<%= props.scope %>/sdk';
+
+import { loadSamples, projectTitle } from '../lib/samples';
 
 export default function HomePage() {
+  const [samples, setSamples] = useState<SampleRecord[]>([]);
+  const [error, setError] = useState<string>();
+
+  useEffect(() => {
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
+    void loadSamples(baseUrl)
+      .then(setSamples)
+      .catch((cause: unknown) => {
+        setError(cause instanceof Error ? cause.message : 'Could not load samples');
+      });
+  }, []);
+
   return (
-    <NuadaPage title={projectTitle()} subtitle="Nuada sample web app — API-connected UI with shared tokens.">
+    <NuadaPage
+      title={projectTitle()}
+      subtitle="Nuada sample web app — API-connected UI with shared tokens."
+    >
       <NuadaCard>
         <p className="text-sm text-slate-200">
-          Start from <code className="text-nuada-brand-soft">nuada make:page</code> and{' '}
-          <code className="text-nuada-brand-soft">nuada make:component</code> to extend this shell.
+          Sample context uses Result, Zod, BaseRepository, and this Tailwind screen.
         </p>
+        {error ? <p className="mt-3 text-sm text-rose-300">{error}</p> : null}
+        <ul className="mt-4 space-y-2">
+          {samples.map((sample) => (
+            <li key={sample.id} className="text-sm text-slate-100">
+              {sample.name}
+            </li>
+          ))}
+        </ul>
       </NuadaCard>
     </NuadaPage>
   );

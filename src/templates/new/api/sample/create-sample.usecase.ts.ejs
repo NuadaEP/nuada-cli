@@ -1,0 +1,35 @@
+import 'reflect-metadata';
+import { Fail, Ok, type Result } from 'types-ddd';
+import { inject, injectable } from 'tsyringe';
+
+import { SampleEntity } from '../../domain/modules/entities/sample.entity';
+import { type SampleRepository } from '../../domain/repositories/sample.repository';
+import { type SampleRecord } from '<%= props.scope %>/domain-types';
+
+@injectable()
+export class CreateSampleUseCase {
+  constructor(
+    @inject('SampleRepository')
+    private readonly samples: SampleRepository,
+  ) {}
+
+  async execute(input: Omit<SampleRecord, 'id'>): Promise<Result<SampleRecord>> {
+    const created = SampleEntity.create(input);
+    if (created.isFail()) {
+      return Fail(created.error());
+    }
+
+    const persisted = await this.samples.save(created.value());
+    if (persisted.isFail()) {
+      return Fail(persisted.error());
+    }
+
+    return Ok(persisted.value().toRecord());
+  }
+}
+
+export function makeCreateSampleUseCase(
+  samples: SampleRepository,
+): CreateSampleUseCase {
+  return new CreateSampleUseCase(samples);
+}

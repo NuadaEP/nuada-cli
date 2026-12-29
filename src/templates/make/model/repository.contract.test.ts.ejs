@@ -1,0 +1,21 @@
+import { <%- props.domainClass %> } from '../../../../src/context/<%- props.contextKebab %>/<%- props.domainModulePath %>';
+import { InMemory<%- props.pascal %>Repository } from '../in-memory-<%- props.kebab %>.repository';
+
+test('contract: repository implements BaseRepository methods', async () => {
+  const repository = new InMemory<%- props.pascal %>Repository();
+  const created = <%- props.domainClass %>.create(<%- props.sampleRecord %>);
+  expect(created.isOk()).toBe(true);
+
+  const saved = await repository.save(created.value());
+  expect(saved.isOk()).toBe(true);
+
+  const listed = await repository.list();
+  expect(listed.isOk()).toBe(true);
+  expect(listed.value()).toHaveLength(1);
+
+  const found = await repository.findById('1');
+  expect(found.isOk()).toBe(true);
+
+  const destroyed = await repository.destroy('1');
+  expect(destroyed.isOk()).toBe(true);
+});

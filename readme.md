@@ -4,56 +4,99 @@ English first. Português abaixo.
 
 ## English
 
-Nuada CLI 2.0.0 generates pnpm + Turborepo monorepos with an Express API, Next.js or React web, and Expo mobile.
+Nuada CLI 2.0.0 generates a pnpm + Turborepo monorepo: Express API, Next.js or React web with Tailwind, and Expo mobile with NativeWind.
+
+Generated API code uses `types-ddd` `Result`, `BaseRepository`, Zod HTTP validators, and Prisma. The canonical API path is `apps/api/src/context/`.
 
 ### Install
 
+Requirements: Node.js `>=20` and pnpm.
+
+This repository is the source of the CLI. Until a release is published, install from source:
+
 ```shell
-npm install nuada -g
-yarn global add nuada
+git clone https://github.com/NuadaEP/nuada-cli.git
+cd nuada-cli
+pnpm install
+pnpm build
+pnpm link --global
 ```
 
-Node.js `>=20`. Generated projects use pnpm.
+Or run the CLI without a global link:
 
-### Create a project
+```shell
+node bin/nuada --help
+```
+
+Generated projects always use pnpm. Do not publish this package unless asked.
+
+### First project
 
 ```shell
 nuada new my-app --yes --full
+cd my-app
+pnpm install
+pnpm test
 ```
 
-Slice flags: `--full`, `--api-only`, `--web-only`, `--mobile-only`, `--api-web`, `--api-mobile`, `--mobile-web`. No slice flag means `--full`.
+Slice flags: `--full` (default), `--api-only`, `--web-only`, `--mobile-only`, `--api-web`, `--api-mobile`, `--mobile-web`.
 
 Web: `--next` (default) or `--react`.
 
-`nuada new` writes `nuada.config.json`, command skills, stack skills, CI, and the quality gate.
+`nuada new` writes `nuada.config.json`, `nuada.manifest.json`, skills, CI, and the quality gate. The sample context shows Result, Zod, BaseRepository, and a Tailwind or NativeWind screen.
 
-### Generate structure
+### Commands
 
-Read `nuada.config.json`, then run `make:*` from the project root. See [docs/commands.md](docs/commands.md).
+Run `make:*` and `recipe:*` from the generated project root.
 
-Canonical API path: `apps/api/src/context/`.
+| Request         | Command                                           |
+| --------------- | ------------------------------------------------- |
+| CRUD module     | `nuada recipe:crud billing invoice amount:number` |
+| JWT auth        | `nuada recipe:auth`                               |
+| Upload          | `nuada recipe:upload`                             |
+| Model           | `nuada make:model billing invoice amount:number`  |
+| Adapter         | `nuada make:adapter mail --yes --context billing` |
+| Public endpoint | `nuada make:controller billing invoice --public`  |
+
+`make:*` and `recipe:*` accept `--dry-run` and `--json`.
+
+See [docs/commands.md](docs/commands.md).
+
+### Architecture
+
+controller → use-case → domain → repository. Domain does not import Express, HTTP, or Prisma. Endpoints are private unless they use `@Public()`.
+
+See [docs/architecture.md](docs/architecture.md).
+
+### LLMs
+
+Read `AGENTS.md`, `nuada.config.json`, and `nuada.manifest.json`. Pass `--yes`. Do not invent generated structure. After a command, read `docs/llm/last-delta.md`.
+
+See [docs/llm.md](docs/llm.md) and [docs/llm/commands.md](docs/llm/commands.md).
 
 ### Docs
 
+- [docs/setup.md](docs/setup.md)
 - [docs/commands.md](docs/commands.md)
 - [docs/architecture.md](docs/architecture.md)
-- [docs/setup.md](docs/setup.md)
-- [docs/migration-v1.md](docs/migration-v1.md)
+- [docs/llm.md](docs/llm.md)
 - [docs/llm/commands.md](docs/llm/commands.md)
+- [docs/migration-v1.md](docs/migration-v1.md)
 - [AGENTS.md](AGENTS.md)
 
 ## Português
 
-A Nuada CLI 2.0.0 gera monorepos pnpm + Turborepo com API Express, web Next.js ou React, e mobile Expo.
+A Nuada CLI 2.0.0 gera um monorepo pnpm + Turborepo com API Express, web Next.js ou React com Tailwind, e mobile Expo com NativeWind.
+
+A API gerada usa `Result` do `types-ddd`, `BaseRepository`, validadores Zod e Prisma. O caminho canônico é `apps/api/src/context/`.
+
+Instale a partir deste repositório com `pnpm install`, `pnpm build` e `pnpm link --global`. Projetos gerados usam pnpm.
 
 ```shell
-npm install nuada -g
 nuada new my-app --yes --full
 ```
 
-Sem flag de recorte, `nuada new` equivale a `--full`. O padrão do web é Next.js.
-
-O projeto gerado recebe `nuada.config.json`, skills, CI e quality gate. Use os `make:*` para criar estrutura. Não migramos projetos v1 automaticamente; veja [docs/migration-v1.md](docs/migration-v1.md).
+Sem flag de recorte, `nuada new` equivale a `--full`. O padrão do web é Next.js. Use `make:*` e `recipe:*` para criar estrutura. Não publique no npm a menos que peçam. Não migramos projetos v1 automaticamente; veja [docs/migration-v1.md](docs/migration-v1.md).
 
 ## License
 

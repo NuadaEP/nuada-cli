@@ -2,9 +2,16 @@
 
 Pass `--yes` and answer flags. Do not start interactive prompts. `--help` prints flags for a command.
 
+`make:*` and `recipe:*` accept `--dry-run` and `--json`.
+
+Read `nuada.config.json` and `nuada.manifest.json` first. After a command, read `docs/llm/last-delta.md`.
+
 | Intent               | Command                                             | Flags                                                                                                                                                                                                    | Precondition           |
 | -------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
 | Create project       | `nuada new <name>`                                  | `--yes`, `--full`/`--api-only`/`--web-only`/`--mobile-only`/`--api-web`/`--api-mobile`/`--mobile-web`, `--next`/`--react`, `--database`, `--protocol`, `--auth`, `--oauth:<strategy>`, `--ttl`, `--http` | No `nuada.config.json` |
+| CRUD recipe          | `nuada recipe:crud <context> <name> <field:type>`   | field list; `--dry-run`, `--json`                                                                                                                                                                        | `apps.api`             |
+| Auth recipe          | `nuada recipe:auth`                                 | `--dry-run`, `--json`                                                                                                                                                                                    | `apps.api`             |
+| Upload recipe        | `nuada recipe:upload`                               | `--dry-run`, `--json`                                                                                                                                                                                    | `apps.api`             |
 | Add auth             | `nuada make:authentication`                         | `--jwt` or `--oauth:<strategy>`                                                                                                                                                                          | `apps.api`             |
 | Add controller       | `nuada make:controller <context> <name>`            | `--public`                                                                                                                                                                                               | `apps.api`             |
 | Add model            | `nuada make:model <context> <name> <field:type>`    | field list; `--aggregate` writes `domain/modules/aggregates/*.aggregate.ts`                                                                                                                              | `apps.api`             |

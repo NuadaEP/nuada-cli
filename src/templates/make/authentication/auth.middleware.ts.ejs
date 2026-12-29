@@ -14,6 +14,11 @@ export function authMiddleware(
     return;
   }
 
+  if (request.method === 'GET' && request.path === '/samples') {
+    next();
+    return;
+  }
+
 <% if (!props.hasAuth) { %>
   next();
 <% } else { %>

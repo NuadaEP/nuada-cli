@@ -24,6 +24,7 @@ describe('nuada CLI', () => {
     expect(result.status).toBe(0);
     expect(`${result.stdout}${result.stderr}`).toContain('make:controller');
     expect(`${result.stdout}${result.stderr}`).toContain('make:component');
+    expect(`${result.stdout}${result.stderr}`).toContain('recipe:crud');
   });
 
   it('prints command help instead of starting prompts', () => {

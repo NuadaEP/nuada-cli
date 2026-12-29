@@ -1,6 +1,26 @@
 import { fail, ok, type Processor } from '../shared/domain';
+import { teach } from '../runtime/teach';
 
 const NAME_PATTERN = /^[A-Za-z][A-Za-z0-9-_]*$/;
+
+function nameHint(label: string): { next: string; example: string } {
+  if (label.includes('context')) {
+    return {
+      next: 'pass the bounded context as the first argument',
+      example: 'nuada make:model billing invoice amount:number',
+    };
+  }
+  if (label.includes('adapter')) {
+    return {
+      next: 'pass the adapter name',
+      example: 'nuada make:adapter mail --yes --context billing',
+    };
+  }
+  return {
+    next: `pass a valid ${label}`,
+    example: 'nuada make:scaffold billing invoice amount:number',
+  };
+}
 
 export function isValidName(name: string): boolean {
   return NAME_PATTERN.test(name);
@@ -10,13 +30,19 @@ export function requireName(
   name: string | undefined,
   label = 'name',
 ): Processor<string> {
+  const hint = nameHint(label);
+
   if (!name || name.trim() === '') {
-    return fail(`Missing ${label}.`);
+    return fail(teach(`Missing ${label}.`, hint.next, hint.example));
   }
 
   if (!isValidName(name)) {
     return fail(
-      `Invalid ${label} "${name}". Use letters, numbers, hyphens, or underscores.`,
+      teach(
+        `Invalid ${label} "${name}". Use letters, numbers, hyphens, or underscores.`,
+        hint.next,
+        hint.example,
+      ),
     );
   }
 

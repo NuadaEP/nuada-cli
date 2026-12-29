@@ -5,6 +5,7 @@ import { parseSample } from './sample';
 
 export interface Sdk {
   listSamples(): Promise<SampleRecord[]>;
+  createSample(input: { name: string }): Promise<SampleRecord>;
 }
 
 export function createSdk(baseUrl: string): Sdk {
@@ -20,6 +21,18 @@ export function createSdk(baseUrl: string): Sdk {
 <% } else { %>
       const payload = await http.get<unknown[]>('/samples');
       return payload.map((item) => parseSample(item));
+<% } %>
+    },
+    async createSample(input: { name: string }): Promise<SampleRecord> {
+<% if (props.isGraphql) { %>
+      const payload = await http.post<{ data: { createSample: unknown } }>('/graphql', {
+        query: 'mutation ($name: String!) { createSample(name: $name) { id name } }',
+        variables: { name: input.name },
+      });
+      return parseSample(payload.data.createSample);
+<% } else { %>
+      const payload = await http.post<unknown>('/samples', input);
+      return parseSample(payload);
 <% } %>
     },
   };

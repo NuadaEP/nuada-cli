@@ -4,7 +4,9 @@ English first. Português abaixo.
 
 ## English
 
-Run commands from the generated project root unless you are creating a project.
+Run commands from the generated project root unless you are creating a project. Pass `--yes` and answer flags. `--help` prints the flags for a command.
+
+`make:*` and `recipe:*` accept `--dry-run` (show files and diffs, write nothing) and `--json` (machine-readable result).
 
 ### `nuada new <project-name>`
 
@@ -16,9 +18,17 @@ Web: `--next` (default) or `--react`.
 
 API setup: `--database postgresql|mysql|sqlite|sqlserver|mongodb|cockroachdb`, `--protocol rest|graphql`, `--auth jwt|oauth|none`, `--oauth:<strategy>`, `--ttl <minutes>`.
 
-`--yes` skips prompts and uses defaults for missing answers. `--help` prints the command flags.
+`--yes` skips prompts and uses defaults for missing answers.
 
-The command writes `nuada.config.json`, skills, CI, and the quality gate.
+The command writes `nuada.config.json`, `nuada.manifest.json`, skills, CI, and the quality gate.
+
+### Recipes
+
+One-screen shortcuts that wrap existing generators:
+
+- `nuada recipe:crud <context> <name> <field:type> [...]` — same artifacts as `make:scaffold`
+- `nuada recipe:auth` — JWT authentication
+- `nuada recipe:upload` — upload middleware with default cardinality and MIME types
 
 ### API
 
@@ -33,6 +43,8 @@ The command writes `nuada.config.json`, skills, CI, and the quality gate.
 
 Canonical path: `apps/api/src/context/`. Tests: `apps/api/test/`.
 
+`make:model` and `make:scaffold` also write contract tests under `apps/api/test/context/<context>/contracts/`.
+
 ### Web and mobile
 
 Web apps ship with Tailwind; Expo apps with NativeWind. Shared `packages/ui` tokens and layout components (`NuadaPage`, `nuadaStyles`) are used in sample pages and generator output.
@@ -43,7 +55,9 @@ Web apps ship with Tailwind; Expo apps with NativeWind. Shared `packages/ui` tok
 
 ## Português
 
-Rode os comandos na raiz do projeto gerado, exceto ao criar o projeto.
+Rode os comandos na raiz do projeto gerado, exceto ao criar o projeto. Passe `--yes` e as flags de resposta.
+
+`make:*` e `recipe:*` aceitam `--dry-run` e `--json`.
 
 ### `nuada new <project-name>`
 
@@ -57,7 +71,13 @@ Setup da API: `--database`, `--protocol`, `--auth`, `--oauth:<strategy>`, `--ttl
 
 `--yes` pula as perguntas e usa os padrões. `--help` mostra as flags do comando.
 
-O comando grava `nuada.config.json`, skills, CI e o quality gate.
+O comando grava `nuada.config.json`, `nuada.manifest.json`, skills, CI e o quality gate.
+
+### Receitas
+
+- `nuada recipe:crud <context> <name> <field:type>`
+- `nuada recipe:auth`
+- `nuada recipe:upload`
 
 ### API
 

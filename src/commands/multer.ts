@@ -3,6 +3,7 @@ import { type GluegunToolbox } from 'gluegun';
 import { generateMulter, MULTER_MIME_CHOICES, parseMaxSize } from '../generators/api';
 import { gluegunAsk, wantsYes } from '../runtime/gluegun-ask';
 import { reportProcessor } from '../runtime/command-result';
+import { teach } from '../runtime/teach';
 
 function asString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() !== '' ? value : undefined;
@@ -52,7 +53,11 @@ module.exports = {
       return reportProcessor(toolbox, {
         success: false,
         data: {
-          message: `Invalid MIME type: ${invalid.join(', ')}. Valid: ${MULTER_MIME_CHOICES.join(', ')}.`,
+          message: teach(
+            `Invalid MIME type: ${invalid.join(', ')}. Valid: ${MULTER_MIME_CHOICES.join(', ')}.`,
+            'pass --mime with a supported type',
+            'nuada make:multer --yes --cardinality single --mime pdf,png',
+          ),
         },
       });
     }

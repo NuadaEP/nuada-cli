@@ -1,6 +1,7 @@
 import 'reflect-metadata';
 import { container } from 'tsyringe';
 
+import { CreateSampleUseCase } from './application/usecases/create-sample.usecase';
 import { ListSamplesUseCase } from './application/usecases/list-samples.usecase';
 import { PrismaSampleRepository } from './infra/repositories/prisma-sample.repository';
 <% if (props.isRest) { %>
@@ -12,6 +13,7 @@ import { SampleResolver } from './infra/presentation/sample.resolver';
 export function registerSampleContext(): void {
   container.register('SampleRepository', { useClass: PrismaSampleRepository });
   container.register(ListSamplesUseCase, { useClass: ListSamplesUseCase });
+  container.register(CreateSampleUseCase, { useClass: CreateSampleUseCase });
 <% if (props.isRest) { %>
   container.register(SampleController, { useClass: SampleController });
 <% } %><% if (props.isGraphql) { %>

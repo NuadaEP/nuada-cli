@@ -9,6 +9,7 @@ import { loadProject, requireApi } from '../generators/api/project';
 import { requireName, toKebabCase } from '../naming';
 import { gluegunAsk, wantsYes } from '../runtime/gluegun-ask';
 import { reportProcessor } from '../runtime/command-result';
+import { teach } from '../runtime/teach';
 
 function asString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() !== '' ? value.trim() : undefined;
@@ -60,14 +61,23 @@ module.exports = {
         return reportProcessor(toolbox, {
           success: false,
           data: {
-            message:
+            message: teach(
               'Missing --context. Pass --context <bounded-context>|shared with --yes.',
+              'nuada make:adapter <name> --yes --context <bounded-context>|shared',
+              'nuada make:adapter mail --yes --context billing',
+            ),
           },
         });
       }
       return reportProcessor(toolbox, {
         success: false,
-        data: { message: 'No bounded context selected.' },
+        data: {
+          message: teach(
+            'No bounded context selected.',
+            'pass --context <bounded-context>|shared',
+            'nuada make:adapter mail --yes --context shared',
+          ),
+        },
       });
     }
 
@@ -75,7 +85,11 @@ module.exports = {
       return reportProcessor(toolbox, {
         success: false,
         data: {
-          message: `Unknown target "${target}". Choose one of: ${targets.join(', ')}.`,
+          message: teach(
+            `Unknown target "${target}". Choose one of: ${targets.join(', ')}.`,
+            'use an existing bounded context or shared',
+            'nuada make:adapter mail --yes --context sample',
+          ),
         },
       });
     }

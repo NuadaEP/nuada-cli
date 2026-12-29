@@ -71,6 +71,7 @@ gravarJson(path.join(SAIDA, 'report.json'), {
   tabelas: { baseline, atual },
   contexto,
   erros: atual.erros || {},
+  violations: atual.violations?.items ?? [],
 });
 gravarJson(path.join(SAIDA, 'baseline.proposto.json'), ordenar(proporBaseline(baseline, atual)));
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md}\n`);

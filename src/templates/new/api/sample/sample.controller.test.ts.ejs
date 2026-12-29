@@ -1,4 +1,5 @@
 import { SampleController } from '../../../../../src/context/sample/infra/presentation/sample.controller';
+import { makeCreateSampleUseCase } from '../../../../../src/context/sample/application/usecases/create-sample.usecase';
 import { makeListSamplesUseCase } from '../../../../../src/context/sample/application/usecases/list-samples.usecase';
 import { SampleEntity } from '../../../../../src/context/sample/domain/modules/entities/sample.entity';
 import { InMemorySampleRepository } from '../../in-memory-sample.repository';
@@ -6,8 +7,10 @@ import { InMemorySampleRepository } from '../../in-memory-sample.repository';
 test('returns samples from the controller', async () => {
   const seeded = SampleEntity.create({ id: '1', name: 'alpha' });
   expect(seeded.isOk()).toBe(true);
+  const repository = new InMemorySampleRepository([seeded.value()]);
   const controller = new SampleController(
-    makeListSamplesUseCase(new InMemorySampleRepository([seeded.value()])),
+    makeListSamplesUseCase(repository),
+    makeCreateSampleUseCase(repository),
   );
 
   const json = jest.fn();

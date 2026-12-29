@@ -235,6 +235,13 @@ function apiActions(props: TemplateProps): Action[] {
       'apps/api/test/context/sample/application/usecases/list-samples.usecase.test.ts',
       props,
     ),
+    withTest(
+      'new/api/sample/create-sample.usecase.ts.ejs',
+      'apps/api/src/context/sample/application/usecases/create-sample.usecase.ts',
+      'new/api/sample/create-sample.usecase.test.ts.ejs',
+      'apps/api/test/context/sample/application/usecases/create-sample.usecase.test.ts',
+      props,
+    ),
     file(
       'new/api/sample/prisma-sample.repository.ts.ejs',
       'apps/api/src/context/sample/infra/repositories/prisma-sample.repository.ts',

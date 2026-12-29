@@ -82,6 +82,9 @@ export function skillsForConfig(config: NuadaConfig): SkillSource[] {
   if (config.apps.api) {
     skills.push(
       NUADA('nuada-api'),
+      NUADA('nuada-add-field'),
+      NUADA('nuada-create-adapter'),
+      NUADA('nuada-public-endpoint'),
       NUADA('express-api'),
       VENDOR('prisma-cli', 'prisma/skills', 'prisma-cli/SKILL.md'),
       VENDOR('prisma-client-api', 'prisma/skills', 'prisma-client-api/SKILL.md'),
@@ -161,4 +164,7 @@ export const CLI_COMMAND_SKILLS: SkillSource[] = [
   NUADA('nuada-api'),
   NUADA('nuada-web'),
   NUADA('nuada-mobile'),
+  NUADA('nuada-add-field'),
+  NUADA('nuada-create-adapter'),
+  NUADA('nuada-public-endpoint'),
 ];

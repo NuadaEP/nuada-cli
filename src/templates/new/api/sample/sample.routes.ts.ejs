@@ -1,10 +1,13 @@
 import { Router } from 'express';
 import { container } from 'tsyringe';
 
-import { validateQuery } from '../../../../shared/http/validate';
+import { validateBody, validateQuery } from '../../../../shared/http/validate';
 
 import { SampleController } from './sample.controller';
-import { listSamplesQuerySchema } from './validators/sample.validator';
+import {
+  createSampleBodySchema,
+  listSamplesQuerySchema,
+} from './validators/sample.validator';
 
 export const sampleRoutes: Router = Router();
 
@@ -13,5 +16,13 @@ sampleRoutes.get(
   validateQuery(listSamplesQuerySchema),
   (request, response) => {
     void container.resolve(SampleController).index(request, response);
+  },
+);
+
+sampleRoutes.post(
+  '/samples',
+  validateBody(createSampleBodySchema),
+  (request, response) => {
+    void container.resolve(SampleController).store(request, response);
   },
 );

@@ -25,5 +25,9 @@ module.exports = {
     print.info(
       '  nuada make:context [--web|--mobile] <name> [field:type ...] [--type ExistingType]',
     );
+    print.info('  nuada recipe:crud <context> <name> <field:type>');
+    print.info('  nuada recipe:auth');
+    print.info('  nuada recipe:upload');
+    print.info('  make:* and recipe:* accept --dry-run and --json');
   },
 };
