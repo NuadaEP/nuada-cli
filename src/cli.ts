@@ -1,6 +1,12 @@
 import { build } from 'gluegun';
 
+import { commandArgsFromArgv, maybePrintCommandHelp } from './runtime/help';
+
 async function run(argv: string[] | NodeJS.Process): Promise<unknown> {
+  if (maybePrintCommandHelp(commandArgsFromArgv(argv))) {
+    return;
+  }
+
   const cli = build()
     .brand('nuada')
     .src(__dirname)

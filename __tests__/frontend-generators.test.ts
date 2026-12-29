@@ -206,6 +206,30 @@ describe('frontend make commands', () => {
     ).toBe(true);
   });
 
+  it('reuses SDK context types across web and mobile', async () => {
+    const root = await createProject('harbor-share', 'mobile-web');
+
+    expect(
+      run(['make:context', '--web', 'cart', 'itemCount:number'], root).status,
+    ).toBe(0);
+
+    const mismatch = run(['make:context', '--mobile', 'cart', 'label:string'], root);
+    expect(mismatch.status).toBe(1);
+    expect(`${mismatch.stdout}${mismatch.stderr}`).toContain('different shape');
+
+    const mobile = run(['make:context', '--mobile', 'cart', 'itemCount:number'], root);
+    expect(mobile.status).toBe(0);
+    expect(
+      fs.existsSync(path.join(root, 'apps/web/src/contexts/cart-context.tsx')),
+    ).toBe(true);
+    expect(
+      fs.existsSync(path.join(root, 'apps/mobile/src/contexts/cart-context.tsx')),
+    ).toBe(true);
+    expect(
+      fs.readFileSync(path.join(root, 'packages/sdk/src/cart.ts'), 'utf8'),
+    ).toContain('itemCount: number');
+  });
+
   it('references an existing type from a context field', async () => {
     const root = await createProject('harbor', 'mobile-web');
 

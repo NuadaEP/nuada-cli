@@ -84,6 +84,39 @@ function assertMissing(projectRoot: string, targets: string[]): Processor<void> 
   return ok('Targets are available.');
 }
 
+function reusableContextSdk(
+  projectRoot: string,
+  kebab: string,
+  pascal: string,
+  fields: ResolvedContextField[],
+): Processor<boolean> {
+  const source = path.join(projectRoot, 'packages/sdk/src', `${kebab}.ts`);
+  const test = path.join(projectRoot, 'packages/sdk/test', `${kebab}.test.ts`);
+  const sourceExists = fs.existsSync(source);
+  const testExists = fs.existsSync(test);
+
+  if (!sourceExists && !testExists) {
+    return ok('SDK types are available.', false);
+  }
+
+  if (!sourceExists || !testExists) {
+    return fail(`SDK files for ${kebab} are incomplete.`);
+  }
+
+  const current = fs.readFileSync(source, 'utf8');
+  const sameShape =
+    current.includes(`export interface ${pascal}State`) &&
+    fields.every((field) => current.includes(`${field.name}: ${field.tsType};`));
+
+  if (!sameShape) {
+    return fail(
+      `SDK type ${pascal}State already exists with a different shape. Reuse the same fields or pick a different context name.`,
+    );
+  }
+
+  return ok('Reusing existing SDK types.', true);
+}
+
 function withTest(
   template: string,
   target: string,
@@ -283,7 +316,17 @@ async function generateContext(
   const source = contextSourcePath(project.target, request.name);
   const testTarget = frontendTestPath(source);
   const kebab = toKebabCase(request.name);
-  const extraTargets = fields.length > 0 ? sdkTargets(kebab) : [];
+  const pascal = toPascalCase(request.name);
+  const sdkReuse =
+    fields.length > 0
+      ? reusableContextSdk(project.projectRoot, kebab, pascal, resolvedFields)
+      : ok('No SDK types to reuse.', false);
+  if (!sdkReuse.success || sdkReuse.data.data === undefined) {
+    return fail(sdkReuse.data.message);
+  }
+
+  const extraTargets =
+    fields.length > 0 && !sdkReuse.data.data ? sdkTargets(kebab) : [];
   const missing = assertMissing(project.projectRoot, [
     source,
     testTarget,
@@ -293,7 +336,6 @@ async function generateContext(
     return fail(missing.data.message);
   }
 
-  const pascal = toPascalCase(request.name);
   const camel = toCamelCase(request.name);
   const props = {
     ...baseProps(project.config, request.name, project.target),
@@ -327,7 +369,7 @@ async function generateContext(
     ),
   ];
 
-  if (resolvedFields.length > 0) {
+  if (resolvedFields.length > 0 && !sdkReuse.data.data) {
     actions.push(
       withTest(
         'make/context/sdk.ts.ejs',

@@ -26,6 +26,18 @@ describe('nuada CLI', () => {
     expect(`${result.stdout}${result.stderr}`).toContain('make:component');
   });
 
+  it('prints command help instead of starting prompts', () => {
+    const created = run(['new', '--help']);
+    expect(created.status).toBe(0);
+    expect(created.stdout).toContain('Usage: nuada new <project-name>');
+    expect(created.stdout).not.toContain('Project name?');
+
+    const multer = run(['make:multer', '--help']);
+    expect(multer.status).toBe(0);
+    expect(multer.stdout).toContain('Usage: nuada make:multer');
+    expect(multer.stdout).not.toContain('Upload cardinality?');
+  });
+
   it('creates a project with nuada new --yes', () => {
     const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'nuada-cli-'));
     const result = run(

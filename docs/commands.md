@@ -16,7 +16,7 @@ Web: `--next` (default) or `--react`.
 
 API setup: `--database postgresql|mysql|sqlite|sqlserver|mongodb|cockroachdb`, `--protocol rest|graphql`, `--auth jwt|oauth|none`, `--oauth:<strategy>`, `--ttl <minutes>`.
 
-`--yes` skips prompts and uses defaults for missing answers.
+`--yes` skips prompts and uses defaults for missing answers. `--help` prints the command flags.
 
 The command writes `nuada.config.json`, skills, CI, and the quality gate.
 
@@ -52,7 +52,7 @@ Web: `--next` (padrão) ou `--react`.
 
 Setup da API: `--database`, `--protocol`, `--auth`, `--oauth:<strategy>`, `--ttl`.
 
-`--yes` pula as perguntas e usa os padrões.
+`--yes` pula as perguntas e usa os padrões. `--help` mostra as flags do comando.
 
 O comando grava `nuada.config.json`, skills, CI e o quality gate.
 
