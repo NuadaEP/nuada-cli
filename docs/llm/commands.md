@@ -1,6 +1,6 @@
 # LLM command table
 
-Pass `--yes` and answer flags. Do not start interactive prompts.
+Pass `--yes` and answer flags. Do not start interactive prompts. `--help` prints flags for a command.
 
 | Intent               | Command                                             | Flags                                                                                                                                                                                                    | Precondition           |
 | -------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |

@@ -1,7 +1,7 @@
 import { type RequestHandler } from 'express';
 import multer from 'multer';
 
-const allowed = <%- JSON.stringify(props.mimeTypes) %>;
+const allowed: string[] = <%- JSON.stringify(props.mimeTypes) %>;
 
 export const upload = multer({
   storage: multer.memoryStorage(),

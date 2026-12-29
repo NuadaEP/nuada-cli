@@ -161,6 +161,18 @@ describe('api make commands', () => {
     );
   });
 
+  it('types the multer allow-list when every mime is accepted', () => {
+    const root = createProject('rest');
+    const result = run(
+      ['make:multer', '--yes', '--cardinality', 'single', '--mime', 'all'],
+      root,
+    );
+    expect(result.status).toBe(0);
+    expect(
+      fs.readFileSync(path.join(root, 'apps/api/src/shared/http/upload.ts'), 'utf8'),
+    ).toContain('const allowed: string[] = [];');
+  });
+
   it('generates a graphql scaffold with resolver wiring', () => {
     const root = createProject('graphql');
     const result = run(
