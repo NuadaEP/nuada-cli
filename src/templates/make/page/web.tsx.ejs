@@ -1,0 +1,11 @@
+export function <%= props.camel %>Title(): string {
+  return '<%= props.pascal %>';
+}
+
+export function <%= props.pascal %>Page() {
+  return (
+    <main>
+      <h1>{<%= props.camel %>Title()}</h1>
+    </main>
+  );
+}

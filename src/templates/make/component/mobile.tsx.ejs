@@ -1,0 +1,13 @@
+import { Text, View } from 'react-native';
+
+import { <%= props.camel %>Label } from './<%= props.kebab %>-label';
+
+export { <%= props.camel %>Label };
+
+export function <%= props.pascal %>() {
+  return (
+    <View className="p-4">
+      <Text className="text-base font-semibold">{<%= props.camel %>Label()}</Text>
+    </View>
+  );
+}

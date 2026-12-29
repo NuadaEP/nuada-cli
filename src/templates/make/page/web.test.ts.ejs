@@ -1,0 +1,5 @@
+import { <%= props.camel %>Title } from '<%= props.importPath %>';
+
+test('exposes the <%= props.pascal %> page title', () => {
+  expect(<%= props.camel %>Title()).toBe('<%= props.pascal %>');
+});

@@ -21,6 +21,8 @@ module.exports = {
     print.info('  nuada make:multer');
     print.info('  nuada make:component [--web|--mobile] <name>');
     print.info('  nuada make:page [--web|--mobile] <name>');
-    print.info('  nuada make:context [--web|--mobile] <name>');
+    print.info(
+      '  nuada make:context [--web|--mobile] <name> [field:type ...] [--type ExistingType]',
+    );
   },
 };

@@ -1,0 +1,11 @@
+export function <%= props.camel %>Label(): string {
+  return '<%= props.pascal %>';
+}
+
+export function <%= props.pascal %>() {
+  return (
+    <section>
+      <h2>{<%= props.camel %>Label()}</h2>
+    </section>
+  );
+}

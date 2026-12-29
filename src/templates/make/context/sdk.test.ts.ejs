@@ -1,0 +1,7 @@
+import { parse<%= props.pascal %>State } from '../src/<%= props.kebab %>';
+
+test('parses <%= props.pascal %> state', () => {
+  expect(parse<%= props.pascal %>State(<%- props.sampleValue %>)).toEqual(
+    <%- props.sampleValue %>,
+  );
+});

@@ -1,0 +1,11 @@
+import { <%= props.camel %>Defaults } from '<%= props.importPath %>';
+
+test('exposes the <%= props.pascal %> context defaults', () => {
+<% if (props.referencedType) { %>
+  expect(<%= props.camel %>Defaults()).toBeNull();
+<% } else if (props.hasFields) { %>
+  expect(<%= props.camel %>Defaults()).toEqual(<%- props.sampleValue %>);
+<% } else { %>
+  expect(<%= props.camel %>Defaults()).toEqual({ ready: false });
+<% } %>
+});
