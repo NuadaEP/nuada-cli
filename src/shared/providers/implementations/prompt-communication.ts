@@ -9,6 +9,7 @@ export class PromptCommunication implements Communicate.Execute {
       this.toolbox.print.success(data.message);
       return;
     }
+
     if (data.type === 'error') {
       this.toolbox.print.error(data.message);
       return;

@@ -1,26 +1,19 @@
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 import { build } from 'gluegun';
 
-/**
- * Create the cli and kick it off
- */
-async function run(argv: NodeJS.Process): Promise<any> {
-  // create a CLI runtime
+async function run(argv: string[] | NodeJS.Process): Promise<unknown> {
   const cli = build()
     .brand('nuada')
     .src(__dirname)
     .plugins('./node_modules', { matching: 'nuada-*', hidden: true })
-    .help() // provides default for help, h, --help, -h
-    .version() // provides default for version, v, --version, -v
+    .help()
+    .version()
     .create();
-  // enable the following method if you'd like to skip loading one of these core extensions
-  // this can improve performance if they're not necessary for your project:
-  // .exclude(['meta', 'strings', 'print', 'filesystem', 'semver', 'system', 'prompt', 'http', 'template', 'patching'])
-  // and run it
-  const toolbox = await cli.run(argv);
 
-  // send it back (for testing, mostly)
-  return toolbox;
+  return cli.run(argv);
 }
 
 module.exports = { run };
+
+if (require.main === module) {
+  void run(process.argv);
+}

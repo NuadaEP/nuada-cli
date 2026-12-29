@@ -4,39 +4,43 @@ on:
   pull_request:
     branches:
       - master
+  push:
+    branches:
+      - master
 
 jobs:
-  build:
+  ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
         with:
-          fetch-depth: 0
+          version: 10.33.4
 
-      - uses: actions/cache@v1
+      - uses: actions/setup-node@v4
         with:
-          path: ~/.cache/yarn
-          key: ${{ runner.os }}-yarn-${{ hashFiles(format('{0}{1}', github.workspace, '/yarn.lock')) }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          node-version: 22
+          cache: pnpm
 
-      - name: Install NodeJS
-        uses: actions/setup-node@v1
-        with:
-          node-version: 14.x
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-      - name: Install Dependencies
-        run: |
-          node --version
-          npm --version
-          yarn --version
-          yarn install
+      - name: Format
+        run: pnpm format:check
 
-      - name: Run Prettier
-        run: yarn format
+      - name: Lint
+        run: pnpm lint
 
-      - name: Run Code Lint
-        run: yarn lint
+      - name: Typecheck
+        run: pnpm typecheck
 
-      - name: Check Commit Messages
-        uses: wagoid/commitlint-github-action@v2
+      - name: Test
+        run: pnpm test:coverage
+
+      - name: Build
+        run: pnpm build
+
+      - name: Check commit messages
+        if: github.event_name == 'pull_request'
+        uses: wagoid/commitlint-github-action@v6

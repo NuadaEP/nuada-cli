@@ -2,26 +2,23 @@ import { type GluegunToolbox } from 'gluegun';
 
 module.exports = {
   name: 'nuada',
-  description: "Let's help you to create your project faster",
+  description: 'Generate and extend a Nuada monorepo',
   run: async (toolbox: GluegunToolbox) => {
-    const {
-      print: { warning },
-    } = toolbox;
+    const { print } = toolbox;
 
-    warning('Type some command like:');
-    warning('$ nuada new <project-name>');
-    warning('$ nuada make:controller <controller-name>');
-    warning(
-      '$ nuada make:validator <validator-name> <field:type>|<field:relational=model_ref>'
-    );
-    warning(
-      '$ nuada make:model <model-name> <field:type>|<field:relational=model_ref>'
-    );
-    warning(
-      '$ nuada make:scaffold <scaffold-name> <field:type>|<field:relational=model_ref>'
-    );
-    warning('$ nuada make:auth');
-    warning('$ nuada make:axios');
-    warning('$ nuada make:multer');
+    print.info('Nuada CLI 2.0.0');
+    print.info('');
+    print.info('Usage:');
+    print.info('  nuada new <project-name> [--full] [--yes]');
+    print.info('  nuada make:authentication [--jwt]');
+    print.info('  nuada make:controller <context> <name>');
+    print.info('  nuada make:model <context> <name> <field:type>');
+    print.info('  nuada make:scaffold <context> <name> <field:type>');
+    print.info('  nuada make:validator <name> <field:type>');
+    print.info('  nuada make:http [--fetch|--axios]');
+    print.info('  nuada make:multer');
+    print.info('  nuada make:component [--web|--mobile] <name>');
+    print.info('  nuada make:page [--web|--mobile] <name>');
+    print.info('  nuada make:context [--web|--mobile] <name>');
   },
 };
