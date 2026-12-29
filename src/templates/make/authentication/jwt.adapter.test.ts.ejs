@@ -1,0 +1,6 @@
+import { signJwt, verifyJwt } from '../../../src/shared/auth/jwt.adapter';
+
+test('signs and verifies a jwt', () => {
+  const token = signJwt({ sub: 'user-1' });
+  expect(verifyJwt(token).sub).toBe('user-1');
+});

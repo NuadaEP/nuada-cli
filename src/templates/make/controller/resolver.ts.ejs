@@ -1,0 +1,40 @@
+import 'reflect-metadata';
+import { inject, injectable } from 'tsyringe';
+
+import { type <%- props.pascal %>Record } from '<%- props.scope %>/domain-types';
+
+import { Create<%- props.pascal %>UseCase } from '../../application/usecases/create-<%- props.kebab %>.usecase';
+import { List<%- props.pluralPascal %>UseCase } from '../../application/usecases/list-<%- props.pluralKebab %>.usecase';
+
+@injectable()
+export class <%- props.pascal %>Resolver {
+  constructor(
+    @inject(List<%- props.pluralPascal %>UseCase)
+    private readonly listItems: List<%- props.pluralPascal %>UseCase,
+    @inject(Create<%- props.pascal %>UseCase)
+    private readonly createItem: Create<%- props.pascal %>UseCase,
+  ) {}
+
+  async list(): Promise<<%- props.pascal %>Record[]> {
+    const result = await this.listItems.execute();
+    if (!result.ok) {
+      throw new Error(result.error);
+    }
+    return result.value;
+  }
+
+  async get(id: string): Promise<<%- props.pascal %>Record | null> {
+    const items = await this.list();
+    return items.find((item) => item.id === id) ?? null;
+  }
+
+  async create(input: Record<string, unknown>): Promise<<%- props.pascal %>Record> {
+    const result = await this.createItem.execute(
+      input as Omit<<%- props.pascal %>Record, 'id'>,
+    );
+    if (!result.ok) {
+      throw new Error(result.error);
+    }
+    return result.value;
+  }
+}

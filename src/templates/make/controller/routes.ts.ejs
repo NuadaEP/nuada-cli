@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { container } from 'tsyringe';
+
+import { <%- props.pascal %>Controller } from './<%- props.kebab %>.controller';
+
+export const <%- props.camel %>Routes: Router = Router();
+
+<%- props.camel %>Routes.get('/<%- props.pluralKebab %>', (request, response) => {
+  void container.resolve(<%- props.pascal %>Controller).index(request, response);
+});
+
+<%- props.camel %>Routes.post('/<%- props.pluralKebab %>', (request, response) => {
+  void container.resolve(<%- props.pascal %>Controller).store(request, response);
+});

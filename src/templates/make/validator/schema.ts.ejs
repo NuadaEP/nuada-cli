@@ -1,0 +1,18 @@
+import { z } from 'zod';
+
+import { type <%- props.pascal %>Record } from '<%- props.scope %>/domain-types';
+
+export const <%- props.camel %>Schema = z.object({
+  id: z.string().min(1),
+<% props.fields.forEach(function(field) { %>
+  <%- field.camel %>: <%- field.zod %>,
+<% }) %>
+});
+
+export const create<%- props.pascal %>Schema = <%- props.camel %>Schema.omit({ id: true });
+
+export type <%- props.pascal %>Dto = z.infer<typeof <%- props.camel %>Schema>;
+
+export function parse<%- props.pascal %>(input: unknown): <%- props.pascal %>Record {
+  return <%- props.camel %>Schema.parse(input);
+}

@@ -1,0 +1,6 @@
+import { parse<%- props.pascal %>, <%- props.camel %>Schema } from '../src/<%- props.kebab %>';
+
+test('parses a <%- props.kebab %> dto', () => {
+  expect(parse<%- props.pascal %>(<%- props.sampleRecord %>)).toEqual(<%- props.sampleRecord %>);
+  expect(<%- props.camel %>Schema.safeParse({ id: '' }).success).toBe(false);
+});

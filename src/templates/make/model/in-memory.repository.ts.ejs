@@ -1,0 +1,30 @@
+import { type <%- props.pascal %>Entity } from '../../../src/context/<%- props.contextKebab %>/domain/modules/entities/<%- props.kebab %>.entity';
+import { type <%- props.pascal %>Repository } from '../../../src/context/<%- props.contextKebab %>/domain/repositories/<%- props.kebab %>.repository';
+
+export class InMemory<%- props.pascal %>Repository implements <%- props.pascal %>Repository {
+  constructor(private items: <%- props.pascal %>Entity[] = []) {}
+
+  async list(): Promise<<%- props.pascal %>Entity[]> {
+    return this.items;
+  }
+
+  async findById(id: string): Promise<<%- props.pascal %>Entity | undefined> {
+    return this.items.find((item) => item.id.value() === id);
+  }
+
+  async create(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity> {
+    this.items = [...this.items, entity];
+    return entity;
+  }
+
+  async update(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity> {
+    this.items = this.items.map((item) =>
+      item.id.value() === entity.id.value() ? entity : item,
+    );
+    return entity;
+  }
+
+  async delete(id: string): Promise<void> {
+    this.items = this.items.filter((item) => item.id.value() !== id);
+  }
+}

@@ -1,34 +1,28 @@
 import { type GluegunToolbox } from 'gluegun';
 
-import { findProjectRoot, readNuadaConfig } from '../config';
+import { generateValidator } from '../generators/api';
 import { requireName } from '../naming';
 import { parseFieldSpecs } from '../parsers';
-import { pendingGeneration, reportProcessor } from '../runtime/command-result';
+import { reportProcessor } from '../runtime/command-result';
 
 module.exports = {
   name: 'make:validator',
   description: 'Generate Zod schemas and types in packages/sdk',
   run: async (toolbox: GluegunToolbox) => {
     const name = requireName(toolbox.parameters.first, 'validator name');
-    if (!name.success) {
+    if (!name.success || !name.data.data) {
       return reportProcessor(toolbox, name);
     }
 
     const fields = parseFieldSpecs((toolbox.parameters.array ?? []).slice(1));
-    if (!fields.success) {
+    if (!fields.success || !fields.data.data) {
       return reportProcessor(toolbox, fields);
     }
 
-    const root = findProjectRoot(process.cwd());
-    if (!root.success || !root.data.data) {
-      return reportProcessor(toolbox, root);
-    }
-
-    const config = readNuadaConfig(root.data.data);
-    if (!config.success) {
-      return reportProcessor(toolbox, config);
-    }
-
-    return reportProcessor(toolbox, pendingGeneration('nuada make:validator'));
+    const generated = await generateValidator({
+      name: name.data.data,
+      fields: fields.data.data,
+    });
+    return reportProcessor(toolbox, generated);
   },
 };

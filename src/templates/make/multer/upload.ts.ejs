@@ -1,0 +1,20 @@
+import { type RequestHandler } from 'express';
+import multer from 'multer';
+
+const allowed = <%- JSON.stringify(props.mimeTypes) %>;
+
+export const upload = multer({
+  storage: multer.memoryStorage(),
+<% if (props.maxSizeBytes) { %>
+  limits: { fileSize: <%- props.maxSizeBytes %> },
+<% } %>
+  fileFilter: (_request, file, callback) => {
+    if (allowed.length === 0 || allowed.includes(file.mimetype)) {
+      callback(null, true);
+      return;
+    }
+    callback(new Error('Unsupported file type'));
+  },
+});
+
+export const uploadMiddleware: RequestHandler = <%- props.cardinality === 'array' ? "upload.array('files')" : "upload.single('file')" %>;

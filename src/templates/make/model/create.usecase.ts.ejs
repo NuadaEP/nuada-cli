@@ -1,0 +1,27 @@
+import 'reflect-metadata';
+import { inject, injectable } from 'tsyringe';
+
+import { <%- props.pascal %>Entity } from '../../domain/modules/entities/<%- props.kebab %>.entity';
+import { type <%- props.pascal %>Repository } from '../../domain/repositories/<%- props.kebab %>.repository';
+import { ok, type Result } from '../../../../shared/result';
+import { type <%- props.pascal %>Record } from '<%- props.scope %>/domain-types';
+
+@injectable()
+export class Create<%- props.pascal %>UseCase {
+  constructor(
+    @inject('<%- props.pascal %>Repository')
+    private readonly items: <%- props.pascal %>Repository,
+  ) {}
+
+  async execute(input: Omit<<%- props.pascal %>Record, 'id'>): Promise<Result<<%- props.pascal %>Record>> {
+    const entity = <%- props.pascal %>Entity.from(input);
+    const created = await this.items.create(entity);
+    return ok(created.toRecord());
+  }
+}
+
+export function makeCreate<%- props.pascal %>UseCase(
+  items: <%- props.pascal %>Repository,
+): Create<%- props.pascal %>UseCase {
+  return new Create<%- props.pascal %>UseCase(items);
+}

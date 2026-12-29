@@ -1,0 +1,15 @@
+import 'reflect-metadata';
+import { type Request, type Response } from 'express';
+import { injectable } from 'tsyringe';
+
+import { Public } from '../../../../shared/auth/public.decorator';
+import { signJwt } from '../../../../shared/auth/jwt.adapter';
+
+@injectable()
+export class SessionController {
+  @Public()
+  async store(request: Request, response: Response): Promise<void> {
+    const subject = String(request.body?.email ?? 'user');
+    response.json({ token: signJwt({ sub: subject }) });
+  }
+}

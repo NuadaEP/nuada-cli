@@ -1,0 +1,8 @@
+import 'reflect-metadata';
+import { container } from 'tsyringe';
+
+import { SessionController } from './infra/presentation/session.controller';
+
+export function registerAuthContext(): void {
+  container.register(SessionController, { useClass: SessionController });
+}

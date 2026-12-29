@@ -1,0 +1,6 @@
+import { upload, uploadMiddleware } from '../../../src/shared/http/upload';
+
+test('exposes multer upload middleware', () => {
+  expect(upload).toBeDefined();
+  expect(typeof uploadMiddleware).toBe('function');
+});

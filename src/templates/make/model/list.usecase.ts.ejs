@@ -1,0 +1,25 @@
+import 'reflect-metadata';
+import { inject, injectable } from 'tsyringe';
+
+import { type <%- props.pascal %>Repository } from '../../domain/repositories/<%- props.kebab %>.repository';
+import { ok, type Result } from '../../../../shared/result';
+import { type <%- props.pascal %>Record } from '<%- props.scope %>/domain-types';
+
+@injectable()
+export class List<%- props.pluralPascal %>UseCase {
+  constructor(
+    @inject('<%- props.pascal %>Repository')
+    private readonly items: <%- props.pascal %>Repository,
+  ) {}
+
+  async execute(): Promise<Result<<%- props.pascal %>Record[]>> {
+    const items = await this.items.list();
+    return ok(items.map((item) => item.toRecord()));
+  }
+}
+
+export function makeList<%- props.pluralPascal %>UseCase(
+  items: <%- props.pascal %>Repository,
+): List<%- props.pluralPascal %>UseCase {
+  return new List<%- props.pluralPascal %>UseCase(items);
+}

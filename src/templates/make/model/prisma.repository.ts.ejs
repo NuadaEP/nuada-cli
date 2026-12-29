@@ -1,0 +1,49 @@
+import { prisma } from '<%- props.scope %>/database';
+
+import { type <%- props.pascal %>Entity } from '../../domain/modules/entities/<%- props.kebab %>.entity';
+import { type <%- props.pascal %>Repository } from '../../domain/repositories/<%- props.kebab %>.repository';
+import { to<%- props.pascal %>Entity } from '../mappers/<%- props.kebab %>.mapper';
+
+export class Prisma<%- props.pascal %>Repository implements <%- props.pascal %>Repository {
+  async list(): Promise<<%- props.pascal %>Entity[]> {
+    const rows = await prisma.<%- props.prismaDelegate %>.findMany({
+      orderBy: { createdAt: 'asc' },
+    });
+    return rows.map((row) => to<%- props.pascal %>Entity(row));
+  }
+
+  async findById(id: string): Promise<<%- props.pascal %>Entity | undefined> {
+    const row = await prisma.<%- props.prismaDelegate %>.findUnique({ where: { id } });
+    return row ? to<%- props.pascal %>Entity(row) : undefined;
+  }
+
+  async create(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity> {
+    const record = entity.toRecord();
+    const row = await prisma.<%- props.prismaDelegate %>.create({
+      data: {
+        id: record.id,
+<% props.fields.forEach(function(field) { %>
+        <%- field.camel %>: record.<%- field.camel %><%- field.type === 'date' ? ' ? new Date(record.' + field.camel + ') : new Date()' : '' %>,
+<% }) %>
+      },
+    });
+    return to<%- props.pascal %>Entity(row);
+  }
+
+  async update(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity> {
+    const record = entity.toRecord();
+    const row = await prisma.<%- props.prismaDelegate %>.update({
+      where: { id: record.id },
+      data: {
+<% props.fields.forEach(function(field) { %>
+        <%- field.camel %>: record.<%- field.camel %><%- field.type === 'date' ? ' ? new Date(record.' + field.camel + ') : new Date()' : '' %>,
+<% }) %>
+      },
+    });
+    return to<%- props.pascal %>Entity(row);
+  }
+
+  async delete(id: string): Promise<void> {
+    await prisma.<%- props.prismaDelegate %>.delete({ where: { id } });
+  }
+}

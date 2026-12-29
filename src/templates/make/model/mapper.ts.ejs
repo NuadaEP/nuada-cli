@@ -1,0 +1,24 @@
+import { type <%- props.pascal %>Record } from '<%- props.scope %>/domain-types';
+
+import { <%- props.pascal %>Entity } from '../../domain/modules/entities/<%- props.kebab %>.entity';
+
+export interface <%- props.pascal %>Row {
+  id: string;
+<% props.fields.forEach(function(field) { %>
+  <%- field.camel %>: <%- field.tsType === 'string' && field.type === 'date' ? 'Date | string' : field.tsType %>;
+<% }) %>
+  createdAt?: Date | string;
+}
+
+export function to<%- props.pascal %>Entity(row: <%- props.pascal %>Row): <%- props.pascal %>Entity {
+  return <%- props.pascal %>Entity.from({
+    id: row.id,
+<% props.fields.forEach(function(field) { %>
+    <%- field.camel %>: <%- field.type === 'date' ? `typeof row.${field.camel} === 'string' ? row.${field.camel} : row.${field.camel}.toISOString()` : `row.${field.camel}` %>,
+<% }) %>
+  });
+}
+
+export function to<%- props.pascal %>Row(entity: <%- props.pascal %>Entity): <%- props.pascal %>Record {
+  return entity.toRecord();
+}

@@ -1,8 +1,8 @@
 import { type GluegunToolbox } from 'gluegun';
 
-import { findProjectRoot, readNuadaConfig } from '../config';
+import { generateController } from '../generators/api';
 import { requireName } from '../naming';
-import { pendingGeneration, reportProcessor } from '../runtime/command-result';
+import { reportProcessor } from '../runtime/command-result';
 
 module.exports = {
   name: 'make:controller',
@@ -14,20 +14,15 @@ module.exports = {
     }
 
     const name = requireName(toolbox.parameters.second, 'controller name');
-    if (!name.success) {
+    if (!name.success || !context.data.data || !name.data.data) {
       return reportProcessor(toolbox, name);
     }
 
-    const root = findProjectRoot(process.cwd());
-    if (!root.success || !root.data.data) {
-      return reportProcessor(toolbox, root);
-    }
-
-    const config = readNuadaConfig(root.data.data);
-    if (!config.success) {
-      return reportProcessor(toolbox, config);
-    }
-
-    return reportProcessor(toolbox, pendingGeneration('nuada make:controller'));
+    const generated = await generateController({
+      context: context.data.data,
+      name: name.data.data,
+      isPublic: Boolean(toolbox.parameters.options.public),
+    });
+    return reportProcessor(toolbox, generated);
   },
 };

@@ -1,0 +1,19 @@
+import { <%- props.pascal %>Controller } from '<%- props.controllerImportFromTest %>';
+import { makeCreate<%- props.pascal %>UseCase } from '<%- props.controllerImportFromTest.replace("/infra/presentation/" + props.kebab + ".controller", "/application/usecases/create-" + props.kebab + ".usecase") %>';
+import { makeList<%- props.pluralPascal %>UseCase } from '<%- props.controllerImportFromTest.replace("/infra/presentation/" + props.kebab + ".controller", "/application/usecases/list-" + props.pluralKebab + ".usecase") %>';
+import { <%- props.pascal %>Entity } from '<%- props.controllerImportFromTest.replace("/infra/presentation/" + props.kebab + ".controller", "/domain/modules/entities/" + props.kebab + ".entity") %>';
+import { InMemory<%- props.pascal %>Repository } from '<%- props.inMemoryImportFromControllerTest %>';
+
+test('returns <%- props.pluralKebab %> from the controller', async () => {
+  const repository = new InMemory<%- props.pascal %>Repository([
+    <%- props.pascal %>Entity.from(<%- props.sampleRecord %>),
+  ]);
+  const controller = new <%- props.pascal %>Controller(
+    makeList<%- props.pluralPascal %>UseCase(repository),
+    makeCreate<%- props.pascal %>UseCase(repository),
+  );
+
+  const json = jest.fn();
+  await controller.index({} as never, { json, status: jest.fn() } as never);
+  expect(json).toHaveBeenCalledWith([<%- props.sampleRecord %>]);
+});
