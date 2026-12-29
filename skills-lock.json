@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "skills": {
+    "nuada-cli": {
+      "source": "NuadaEP/nuada-cli",
+      "sourceType": "local",
+      "skillPath": "templates/skills/nuada-cli/SKILL.md",
+      "computedHash": "4b3acc151efa62598708e50882fac0e983ae0ba77548fb26dfa0b528aeedb518"
+    },
+    "nuada-new": {
+      "source": "NuadaEP/nuada-cli",
+      "sourceType": "local",
+      "skillPath": "templates/skills/nuada-new/SKILL.md",
+      "computedHash": "812abe5c465c89be3c671d7c7475ad0fd5e328529afed9b461b661e7ab6b362e"
+    },
+    "nuada-api": {
+      "source": "NuadaEP/nuada-cli",
+      "sourceType": "local",
+      "skillPath": "templates/skills/nuada-api/SKILL.md",
+      "computedHash": "3c0ba34177b97b6320784c4cba86e421441605dec15ff9f10f43c86cdf28b8b6"
+    },
+    "nuada-web": {
+      "source": "NuadaEP/nuada-cli",
+      "sourceType": "local",
+      "skillPath": "templates/skills/nuada-web/SKILL.md",
+      "computedHash": "6a0bd5442aa24b28cfa2b221c1588591ca84bbca662d5b28cc5fb5b648a8e848"
+    },
+    "nuada-mobile": {
+      "source": "NuadaEP/nuada-cli",
+      "sourceType": "local",
+      "skillPath": "templates/skills/nuada-mobile/SKILL.md",
+      "computedHash": "ba4c4b9580d453378e9a4bd7372e303ca2e88657828e91e262269d7a7321c3a7"
+    }
+  }
+}

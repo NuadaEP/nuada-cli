@@ -5,6 +5,7 @@ import { type NuadaConfig } from '../config';
 import { runGenerationPipeline } from '../pipeline';
 import { templatesDir } from '../runtime/paths';
 import { fail, ok, type Processor } from '../shared/domain';
+import { installProjectSupport } from '../support/install-project-support';
 import { buildNewProjectActions } from './new-actions';
 
 export async function generateNewProject(
@@ -36,6 +37,12 @@ export async function generateNewProject(
   if (!result.success || !result.data.data) {
     fs.rmSync(projectRoot, { recursive: true, force: true });
     return fail(result.data.message);
+  }
+
+  const support = installProjectSupport(projectRoot, nextConfig);
+  if (!support.success) {
+    fs.rmSync(projectRoot, { recursive: true, force: true });
+    return fail(support.data.message);
   }
 
   const envExample = path.join(projectRoot, '.env.example');

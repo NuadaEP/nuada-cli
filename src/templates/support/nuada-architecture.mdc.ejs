@@ -1,0 +1,15 @@
+---
+description: Nuada architecture and generation rules
+alwaysApply: true
+---
+
+# Nuada architecture
+
+- Read `nuada.config.json` and the `nuada-cli` skill before creating structure.
+- Generate with `nuada new` or `nuada make:*`. Do not write generated files by hand.
+<% if (props.apps.api) { %>- API code lives under `apps/api/src/context/<context>/`. Tests live under `apps/api/test/context/`.
+- controller → use-case → domain. Domain does not import Express, HTTP, or Prisma.
+- Endpoints are private unless they use `@Public()`.
+<% } %><% if (props.apps.web) { %>- Web artifacts use `nuada make:page|component|context --web`.
+<% } %><% if (props.apps.mobile) { %>- Mobile artifacts use `nuada make:page|component|context --mobile`.
+<% } %>- Commands and identifiers stay in English.

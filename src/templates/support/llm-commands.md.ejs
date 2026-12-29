@@ -1,0 +1,21 @@
+# LLM command table
+
+Read `nuada.config.json` first. Pass `--yes` and answer flags. Do not start interactive prompts.
+
+| Intent | Command | Flags | Precondition |
+| --- | --- | --- | --- |
+| Create project | `nuada new <name>` | `--yes`, slice, `--next`/`--react`, `--database`, `--protocol`, `--auth` | No `nuada.config.json` |
+<% if (props.apps.api) { %>| Add auth | `nuada make:authentication` | `--jwt` or `--oauth:<strategy>` | `apps.api` |
+| Add controller | `nuada make:controller <context> <name>` | `--public` | `apps.api` |
+| Add model | `nuada make:model <context> <name> <field:type>` | field list | `apps.api` |
+| Add scaffold | `nuada make:scaffold <context> <name> <field:type>` | field list | `apps.api` |
+| Add validator | `nuada make:validator <name> <field:type>` | field list | `apps.api` |
+| Add HTTP client | `nuada make:http` | `--fetch` or `--axios` | `apps.api` or SDK consumers |
+| Add upload | `nuada make:multer` | `--yes --cardinality --mime [--max-size]` | `apps.api` |
+<% } %><% if (props.apps.web) { %>| Add web page | `nuada make:page --web <name>` | `--web` | `apps.web` |
+| Add web component | `nuada make:component --web <name>` | `--web` | `apps.web` |
+| Add web context | `nuada make:context --web <name> [field:type]` | `--web`, `--type` | `apps.web` |
+<% } %><% if (props.apps.mobile) { %>| Add mobile page | `nuada make:page --mobile <name>` | `--mobile` | `apps.mobile` |
+| Add mobile component | `nuada make:component --mobile <name>` | `--mobile` | `apps.mobile` |
+| Add mobile context | `nuada make:context --mobile <name> [field:type]` | `--mobile`, `--type` | `apps.mobile` |
+<% } %>

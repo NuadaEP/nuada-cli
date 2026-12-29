@@ -1,0 +1,14 @@
+{
+  "toleranciaCobertura": 0.25,
+  "duplicacao": { "linhasMinimas": 6 },
+  "medir": {
+    "raizes": ["apps/", "packages/"],
+    "extensoes": [".ts", ".tsx", ".js", ".mjs", ".cjs"],
+    "excluirSufixos": [".d.ts"],
+    "excluirPrefixos": ["apps/mobile/.expo/"]
+  },
+  "areas": [
+    { "nome": "app", "prefixos": ["apps/", "packages/"], "limiteLinhas": 500, "limiteBytes": 25000 },
+    { "nome": "default", "prefixos": [], "limiteLinhas": 400, "limiteBytes": 20000 }
+  ]
+}

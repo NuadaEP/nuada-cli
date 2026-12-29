@@ -1,0 +1,15 @@
+---
+description: Nuada CLI architecture and generation rules
+alwaysApply: true
+---
+
+# Nuada architecture
+
+- Read `AGENTS.md` and the `nuada-cli` skill before creating structure.
+- Generate projects with `nuada new` and artifacts with `nuada make:*`.
+- API code in generated projects lives under `apps/api/src/context/<context>/`.
+- Tests live in the parallel `test/` tree.
+- controller → use-case → domain. Domain does not import Express, HTTP, or Prisma.
+- Endpoints are private unless they use `@Public()`.
+- Commands and identifiers stay in English.
+- Do not publish to npm unless asked.

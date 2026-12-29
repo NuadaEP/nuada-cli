@@ -4,4 +4,7 @@ module.exports = {
   testEnvironment: 'node',
   roots: ['<rootDir>/test'],
   testMatch: ['**/*.test.ts', '**/*.test.tsx'],
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', 'App.tsx'],
+  coverageDirectory: 'coverage',
+  coverageReporters: ['json-summary', 'cobertura', 'text'],
 };

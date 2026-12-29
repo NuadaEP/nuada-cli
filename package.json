@@ -17,9 +17,14 @@
     "node": ">=20"
   },
   "packageManager": "pnpm@10.33.4",
+  "pnpm": {
+    "overrides": {
+      "cross-spawn": "7.1.2"
+    }
+  },
   "scripts": {
-    "format": "prettier --write \"src/**/*.ts\" \"__tests__/**/*.ts\" \"*.{js,cjs,mjs,json,yml,yaml,md}\"",
-    "format:check": "prettier --check \"src/**/*.ts\" \"__tests__/**/*.ts\" \"*.{js,cjs,mjs,json}\"",
+    "format": "prettier --write \"src/**/*.ts\" \"__tests__/**/*.ts\" \"*.{js,cjs,mjs,json,yml,yaml,md}\" \"!src/templates/**\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"__tests__/**/*.ts\" \"*.{js,cjs,mjs,json}\" \"!src/templates/**\"",
     "clean-build": "rm -rf ./build",
     "compile": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -27,8 +32,11 @@
     "copy-templates": "node scripts/copy-templates.cjs",
     "build": "pnpm clean-build && pnpm compile && pnpm copy-templates",
     "prepublishOnly": "pnpm build",
-    "test": "jest",
-    "test:coverage": "jest --coverage",
+    "test": "jest && node --test scripts/quality/regras.test.mjs",
+    "test:coverage": "jest --coverage && node --test scripts/quality/regras.test.mjs",
+    "quality:collect": "node scripts/quality/coletar.mjs",
+    "quality:gate": "node scripts/quality/quality-gate.mjs",
+    "quality:test": "node --test scripts/quality/regras.test.mjs",
     "watch": "jest --watch",
     "prepare": "husky"
   },

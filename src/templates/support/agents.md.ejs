@@ -1,0 +1,34 @@
+# AGENTS.md
+
+This repository is a Nuada monorepo. Read `nuada.config.json` before creating structure.
+
+## First step
+
+Use the `nuada-cli` skill. Run a `nuada` command. Do not recreate folders, boilerplate, parallel tests, or wiring by hand.
+
+| Need | Command skill |
+| --- | --- |
+| Project does not exist yet | `nuada-new` |
+<% if (props.apps.api) { %>| API module, model, controller, auth, upload, validator, scaffold | `nuada-api` |
+<% } %><% if (props.apps.web) { %>| Web page, component, or context | `nuada-web` |
+<% } %><% if (props.apps.mobile) { %>| Mobile page, component, or context | `nuada-mobile` |
+<% } %>
+Exact flags: `docs/llm/commands.md` and `.agents/skills/nuada-cli/references/commands.md`.
+
+## Layout
+
+<% if (props.apps.api) { %>- API: `apps/api/src/context/<context>/` with tests in `apps/api/test/context/`
+- Flow: controller → use-case → domain. Prisma adapters implement domain ports.
+- `@Public()` marks a public endpoint. Without it the endpoint is private.
+<% } %><% if (props.apps.web) { %>- Web: `apps/web/` (`<%= props.webFramework %>`). Tests in `apps/web/test/`.
+<% } %><% if (props.apps.mobile) { %>- Mobile: `apps/mobile/` (Expo + NativeWind). Tests in `apps/mobile/test/`.
+<% } %>- Shared contracts: `packages/sdk` and `packages/domain-types`.
+<% if (props.hasDatabase) { %>- Database: `packages/database` (Prisma).
+<% } %>
+## After generation
+
+Edit only domain rules the generator does not cover. Keep tests in the parallel `test/` tree.
+
+## Quality
+
+`pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`. CI runs those jobs and the quality gate against `quality/baseline.json`.
