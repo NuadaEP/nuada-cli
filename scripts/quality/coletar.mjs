@@ -141,13 +141,58 @@ function duplicacao(arquivos) {
   return { percentage, fragments };
 }
 
+function parseLintViolations(texto) {
+  const porArquivo = {};
+  const items = [];
+  let currentFile = 'unknown';
+
+  for (const raw of texto.split('\n')) {
+    const line = raw.replace(/\r$/, '');
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+
+    const tsc = trimmed.match(/^(.+?)\((\d+),(\d+)\):\s+error\s+(TS\d+):\s+(.+)$/);
+    if (tsc) {
+      const file = tsc[1].split(path.sep).join('/');
+      const rule = tsc[4];
+      porArquivo[file] ||= {};
+      porArquivo[file][rule] = (porArquivo[file][rule] || 0) + 1;
+      items.push({ file, rule, fix: tsc[5] });
+      continue;
+    }
+
+    if (
+      !/^\s/.test(line) &&
+      !trimmed.startsWith('✖') &&
+      (trimmed.includes('/') || /\.(ts|tsx|mjs|cjs|js)$/.test(trimmed))
+    ) {
+      currentFile = path.relative(RAIZ, trimmed).split(path.sep).join('/');
+      continue;
+    }
+
+    const eslint = line.match(/^\s*(\d+):(\d+)\s+(error|warning)\s+(.+?)\s+(\S+)\s*$/);
+    if (eslint) {
+      const rule = eslint[5];
+      porArquivo[currentFile] ||= {};
+      porArquivo[currentFile][rule] = (porArquivo[currentFile][rule] || 0) + 1;
+      items.push({ file: currentFile, rule, fix: eslint[4].trim() });
+    }
+  }
+
+  return { porArquivo, items };
+}
+
 function violacoes() {
   const r = rodar('pnpm', ['lint']);
   const texto = `${r.stdout}\n${r.stderr}`;
+  const parsed = parseLintViolations(texto);
   const matches = [...texto.matchAll(/^\s*(\d+):(\d+)\s+(error|warning)\s+/gm)];
+  const tscMatches = [...texto.matchAll(/error TS\d+:/g)];
+  const counted = Math.max(matches.length, tscMatches.length, parsed.items.length);
   return {
-    total: r.status === 0 ? 0 : Math.max(matches.length, 1),
-    porArquivo: {},
+    total: r.status === 0 ? 0 : Math.max(counted, 1),
+    porArquivo: parsed.porArquivo,
+    items: parsed.items,
     lintStatus: r.status,
   };
 }

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { fail, ok, type Processor } from '../shared/domain';
+import { teach } from '../runtime/teach';
 import { NUADA_CONFIG_FILENAME, type NuadaConfig } from './types';
 import { validateNuadaConfig } from './validate';
 
@@ -20,7 +21,11 @@ export function findProjectRoot(startDir: string): Processor<string> {
     const parent = path.dirname(current);
     if (parent === current) {
       return fail(
-        `Could not find ${NUADA_CONFIG_FILENAME}. Run this command inside a Nuada project.`,
+        teach(
+          `Could not find ${NUADA_CONFIG_FILENAME}. Run this command inside a Nuada project.`,
+          'nuada new my-app --yes --full',
+          'cd my-app && nuada make:scaffold billing invoice amount:number',
+        ),
       );
     }
 

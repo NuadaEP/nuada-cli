@@ -1,3 +1,4 @@
+import { teach } from '../runtime/teach';
 import { fail, ok, type Processor } from '../shared/domain';
 
 export const FIELD_TYPES = [
@@ -26,7 +27,13 @@ export function parseFieldSpec(input: string): Processor<FieldSpec> {
   const [rawName, rawType] = input.split(':');
 
   if (!rawName || !rawType) {
-    return fail(`Invalid field "${input}". Use field:type.`);
+    return fail(
+      teach(
+        `Invalid field "${input}". Use field:type.`,
+        'pass fields as name:type',
+        'nuada make:model billing invoice amount:number paid:boolean',
+      ),
+    );
   }
 
   const name = rawName.trim();
@@ -35,19 +42,35 @@ export function parseFieldSpec(input: string): Processor<FieldSpec> {
   if (typeToken.startsWith('relation=')) {
     const relation = typeToken.slice('relation='.length);
     if (!relation) {
-      return fail(`Relation field "${name}" is missing a target.`);
+      return fail(
+        teach(
+          `Relation field "${name}" is missing a target.`,
+          'use relation=<model>',
+          'nuada make:model billing invoice owner:relation=user',
+        ),
+      );
     }
 
     return ok('Field parsed.', { name, type: 'relation', relation });
   }
 
   if (typeToken === 'relation') {
-    return fail(`Relation field "${name}" must be relation=<target>.`);
+    return fail(
+      teach(
+        `Relation field "${name}" must be relation=<target>.`,
+        'use relation=<model>',
+        'nuada make:model billing invoice owner:relation=user',
+      ),
+    );
   }
 
   if (!isFieldType(typeToken)) {
     return fail(
-      `Unknown type "${rawType}" for field "${name}". Valid types: ${FIELD_TYPES.join(', ')}.`,
+      teach(
+        `Unknown type "${rawType}" for field "${name}". Valid types: ${FIELD_TYPES.join(', ')}.`,
+        'use a supported field type',
+        'nuada make:model billing invoice amount:number',
+      ),
     );
   }
 
@@ -56,7 +79,13 @@ export function parseFieldSpec(input: string): Processor<FieldSpec> {
 
 export function parseFieldSpecs(inputs: string[]): Processor<FieldSpec[]> {
   if (inputs.length === 0) {
-    return fail('At least one field:type pair is required.');
+    return fail(
+      teach(
+        'At least one field:type pair is required.',
+        'append one or more field:type arguments',
+        'nuada make:model billing invoice amount:number',
+      ),
+    );
   }
 
   const fields: FieldSpec[] = [];

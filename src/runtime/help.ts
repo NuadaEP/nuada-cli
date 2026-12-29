@@ -42,11 +42,28 @@ const COMMAND_HELP: Record<string, string[]> = {
     'Usage: nuada make:model <context> <name> <field:type> [...] [--aggregate]',
     '',
     'Generate a Prisma model, domain entity or aggregate, mapper, and repository.',
+    'Flags: --aggregate  --dry-run  --json',
   ],
   'make:scaffold': [
     'Usage: nuada make:scaffold <context> <name> <field:type> [...]',
     '',
     'Generate a full context module with model, Zod HTTP validators, SDK schema, API, and optional pages.',
+    'Flags: --dry-run  --json',
+  ],
+  'recipe:crud': [
+    'Usage: nuada recipe:crud <context> <name> <field:type> [...] [--dry-run] [--json]',
+    '',
+    'Generate CRUD artifacts by wrapping make:scaffold.',
+  ],
+  'recipe:auth': [
+    'Usage: nuada recipe:auth [--dry-run] [--json]',
+    '',
+    'Generate JWT authentication by wrapping make:authentication --jwt.',
+  ],
+  'recipe:upload': [
+    'Usage: nuada recipe:upload [--dry-run] [--json]',
+    '',
+    'Generate upload middleware by wrapping make:multer with defaults.',
   ],
   'make:validator': [
     'Usage: nuada make:validator <name> <field:type> [...]',

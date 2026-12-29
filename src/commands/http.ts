@@ -3,6 +3,7 @@ import { type GluegunToolbox } from 'gluegun';
 import { generateHttp } from '../generators/api';
 import { loadProject } from '../generators/api/project';
 import { reportProcessor } from '../runtime/command-result';
+import { teach } from '../runtime/teach';
 
 module.exports = {
   name: 'make:http',
@@ -13,7 +14,13 @@ module.exports = {
     if (wantsAxios && wantsFetch) {
       return reportProcessor(toolbox, {
         success: false,
-        data: { message: 'Choose only one HTTP client flag: --fetch or --axios.' },
+        data: {
+          message: teach(
+            'Choose only one HTTP client flag: --fetch or --axios.',
+            'pass a single HTTP client flag',
+            'nuada make:http --fetch',
+          ),
+        },
       });
     }
 

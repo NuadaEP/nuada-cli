@@ -1,0 +1,12 @@
+import { makeCreateSampleUseCase } from '../../../../../src/context/sample/application/usecases/create-sample.usecase';
+import { InMemorySampleRepository } from '../../in-memory-sample.repository';
+
+test('creates a sample', async () => {
+  const repository = new InMemorySampleRepository();
+  const result = await makeCreateSampleUseCase(repository).execute({ name: 'alpha' });
+
+  expect(result.isOk()).toBe(true);
+  const listed = await repository.list();
+  expect(listed.isOk()).toBe(true);
+  expect(listed.value()).toHaveLength(1);
+});

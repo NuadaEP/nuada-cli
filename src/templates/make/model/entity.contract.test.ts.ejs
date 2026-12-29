@@ -1,0 +1,14 @@
+import { <%- props.domainClass %> } from '../../../../src/context/<%- props.contextKebab %>/<%- props.domainModulePath %>';
+
+test('contract: <%- props.kebab %> create() returns Result', () => {
+  const created = <%- props.domainClass %>.create(<%- props.sampleCreateInput %>);
+  expect(created.isOk() || created.isFail()).toBe(true);
+});
+
+test('contract: <%- props.kebab %> toRecord() includes id', () => {
+  const created = <%- props.domainClass %>.create(<%- props.sampleRecord %>);
+  expect(created.isOk()).toBe(true);
+  expect(created.value().toRecord()).toEqual(
+    expect.objectContaining({ id: expect.any(String) }),
+  );
+});

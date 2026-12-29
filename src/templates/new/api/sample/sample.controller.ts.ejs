@@ -2,15 +2,20 @@ import 'reflect-metadata';
 import { type Request, type Response } from 'express';
 import { inject, injectable } from 'tsyringe';
 
+import { CreateSampleUseCase } from '../../application/usecases/create-sample.usecase';
 import { ListSamplesUseCase } from '../../application/usecases/list-samples.usecase';
+import { Public } from '../../../../shared/auth/public.decorator';
 
 @injectable()
 export class SampleController {
   constructor(
     @inject(ListSamplesUseCase)
     private readonly listSamples: ListSamplesUseCase,
+    @inject(CreateSampleUseCase)
+    private readonly createSample: CreateSampleUseCase,
   ) {}
 
+  @Public()
   async index(_request: Request, response: Response): Promise<void> {
     const result = await this.listSamples.execute();
     if (result.isFail()) {
@@ -19,5 +24,15 @@ export class SampleController {
     }
 
     response.json(result.value());
+  }
+
+  async store(request: Request, response: Response): Promise<void> {
+    const result = await this.createSample.execute(request.body);
+    if (result.isFail()) {
+      response.status(400).json({ message: String(result.error()) });
+      return;
+    }
+
+    response.status(201).json(result.value());
   }
 }

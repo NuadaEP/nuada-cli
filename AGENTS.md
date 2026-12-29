@@ -2,41 +2,35 @@
 
 This repository is the Nuada CLI. Generate fixtures with the same commands a user runs.
 
-## First step
+## Flow
 
-Use the `nuada-cli` skill in `.agents/skills/nuada-cli`. Do not recreate generated project structure by hand.
-
-| Need             | Skill          |
-| ---------------- | -------------- |
-| Create a project | `nuada-new`    |
-| API artifacts    | `nuada-api`    |
-| Web artifacts    | `nuada-web`    |
-| Mobile artifacts | `nuada-mobile` |
-
-Exact flags: `docs/llm/commands.md`.
-
-## Layout
-
-- CLI source: `src/`
-- Templates: `src/templates/`
-- Command skills: `src/templates/skills/`
-- Vendored stack skills: `src/templates/vendor-skills/`
-- Tests: `__tests__/`
-- Quality gate: `scripts/quality/` and `quality/baseline.json`
+controller → use-case → domain → repository. Domain does not import Express, HTTP, or Prisma.
 
 ## Commands
 
-```shell
-pnpm test
-pnpm lint
-pnpm typecheck
-pnpm build
-```
+| Request          | Command                                                       |
+| ---------------- | ------------------------------------------------------------- |
+| Create a project | `nuada new <name> --yes --full`                               |
+| CRUD module      | `nuada recipe:crud <context> <name> <field:type>`             |
+| Model            | `nuada make:model <context> <name> <field:type>`              |
+| JWT auth         | `nuada recipe:auth`                                           |
+| Upload           | `nuada recipe:upload`                                         |
+| Adapter          | `nuada make:adapter <name> --yes --context <context>\|shared` |
+| Public endpoint  | `nuada make:controller <context> <name> --public`             |
 
-`nuada new` writes a pnpm + Turborepo monorepo, installs skills for the chosen slice, and adds CI plus the quality gate.
+`make:*` and `recipe:*` accept `--dry-run` and `--json`.
 
-## Do not
+## Must not invent
 
-- Publish to npm unless asked
-- Write Express controllers, Prisma models, pages, or components by hand when a `nuada make:*` exists
-- Invent API paths outside `apps/api/src/context/`
+- Express controllers, Prisma models, pages, or components when a `nuada make:*` exists
+- API paths outside `apps/api/src/context/`
+- Interactive prompts; pass `--yes` and answer flags
+- npm publish unless asked
+
+## Links
+
+- Skills: `.agents/skills/nuada-cli`
+- Flags: `docs/llm/commands.md`
+- Human docs: `readme.md`, `docs/commands.md`, `docs/architecture.md`
+- Layout: `src/`, `src/templates/`, `__tests__/`, `scripts/quality/`
+- Checks: `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`

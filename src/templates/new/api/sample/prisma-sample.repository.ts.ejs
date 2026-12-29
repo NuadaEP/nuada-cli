@@ -4,17 +4,25 @@ import { prisma } from '<%= props.scope %>/database';
 import { SampleEntity } from '../../domain/modules/entities/sample.entity';
 import { type SampleRepository } from '../../domain/repositories/sample.repository';
 
+function toSample(row: {
+  id: string;
+  name: string;
+  createdAt: Date;
+}): Result<SampleEntity> {
+  return SampleEntity.create({
+    id: row.id,
+    name: row.name,
+    createdAt: row.createdAt,
+  });
+}
+
 export class PrismaSampleRepository implements SampleRepository {
   async list(): Promise<Result<SampleEntity[]>> {
     try {
       const rows = await prisma.sample.findMany({ orderBy: { createdAt: 'asc' } });
       const samples: SampleEntity[] = [];
       for (const row of rows) {
-        const created = SampleEntity.create({
-          id: row.id,
-          name: row.name,
-          createdAt: row.createdAt,
-        });
+        const created = toSample(row);
         if (created.isFail()) {
           return Fail(created.error());
         }
@@ -23,6 +31,41 @@ export class PrismaSampleRepository implements SampleRepository {
       return Ok(samples);
     } catch (error) {
       return Fail(error instanceof Error ? error.message : 'list failed');
+    }
+  }
+
+  async findById(id: string): Promise<Result<SampleEntity | undefined>> {
+    try {
+      const row = await prisma.sample.findUnique({ where: { id } });
+      if (!row) {
+        return Ok(undefined);
+      }
+      return toSample(row);
+    } catch (error) {
+      return Fail(error instanceof Error ? error.message : 'find failed');
+    }
+  }
+
+  async save(entity: SampleEntity): Promise<Result<SampleEntity>> {
+    try {
+      const record = entity.toRecord();
+      const row = await prisma.sample.upsert({
+        where: { id: record.id },
+        create: { id: record.id, name: record.name },
+        update: { name: record.name },
+      });
+      return toSample(row);
+    } catch (error) {
+      return Fail(error instanceof Error ? error.message : 'save failed');
+    }
+  }
+
+  async destroy(id: string): Promise<Result<void>> {
+    try {
+      await prisma.sample.delete({ where: { id } });
+      return Ok();
+    } catch (error) {
+      return Fail(error instanceof Error ? error.message : 'destroy failed');
     }
   }
 }

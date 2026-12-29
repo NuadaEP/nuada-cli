@@ -13,10 +13,18 @@ export const schema = createSchema({
     type Query {
       samples: [Sample!]!
     }
+
+    type Mutation {
+      createSample(name: String!): Sample!
+    }
   `,
   resolvers: {
     Query: {
       samples: () => container.resolve(SampleResolver).samples(),
+    },
+    Mutation: {
+      createSample: (_parent: unknown, args: { name: string }) =>
+        container.resolve(SampleResolver).createSample(args.name),
     },
   },
 });

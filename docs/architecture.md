@@ -30,16 +30,20 @@ Context repository ports extend `BaseRepository<T>` (`apps/api/src/shared/domain
 
 `@Public()` marks a public endpoint. Without it the endpoint is private.
 
+The sample context lists and creates samples. `GET /samples` is public so the Tailwind or NativeWind screen can load the list. `POST /samples` stays private under JWT.
+
 `nuada.config.json` stores the slice, apps, database, protocol, auth, web framework, and HTTP client. Later `make:*` commands read that file.
 
-Generated projects receive `.agents/skills`, `.cursor/skills`, `skills-lock.json`, `AGENTS.md`, CI, and `quality/baseline.json`.
+`nuada.manifest.json` lists contexts, models, adapters, and routes. Generators rebuild it after a successful command.
+
+Generated projects receive `.agents/skills`, `.cursor/skills`, `skills-lock.json`, `AGENTS.md`, CI, and `quality/baseline.json`. After `make:*` or `recipe:*`, `docs/llm/last-delta.md` lists only the files that changed.
 
 ## Português
 
 A Nuada gera um monorepo pnpm + Turborepo.
 
 - `apps/api`: Express, TypeScript, ports and adapters, `tsyringe`, Prisma, Zod. REST ou GraphQL Yoga.
-- `apps/web`: Next.js por padrão, ou React + Vite com `--react`.
+- `apps/web`: Next.js por padrão, ou React + Vite com `--react`. Tailwind já vem configurado.
 - `apps/mobile`: Expo + NativeWind + Context API.
 - `packages/database`, `packages/domain-types`, `packages/sdk` e `packages/ui` quando houver interface.
 
@@ -53,4 +57,4 @@ Portas de repositório estendem `BaseRepository<T>` (`list`, `findById`, `save` 
 
 `@Public()` marca endpoint público. Sem o decorator o endpoint é privado.
 
-`nuada.config.json` guarda o recorte e as respostas do setup. Os `make:*` leem esse arquivo.
+`nuada.config.json` guarda o recorte e as respostas do setup. Os `make:*` leem esse arquivo. `nuada.manifest.json` lista contextos, models, adapters e rotas.

@@ -1,4 +1,5 @@
 import { findProjectRoot, readNuadaConfig, type NuadaConfig } from '../../config';
+import { teach } from '../../runtime/teach';
 import { fail, ok, type Processor } from '../../shared/domain';
 
 export interface LoadedProject {
@@ -22,7 +23,13 @@ export function loadProject(cwd = process.cwd()): Processor<LoadedProject> {
 
 export function requireApi(config: NuadaConfig, command: string): Processor<true> {
   if (!config.apps.api) {
-    return fail(`${command} requires apps.api in nuada.config.json.`);
+    return fail(
+      teach(
+        `${command} requires apps.api in nuada.config.json.`,
+        'create a project that includes the API slice',
+        'nuada new my-app --yes --api-only --database sqlite',
+      ),
+    );
   }
 
   return ok('API app is present.', true);
@@ -30,7 +37,13 @@ export function requireApi(config: NuadaConfig, command: string): Processor<true
 
 export function requireSdk(config: NuadaConfig, command: string): Processor<true> {
   if (!config.apps.api && !config.apps.web && !config.apps.mobile) {
-    return fail(`${command} requires a generated Nuada project.`);
+    return fail(
+      teach(
+        `${command} requires a generated Nuada project.`,
+        'nuada new my-app --yes --full',
+        'cd my-app && nuada make:http --fetch',
+      ),
+    );
   }
 
   return ok('SDK destination is available.', true);

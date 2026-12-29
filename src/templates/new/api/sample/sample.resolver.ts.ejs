@@ -3,6 +3,7 @@ import { inject, injectable } from 'tsyringe';
 
 import { type SampleRecord } from '<%= props.scope %>/domain-types';
 
+import { CreateSampleUseCase } from '../../application/usecases/create-sample.usecase';
 import { ListSamplesUseCase } from '../../application/usecases/list-samples.usecase';
 
 @injectable()
@@ -10,10 +11,20 @@ export class SampleResolver {
   constructor(
     @inject(ListSamplesUseCase)
     private readonly listSamples: ListSamplesUseCase,
+    @inject(CreateSampleUseCase)
+    private readonly createSample: CreateSampleUseCase,
   ) {}
 
   async samples(): Promise<SampleRecord[]> {
     const result = await this.listSamples.execute();
+    if (result.isFail()) {
+      throw new Error(String(result.error()));
+    }
+    return result.value();
+  }
+
+  async createSample(name: string): Promise<SampleRecord> {
+    const result = await this.createSample.execute({ name });
     if (result.isFail()) {
       throw new Error(String(result.error()));
     }

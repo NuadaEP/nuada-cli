@@ -45,6 +45,9 @@ describe('skills catalog', () => {
     expect(names).toEqual(
       expect.arrayContaining([
         'nuada-api',
+        'nuada-add-field',
+        'nuada-create-adapter',
+        'nuada-public-endpoint',
         'express-api',
         'prisma-cli',
         'prisma-postgres',

@@ -3,8 +3,10 @@ import path from 'node:path';
 
 import { type NuadaConfig } from '../config';
 import { runGenerationPipeline } from '../pipeline';
+import { rebuildManifest } from '../manifest/rebuild';
 import { templatesDir } from '../runtime/paths';
 import { fail, ok, type Processor } from '../shared/domain';
+import { teach } from '../runtime/teach';
 import { installProjectSupport } from '../support/install-project-support';
 import { buildNewProjectActions } from './new-actions';
 
@@ -15,7 +17,13 @@ export async function generateNewProject(
   const projectRoot = path.resolve(cwd, config.name);
 
   if (fs.existsSync(projectRoot)) {
-    return fail(`Directory already exists: ${projectRoot}`);
+    return fail(
+      teach(
+        `Directory already exists: ${projectRoot}`,
+        'choose a new project name or remove the existing directory',
+        'nuada new my-app --yes --full',
+      ),
+    );
   }
 
   fs.mkdirSync(projectRoot, { recursive: true });
@@ -58,6 +66,8 @@ export async function generateNewProject(
       );
     }
   }
+
+  rebuildManifest(projectRoot);
 
   return ok(`Created ${config.name}.`, {
     projectRoot,
