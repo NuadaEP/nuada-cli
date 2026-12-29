@@ -1,0 +1,22 @@
+import { z } from 'zod';
+<% props.fieldImports.forEach(function(item) { -%>
+import { type <%= item.name %> } from '<%= item.sdkImport %>';
+<% }) -%>
+
+export interface <%= props.pascal %>State {
+<% props.fields.forEach(function(field) { -%>
+  <%= field.name %>: <%= field.tsType %>;
+<% }) -%>
+}
+
+export const <%= props.camel %>StateSchema = z.object({
+<% props.fields.forEach(function(field) { -%>
+  <%= field.name %>: <%= field.zod %>,
+<% }) -%>
+});
+
+export type <%= props.pascal %>Dto = z.infer<typeof <%= props.camel %>StateSchema>;
+
+export function parse<%= props.pascal %>State(input: unknown): <%= props.pascal %>State {
+  return <%= props.camel %>StateSchema.parse(input) as <%= props.pascal %>State;
+}

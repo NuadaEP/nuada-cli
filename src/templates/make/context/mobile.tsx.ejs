@@ -1,0 +1,76 @@
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+<% if (props.referencedType) { -%>
+import { type <%= props.referencedType %> } from '<%= props.referencedImport %>';
+<% } else if (props.hasFields) { -%>
+import { type <%= props.pascal %>State } from '<%= props.scope %>/sdk';
+<% } -%>
+<% if (!props.hasFields && !props.referencedType) { -%>
+
+export interface <%= props.pascal %>State {
+  ready: boolean;
+}
+<% } -%>
+
+export interface <%= props.pascal %>ContextValue {
+<% if (props.referencedType) { -%>
+  value: <%= props.referencedType %> | null;
+  setValue: (next: <%= props.referencedType %> | null) => void;
+<% } else { -%>
+  state: <%= props.pascal %>State;
+  setState: (next: <%= props.pascal %>State) => void;
+<% } -%>
+}
+
+<% if (props.referencedType) { -%>
+const defaultValue: <%= props.referencedType %> | null = null;
+<% } else if (props.hasFields) { -%>
+const defaultState: <%= props.pascal %>State = <%- props.sampleValue %>;
+<% } else { -%>
+const defaultState: <%= props.pascal %>State = { ready: false };
+<% } -%>
+
+const <%= props.pascal %>Context = createContext<
+  <%= props.pascal %>ContextValue | undefined
+>(undefined);
+
+export function <%= props.pascal %>Provider({ children }: { children: ReactNode }) {
+<% if (props.referencedType) { -%>
+  const [value, setValue] = useState<<%= props.referencedType %> | null>(defaultValue);
+  const contextValue = useMemo(() => ({ value, setValue }), [value]);
+<% } else { -%>
+  const [state, setState] = useState(defaultState);
+  const contextValue = useMemo(() => ({ state, setState }), [state]);
+<% } -%>
+
+  return (
+    <<%= props.pascal %>Context.Provider value={contextValue}>
+      {children}
+    </<%= props.pascal %>Context.Provider>
+  );
+}
+
+export function use<%= props.pascal %>(): <%= props.pascal %>ContextValue {
+  const value = useContext(<%= props.pascal %>Context);
+  if (!value) {
+    throw new Error(
+      'use<%= props.pascal %> must be used within <%= props.pascal %>Provider',
+    );
+  }
+  return value;
+}
+
+<% if (props.referencedType) { -%>
+export function <%= props.camel %>Defaults(): <%= props.referencedType %> | null {
+  return defaultValue;
+}
+<% } else { -%>
+export function <%= props.camel %>Defaults(): <%= props.pascal %>State {
+  return defaultState;
+}
+<% } -%>

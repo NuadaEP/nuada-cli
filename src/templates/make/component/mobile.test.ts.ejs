@@ -1,0 +1,5 @@
+import { <%= props.camel %>Label } from '<%= props.helperImportPath %>';
+
+test('exposes the <%= props.pascal %> label', () => {
+  expect(<%= props.camel %>Label()).toBe('<%= props.pascal %>');
+});

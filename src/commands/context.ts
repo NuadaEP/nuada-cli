@@ -1,45 +1,46 @@
 import { type GluegunToolbox } from 'gluegun';
 
-import { findProjectRoot, readNuadaConfig } from '../config';
+import { generateFrontendArtifact } from '../generators';
 import { requireName } from '../naming';
-import { parseFieldSpecs } from '../parsers';
-import { pendingGeneration, reportProcessor } from '../runtime/command-result';
+import { parseContextFieldSpecs, readFrontendCliArgs } from '../parsers';
+import { reportProcessor } from '../runtime/command-result';
+import { fail } from '../shared/domain';
 
 module.exports = {
   name: 'make:context',
   description: 'Generate a React Context API module for web or mobile',
   run: async (toolbox: GluegunToolbox) => {
-    const name = requireName(toolbox.parameters.first, 'context name');
-    if (!name.success) {
+    const parsed = readFrontendCliArgs(
+      Array.isArray(toolbox.parameters.raw)
+        ? (toolbox.parameters.raw as string[])
+        : process.argv,
+    );
+    const name = requireName(parsed.name, 'context name');
+    if (!name.success || !name.data.data) {
       return reportProcessor(toolbox, name);
     }
 
-    const rawFields = (toolbox.parameters.array ?? []).slice(1);
-    if (rawFields.length > 0) {
-      const fields = parseFieldSpecs(rawFields);
-      if (!fields.success) {
-        return reportProcessor(toolbox, fields);
-      }
+    const fields = parseContextFieldSpecs(parsed.fields);
+    if (!fields.success || !fields.data.data) {
+      return reportProcessor(toolbox, fields);
     }
 
-    const options = toolbox.parameters.options as Record<string, unknown>;
-    if (options.web && options.mobile) {
-      return reportProcessor(toolbox, {
-        success: false,
-        data: { message: 'Choose only one of --web or --mobile.' },
-      });
+    if (parsed.options.type !== undefined && typeof parsed.options.type !== 'string') {
+      return reportProcessor(
+        toolbox,
+        fail('Flag --type requires an existing type name.'),
+      );
     }
 
-    const root = findProjectRoot(process.cwd());
-    if (!root.success || !root.data.data) {
-      return reportProcessor(toolbox, root);
-    }
+    const generated = await generateFrontendArtifact({
+      artifact: 'context',
+      name: name.data.data,
+      options: parsed.options,
+      fields: fields.data.data,
+      typeName:
+        typeof parsed.options.type === 'string' ? parsed.options.type : undefined,
+    });
 
-    const config = readNuadaConfig(root.data.data);
-    if (!config.success) {
-      return reportProcessor(toolbox, config);
-    }
-
-    return reportProcessor(toolbox, pendingGeneration('nuada make:context'));
+    return reportProcessor(toolbox, generated);
   },
 };

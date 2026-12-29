@@ -1,0 +1,13 @@
+import { Text, View } from 'react-native';
+
+import { <%= props.camel %>Title } from './<%= props.kebab %>-title';
+
+export { <%= props.camel %>Title };
+
+export function <%= props.pascal %>Screen() {
+  return (
+    <View className="flex-1 items-center justify-center bg-white">
+      <Text className="text-xl font-bold">{<%= props.camel %>Title()}</Text>
+    </View>
+  );
+}
