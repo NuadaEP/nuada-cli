@@ -1,36 +1,31 @@
 import { type GluegunToolbox } from 'gluegun';
-import { makeHttpClient } from '../modules/http-client';
-import { lintProject, makeGetPromptCommunication } from '../shared';
+
+import { findProjectRoot, readNuadaConfig } from '../config';
+import { pendingGeneration, reportProcessor } from '../runtime/command-result';
 
 module.exports = {
   name: 'make:http',
-  description: 'Create a http client service configuration with Axios',
+  description: 'Generate the SDK HTTP client with fetch or axios',
   run: async (toolbox: GluegunToolbox) => {
-    const actions = [
-      {
-        template: 'src/app/services/axios.ts.ejs',
-        target: 'src/app/services/AxiosService.ts',
-      },
-    ];
-
-    const httpClient = await makeHttpClient(toolbox).execute({
-      actions,
-      name: 'AxiosService.js',
-    });
-
-    const communicate = makeGetPromptCommunication(toolbox);
-
-    if (!httpClient.success) {
-      communicate.execute({
-        type: 'error',
-        message: httpClient.data.message,
-      });
-      return;
+    const root = findProjectRoot(process.cwd());
+    if (!root.success || !root.data.data) {
+      return reportProcessor(toolbox, root);
     }
 
-    lintProject({
-      communicate,
-      message: httpClient.data.message,
-    });
+    const config = readNuadaConfig(root.data.data);
+    if (!config.success) {
+      return reportProcessor(toolbox, config);
+    }
+
+    const wantsAxios = Boolean(toolbox.parameters.options.axios);
+    const wantsFetch = Boolean(toolbox.parameters.options.fetch);
+    if (wantsAxios && wantsFetch) {
+      return reportProcessor(toolbox, {
+        success: false,
+        data: { message: 'Choose only one HTTP client flag: --fetch or --axios.' },
+      });
+    }
+
+    return reportProcessor(toolbox, pendingGeneration('nuada make:http'));
   },
 };

@@ -6,7 +6,7 @@ export namespace Communicate {
     message: string;
   }
 
-  export type Response = any;
+  export type Response = void;
 
   export interface Execute {
     toolbox: GluegunToolbox;

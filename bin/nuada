@@ -1,18 +1,29 @@
 #!/usr/bin/env node
+'use strict';
 
-/* tslint:disable */
-// check if we're running in dev mode
-var devMode = require('fs').existsSync(`${__dirname}/../src`);
-// or want to "force" running the compiled version with --compiled-build
-var wantsCompiled = process.argv.indexOf('--compiled-build') >= 0;
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 
-if (wantsCompiled || !devMode) {
-  // this runs from the compiled javascript source
-  require(`${__dirname}/../build/src/cli`).run(process.argv);
+const compiledCli = path.join(__dirname, '..', 'build', 'src', 'cli.js');
+const sourceCli = path.join(__dirname, '..', 'src', 'cli.ts');
+const forceCompiled = process.argv.includes('--compiled-build');
+const hasSource = fs.existsSync(sourceCli);
+const hasCompiled = fs.existsSync(compiledCli);
+
+if ((forceCompiled || !hasSource) && hasCompiled) {
+  require(compiledCli).run(process.argv);
+} else if (hasSource) {
+  const tsxCli = require.resolve('tsx/cli');
+  const result = spawnSync(
+    process.execPath,
+    [tsxCli, sourceCli, ...process.argv.slice(2)],
+    { stdio: 'inherit' },
+  );
+  process.exit(result.status ?? 1);
+} else if (hasCompiled) {
+  require(compiledCli).run(process.argv);
 } else {
-  // this runs from the typescript source (for dev only)
-  // hook into ts-node so we can run typescript on the fly
-  require('ts-node').register({ project: `${__dirname}/../tsconfig.json` });
-  // run the CLI with the current process arguments
-  require(`${__dirname}/../src/cli`).run(process.argv);
+  console.error('Nuada CLI is not built. Run pnpm build.');
+  process.exit(1);
 }

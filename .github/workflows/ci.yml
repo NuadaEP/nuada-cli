@@ -4,39 +4,45 @@ on:
   pull_request:
     branches:
       - master
+  push:
+    branches:
+      - master
 
 jobs:
-  build:
+  ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - uses: actions/cache@v1
+      - uses: pnpm/action-setup@v4
         with:
-          path: ~/.cache/yarn
-          key: ${{ runner.os }}-yarn-${{ hashFiles(format('{0}{1}', github.workspace, '/yarn.lock')) }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          version: 10.33.4
 
-      - name: Install NodeJS
-        uses: actions/setup-node@v1
+      - uses: actions/setup-node@v4
         with:
-          node-version: 14.x
+          node-version: 22
+          cache: pnpm
 
-      - name: Install Dependencies
-        run: |
-          node --version
-          npm --version
-          yarn --version
-          yarn install
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-      - name: Run Prettier
-        run: yarn format
+      - name: Format
+        run: pnpm format:check
 
-      - name: Run Code Lint
-        run: yarn lint
+      - name: Lint
+        run: pnpm lint
 
-      - name: Check Commit Messages
-        uses: wagoid/commitlint-github-action@v2
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test:coverage
+
+      - name: Build
+        run: pnpm build
+
+      - name: Check commit messages
+        if: github.event_name == 'pull_request'
+        run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
