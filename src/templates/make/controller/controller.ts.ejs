@@ -1,0 +1,45 @@
+import 'reflect-metadata';
+import { type Request, type Response } from 'express';
+import { inject, injectable } from 'tsyringe';
+
+import { Create<%- props.pascal %>UseCase } from '../../application/usecases/create-<%- props.kebab %>.usecase';
+import { List<%- props.pluralPascal %>UseCase } from '../../application/usecases/list-<%- props.pluralKebab %>.usecase';
+<% if (props.isPublic) { %>
+import { Public } from '../../../../shared/auth/public.decorator';
+<% } %>
+
+@injectable()
+export class <%- props.pascal %>Controller {
+  constructor(
+    @inject(List<%- props.pluralPascal %>UseCase)
+    private readonly listItems: List<%- props.pluralPascal %>UseCase,
+    @inject(Create<%- props.pascal %>UseCase)
+    private readonly createItem: Create<%- props.pascal %>UseCase,
+  ) {}
+
+<% if (props.isPublic) { %>
+  @Public()
+<% } %>
+  async index(_request: Request, response: Response): Promise<void> {
+    const result = await this.listItems.execute();
+    if (!result.ok) {
+      response.status(400).json({ message: result.error });
+      return;
+    }
+
+    response.json(result.value);
+  }
+
+<% if (props.isPublic) { %>
+  @Public()
+<% } %>
+  async store(request: Request, response: Response): Promise<void> {
+    const result = await this.createItem.execute(request.body);
+    if (!result.ok) {
+      response.status(400).json({ message: result.error });
+      return;
+    }
+
+    response.status(201).json(result.value);
+  }
+}

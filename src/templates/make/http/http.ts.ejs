@@ -1,0 +1,51 @@
+<% if (props.isAxios) { %>
+import axios from 'axios';
+
+export interface HttpClient {
+  get<T>(path: string): Promise<T>;
+  post<T>(path: string, body: unknown): Promise<T>;
+}
+
+export function createHttpClient(baseUrl: string): HttpClient {
+  const client = axios.create({ baseURL: baseUrl });
+
+  return {
+    async get<T>(path: string): Promise<T> {
+      const response = await client.get<T>(path);
+      return response.data;
+    },
+    async post<T>(path: string, body: unknown): Promise<T> {
+      const response = await client.post<T>(path, body);
+      return response.data;
+    },
+  };
+}
+<% } else { %>
+export interface HttpClient {
+  get<T>(path: string): Promise<T>;
+  post<T>(path: string, body: unknown): Promise<T>;
+}
+
+export function createHttpClient(baseUrl: string): HttpClient {
+  return {
+    async get<T>(path: string): Promise<T> {
+      const response = await fetch(`${baseUrl}${path}`);
+      if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+      }
+      return (await response.json()) as T;
+    },
+    async post<T>(path: string, body: unknown): Promise<T> {
+      const response = await fetch(`${baseUrl}${path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+      }
+      return (await response.json()) as T;
+    },
+  };
+}
+<% } %>

@@ -1,0 +1,9 @@
+import { type <%- props.pascal %>Entity } from '../modules/entities/<%- props.kebab %>.entity';
+
+export interface <%- props.pascal %>Repository {
+  list(): Promise<<%- props.pascal %>Entity[]>;
+  findById(id: string): Promise<<%- props.pascal %>Entity | undefined>;
+  create(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity>;
+  update(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity>;
+  delete(id: string): Promise<void>;
+}

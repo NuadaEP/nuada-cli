@@ -1,0 +1,13 @@
+export interface OauthProfile {
+  id: string;
+  email?: string;
+}
+
+export function <%- props.strategyCamel %>AuthorizeUrl(redirectUri: string): string {
+  const clientId = process.env.<%- props.strategyEnv %>_CLIENT_ID ?? '<%- props.strategy %>-client';
+  return `https://<%- props.strategy %>.example/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}`;
+}
+
+export async function <%- props.strategyCamel %>Exchange(code: string): Promise<OauthProfile> {
+  return { id: `${code}-<%- props.strategy %>` };
+}

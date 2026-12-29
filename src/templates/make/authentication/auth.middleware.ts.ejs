@@ -1,0 +1,34 @@
+import { type NextFunction, type Request, type Response } from 'express';
+<% if (props.hasAuth) { %>
+import { verifyJwt } from './jwt.adapter';
+<% } %>
+import { isPublicPath } from './public.decorator';
+
+export function authMiddleware(
+  request: Request,
+  response: Response,
+  next: NextFunction,
+): void {
+  if (isPublicPath(request.path) || request.path === '/health') {
+    next();
+    return;
+  }
+
+<% if (!props.hasAuth) { %>
+  next();
+<% } else { %>
+  const header = request.header('authorization');
+  if (!header?.startsWith('Bearer ')) {
+    response.status(401).json({ message: 'Unauthorized' });
+    return;
+  }
+
+  try {
+    const payload = verifyJwt(header.slice('Bearer '.length));
+    (request as Request & { user?: unknown }).user = payload;
+    next();
+  } catch {
+    response.status(401).json({ message: 'Unauthorized' });
+  }
+<% } %>
+}

@@ -45,6 +45,8 @@ export const GENERATED_VERSIONS = {
   reactNativeWorklets: '0.13.3',
   babelPresetExpo: '58.0.32',
   axios: '1.23.0',
+  multer: '2.0.2',
+  multerTypes: '2.0.0',
   jest: '29.7.0',
   tsJest: '29.4.16',
   jestTypes: '29.5.14',

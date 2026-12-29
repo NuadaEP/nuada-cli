@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { container } from 'tsyringe';
+
+import { markPublic } from '../../../../shared/auth/public.decorator';
+import { SessionController } from './session.controller';
+
+markPublic('/sessions');
+
+export const sessionRoutes: Router = Router();
+
+sessionRoutes.post('/sessions', (request, response) => {
+  void container.resolve(SessionController).store(request, response);
+});

@@ -1,0 +1,8 @@
+import { <%- props.strategyCamel %>AuthorizeUrl, <%- props.strategyCamel %>Exchange } from '../../../../src/shared/auth/oauth/<%- props.strategyKebab %>.adapter';
+
+test('builds a <%- props.strategy %> authorize url', async () => {
+  expect(<%- props.strategyCamel %>AuthorizeUrl('http://localhost/callback')).toContain('<%- props.strategy %>');
+  await expect(<%- props.strategyCamel %>Exchange('abc')).resolves.toEqual({
+    id: 'abc-<%- props.strategy %>',
+  });
+});

@@ -1,0 +1,6 @@
+import { <%- props.pascal %>Entity } from '<%- props.entityImportFromTest %>';
+
+test('maps a <%- props.kebab %> entity to a record', () => {
+  const entity = <%- props.pascal %>Entity.from(<%- props.sampleRecord %>);
+  expect(entity.toRecord()).toEqual(<%- props.sampleRecord %>);
+});

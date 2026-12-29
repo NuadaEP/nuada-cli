@@ -1,0 +1,14 @@
+import { makeCreate<%- props.pascal %>UseCase } from '../../../../../src/context/<%- props.contextKebab %>/application/usecases/create-<%- props.kebab %>.usecase';
+import { InMemory<%- props.pascal %>Repository } from '../../in-memory-<%- props.kebab %>.repository';
+
+test('creates a <%- props.kebab %>', async () => {
+  const repository = new InMemory<%- props.pascal %>Repository();
+  const result = await makeCreate<%- props.pascal %>UseCase(repository).execute({
+<% props.fields.forEach(function(field) { %>
+    <%- field.camel %>: <%- field.sampleLiteral %>,
+<% }) %>
+  });
+
+  expect(result.ok).toBe(true);
+  expect(await repository.list()).toHaveLength(1);
+});

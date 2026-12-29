@@ -1,0 +1,10 @@
+import { <%- props.pascal %>Entity } from '../../../../../src/context/<%- props.contextKebab %>/domain/modules/entities/<%- props.kebab %>.entity';
+import { InMemory<%- props.pascal %>Repository } from '../../in-memory-<%- props.kebab %>.repository';
+
+test('stores <%- props.pluralKebab %> in memory', async () => {
+  const repository = new InMemory<%- props.pascal %>Repository();
+  const entity = <%- props.pascal %>Entity.from(<%- props.sampleRecord %>);
+  await repository.create(entity);
+  await expect(repository.findById('1')).resolves.toBeDefined();
+  expect(await repository.list()).toHaveLength(1);
+});

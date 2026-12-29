@@ -1,0 +1,8 @@
+import { SessionController } from '../../../../../src/context/auth/infra/presentation/session.controller';
+
+test('issues a session token', async () => {
+  const controller = new SessionController();
+  const json = jest.fn();
+  await controller.store({ body: { email: 'a@b.c' } } as never, { json } as never);
+  expect(json).toHaveBeenCalledWith(expect.objectContaining({ token: expect.any(String) }));
+});

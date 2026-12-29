@@ -1,0 +1,20 @@
+import { isPublic, isPublicPath, markPublic, Public } from '../../../src/shared/auth/public.decorator';
+
+class Sample {
+  @Public()
+  open(): void {
+    return undefined;
+  }
+
+  closed(): void {
+    return undefined;
+  }
+}
+
+test('marks public handlers and paths', () => {
+  const sample = new Sample();
+  expect(isPublic(sample.open)).toBe(true);
+  expect(isPublic(sample.closed)).toBe(false);
+  markPublic('/sessions');
+  expect(isPublicPath('/sessions')).toBe(true);
+});

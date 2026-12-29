@@ -1,0 +1,7 @@
+import { createHttpClient } from '../src/http';
+
+test('creates an HTTP client', () => {
+  const client = createHttpClient('http://localhost:3333');
+  expect(typeof client.get).toBe('function');
+  expect(typeof client.post).toBe('function');
+});

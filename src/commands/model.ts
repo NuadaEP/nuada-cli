@@ -1,9 +1,9 @@
 import { type GluegunToolbox } from 'gluegun';
 
-import { findProjectRoot, readNuadaConfig } from '../config';
+import { generateModel } from '../generators/api';
 import { requireName } from '../naming';
 import { parseFieldSpecs } from '../parsers';
-import { pendingGeneration, reportProcessor } from '../runtime/command-result';
+import { reportProcessor } from '../runtime/command-result';
 
 module.exports = {
   name: 'make:model',
@@ -15,25 +15,20 @@ module.exports = {
     }
 
     const name = requireName(toolbox.parameters.second, 'model name');
-    if (!name.success) {
+    if (!name.success || !context.data.data || !name.data.data) {
       return reportProcessor(toolbox, name);
     }
 
     const fields = parseFieldSpecs((toolbox.parameters.array ?? []).slice(2));
-    if (!fields.success) {
+    if (!fields.success || !fields.data.data) {
       return reportProcessor(toolbox, fields);
     }
 
-    const root = findProjectRoot(process.cwd());
-    if (!root.success || !root.data.data) {
-      return reportProcessor(toolbox, root);
-    }
-
-    const config = readNuadaConfig(root.data.data);
-    if (!config.success) {
-      return reportProcessor(toolbox, config);
-    }
-
-    return reportProcessor(toolbox, pendingGeneration('nuada make:model'));
+    const generated = await generateModel({
+      context: context.data.data,
+      name: name.data.data,
+      fields: fields.data.data,
+    });
+    return reportProcessor(toolbox, generated);
   },
 };
