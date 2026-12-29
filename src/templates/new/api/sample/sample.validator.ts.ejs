@@ -1,0 +1,14 @@
+import { z } from 'zod';
+
+export const createSampleBodySchema = z.object({
+  name: z.string().min(1),
+});
+
+export const sampleParamsSchema = z.object({
+  id: z.string().min(1),
+});
+
+export const listSamplesQuerySchema = z.object({
+  limit: z.coerce.number().int().positive().max(100).optional(),
+  offset: z.coerce.number().int().nonnegative().optional(),
+});

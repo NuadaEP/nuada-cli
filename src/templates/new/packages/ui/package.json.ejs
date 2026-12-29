@@ -10,7 +10,11 @@
     "test": "jest --config jest.config.cjs",
     "clean": "rm -rf dist"
   },
+  "dependencies": {
+    "react": "<%= props.versions.react %>"
+  },
   "devDependencies": {
+    "@types/react": "<%= props.versions.reactTypes %>",
     "@types/jest": "<%= props.versions.jestTypes %>",
     "jest": "<%= props.versions.jest %>",
     "ts-jest": "<%= props.versions.tsJest %>",

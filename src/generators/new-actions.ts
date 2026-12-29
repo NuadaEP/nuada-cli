@@ -141,6 +141,17 @@ function packageActions(props: TemplateProps): Action[] {
       file('new/packages/ui/package.json.ejs', 'packages/ui/package.json', props),
       file('new/packages/ui/tsconfig.json.ejs', 'packages/ui/tsconfig.json', props),
       file('new/packages/jest.config.cjs.ejs', 'packages/ui/jest.config.cjs', props),
+      file(
+        'new/packages/ui/tailwind-preset.cjs.ejs',
+        'packages/ui/tailwind-preset.cjs',
+        props,
+      ),
+      file('new/packages/ui/styles.ts.ejs', 'packages/ui/src/styles.ts', props),
+      file(
+        'new/packages/ui/nuada-layout.tsx.ejs',
+        'packages/ui/src/nuada-layout.tsx',
+        props,
+      ),
       withTest(
         'new/packages/ui/index.ts.ejs',
         'packages/ui/src/index.ts',
@@ -167,8 +178,17 @@ function apiActions(props: TemplateProps): Action[] {
     file('new/api/main.ts.ejs', 'apps/api/src/main.ts', props),
     file('new/api/app.ts.ejs', 'apps/api/src/app.ts', props),
     file('new/api/shared/env.ts.ejs', 'apps/api/src/shared/env.ts', props),
-    file('new/api/shared/result.ts.ejs', 'apps/api/src/shared/result.ts', props),
     file('new/api/shared/errors.ts.ejs', 'apps/api/src/shared/errors.ts', props),
+    file(
+      'new/api/shared/http/validate.ts.ejs',
+      'apps/api/src/shared/http/validate.ts',
+      props,
+    ),
+    file(
+      'new/api/shared/domain/base.repository.ts.ejs',
+      'apps/api/src/shared/domain/base.repository.ts',
+      props,
+    ),
     file(
       'new/api/shared/di/container.ts.ejs',
       'apps/api/src/shared/di/container.ts',
@@ -196,6 +216,13 @@ function apiActions(props: TemplateProps): Action[] {
       'apps/api/test/context/sample/domain/modules/entities/sample.entity.test.ts',
       props,
     ),
+    withTest(
+      'new/api/sample/sample.aggregate.ts.ejs',
+      'apps/api/src/context/sample/domain/modules/aggregates/sample-catalog.aggregate.ts',
+      'new/api/sample/sample.aggregate.test.ts.ejs',
+      'apps/api/test/context/sample/domain/modules/aggregates/sample-catalog.aggregate.test.ts',
+      props,
+    ),
     file(
       'new/api/sample/sample.repository.ts.ejs',
       'apps/api/src/context/sample/domain/repositories/sample.repository.ts',
@@ -213,9 +240,11 @@ function apiActions(props: TemplateProps): Action[] {
       'apps/api/src/context/sample/infra/repositories/prisma-sample.repository.ts',
       props,
     ),
-    file(
-      'new/api/sample/sample.schema.ts.ejs',
-      'apps/api/src/context/sample/infra/presentation/sample.schema.ts',
+    withTest(
+      'new/api/sample/sample.validator.ts.ejs',
+      'apps/api/src/context/sample/infra/presentation/validators/sample.validator.ts',
+      'new/api/sample/sample.validator.test.ts.ejs',
+      'apps/api/test/context/sample/infra/presentation/validators/sample.validator.test.ts',
       props,
     ),
     file(
@@ -277,6 +306,9 @@ function webActions(props: TemplateProps): Action[] {
     file('new/web/tsconfig.json.ejs', 'apps/web/tsconfig.json', props),
     file('new/packages/jest.config.cjs.ejs', 'apps/web/jest.config.cjs', props),
     file('new/web/env.example.ejs', 'apps/web/.env.example', props),
+    file('new/web/globals.css.ejs', 'apps/web/src/globals.css', props),
+    file('new/web/tailwind.config.ts.ejs', 'apps/web/tailwind.config.ts', props),
+    file('new/web/postcss.config.mjs.ejs', 'apps/web/postcss.config.mjs', props),
     withTest(
       'new/web/samples.ts.ejs',
       'apps/web/src/lib/samples.ts',

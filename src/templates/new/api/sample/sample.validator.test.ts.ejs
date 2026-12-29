@@ -1,0 +1,17 @@
+import {
+  createSampleBodySchema,
+  listSamplesQuerySchema,
+  sampleParamsSchema,
+} from '../../../../../../src/context/sample/infra/presentation/validators/sample.validator';
+
+test('accepts a valid sample body', () => {
+  expect(createSampleBodySchema.safeParse({ name: 'alpha' }).success).toBe(true);
+});
+
+test('validates list query', () => {
+  expect(listSamplesQuerySchema.safeParse({ limit: '5' }).success).toBe(true);
+});
+
+test('validates route params', () => {
+  expect(sampleParamsSchema.safeParse({ id: '1' }).success).toBe(true);
+});

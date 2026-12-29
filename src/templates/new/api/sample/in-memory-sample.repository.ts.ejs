@@ -1,10 +1,30 @@
+import { Ok, type Result } from 'types-ddd';
+
 import { SampleEntity } from '../../../src/context/sample/domain/modules/entities/sample.entity';
 import { type SampleRepository } from '../../../src/context/sample/domain/repositories/sample.repository';
 
 export class InMemorySampleRepository implements SampleRepository {
   constructor(private readonly samples: SampleEntity[] = []) {}
 
-  async list(): Promise<SampleEntity[]> {
-    return this.samples;
+  async list(): Promise<Result<SampleEntity[]>> {
+    return Ok(this.samples);
+  }
+
+  async findById(id: string): Promise<Result<SampleEntity | undefined>> {
+    return Ok(this.samples.find((sample) => sample.id.value() === id));
+  }
+
+  async save(entity: SampleEntity): Promise<Result<SampleEntity>> {
+    const id = entity.id.value();
+    const exists = this.samples.some((sample) => sample.id.value() === id);
+    this.samples = exists
+      ? this.samples.map((sample) => (sample.id.value() === id ? entity : sample))
+      : [...this.samples, entity];
+    return Ok(entity);
+  }
+
+  async destroy(id: string): Promise<Result<void>> {
+    this.samples = this.samples.filter((sample) => sample.id.value() !== id);
+    return Ok();
   }
 }

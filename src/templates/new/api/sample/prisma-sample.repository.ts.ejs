@@ -1,11 +1,28 @@
+import { Fail, Ok, type Result } from 'types-ddd';
 import { prisma } from '<%= props.scope %>/database';
 
 import { SampleEntity } from '../../domain/modules/entities/sample.entity';
 import { type SampleRepository } from '../../domain/repositories/sample.repository';
 
 export class PrismaSampleRepository implements SampleRepository {
-  async list(): Promise<SampleEntity[]> {
-    const rows = await prisma.sample.findMany({ orderBy: { createdAt: 'asc' } });
-    return rows.map((row) => new SampleEntity(row.id, row.name));
+  async list(): Promise<Result<SampleEntity[]>> {
+    try {
+      const rows = await prisma.sample.findMany({ orderBy: { createdAt: 'asc' } });
+      const samples: SampleEntity[] = [];
+      for (const row of rows) {
+        const created = SampleEntity.create({
+          id: row.id,
+          name: row.name,
+          createdAt: row.createdAt,
+        });
+        if (created.isFail()) {
+          return Fail(created.error());
+        }
+        samples.push(created.value());
+      }
+      return Ok(samples);
+    } catch (error) {
+      return Fail(error instanceof Error ? error.message : 'list failed');
+    }
   }
 }

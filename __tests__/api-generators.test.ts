@@ -78,6 +78,40 @@ describe('api make commands', () => {
         ),
       ),
     ).toBe(true);
+    const invoiceEntity = fs.readFileSync(
+      path.join(
+        root,
+        'apps/api/src/context/billing/domain/modules/entities/invoice.entity.ts',
+      ),
+      'utf8',
+    );
+    expect(invoiceEntity).toContain('export class InvoiceEntity extends Entity');
+    expect(invoiceEntity).toContain("from 'types-ddd'");
+    expect(invoiceEntity.indexOf('public static create')).toBeLessThan(
+      invoiceEntity.indexOf('get amount'),
+    );
+    expect(invoiceEntity).not.toContain('static from');
+    expect(
+      fs.existsSync(path.join(root, 'apps/api/src/shared/domain/base.repository.ts')),
+    ).toBe(true);
+    expect(
+      fs.readFileSync(
+        path.join(
+          root,
+          'apps/api/src/context/billing/domain/repositories/invoice.repository.ts',
+        ),
+        'utf8',
+      ),
+    ).toContain('extends BaseRepository<InvoiceEntity>');
+    expect(
+      fs.readFileSync(
+        path.join(
+          root,
+          'apps/api/src/context/billing/infra/repositories/prisma-invoice.repository.ts',
+        ),
+        'utf8',
+      ),
+    ).toContain('.upsert(');
     expect(
       fs.readFileSync(
         path.join(root, 'packages/database/prisma/schema.prisma'),
@@ -108,6 +142,23 @@ describe('api make commands', () => {
     expect(fs.readFileSync(path.join(root, 'apps/api/src/app.ts'), 'utf8')).toContain(
       'invoiceRoutes',
     );
+    expect(
+      fs.existsSync(
+        path.join(
+          root,
+          'apps/api/src/context/billing/infra/presentation/validators/invoice.validator.ts',
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      fs.readFileSync(
+        path.join(
+          root,
+          'apps/api/src/context/billing/infra/presentation/invoice.routes.ts',
+        ),
+        'utf8',
+      ),
+    ).toContain('validateBody(createInvoiceBodySchema)');
 
     expect(
       run(['make:validator', 'invoice', 'amount:number', 'paid:boolean'], root).status,
@@ -116,6 +167,28 @@ describe('api make commands', () => {
     expect(fs.existsSync(path.join(root, 'packages/sdk/test/invoice.test.ts'))).toBe(
       true,
     );
+
+    expect(
+      run(['make:adapter', 'mailer', '--yes', '--context', 'shared'], root).status,
+    ).toBe(0);
+    expect(
+      fs.existsSync(path.join(root, 'apps/api/src/shared/adapters/mailer.adapter.ts')),
+    ).toBe(true);
+
+    expect(
+      run(['make:adapter', 'ledger', '--yes', '--context', 'sample'], root).status,
+    ).toBe(0);
+    expect(
+      fs.existsSync(
+        path.join(root, 'apps/api/src/context/sample/infra/adapters/ledger.adapter.ts'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.readFileSync(
+        path.join(root, 'apps/api/src/context/sample/sample.container.ts'),
+        'utf8',
+      ),
+    ).toContain('LedgerAdapter');
 
     expect(run(['make:http', '--axios', '--yes'], root).status).toBe(0);
     expect(
@@ -173,6 +246,33 @@ describe('api make commands', () => {
     ).toContain('const allowed: string[] = [];');
   });
 
+  it('generates a rest scaffold with zod HTTP validators', () => {
+    const root = createProject('rest');
+    const result = run(
+      ['make:scaffold', 'catalog', 'product', 'title:string', 'price:number'],
+      root,
+    );
+    expect(result.status).toBe(0);
+    expect(
+      fs.existsSync(
+        path.join(
+          root,
+          'apps/api/src/context/catalog/infra/presentation/validators/product.validator.ts',
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      fs.readFileSync(
+        path.join(
+          root,
+          'apps/api/src/context/catalog/infra/presentation/product.routes.ts',
+        ),
+        'utf8',
+      ),
+    ).toContain('validateBody(createProductBodySchema)');
+    expect(fs.existsSync(path.join(root, 'packages/sdk/src/product.ts'))).toBe(true);
+  });
+
   it('generates a graphql scaffold with resolver wiring', () => {
     const root = createProject('graphql');
     const result = run(
@@ -201,6 +301,25 @@ describe('api make commands', () => {
       ),
     ).toContain('createProduct');
     expect(fs.existsSync(path.join(root, 'packages/sdk/src/product.ts'))).toBe(true);
+  });
+
+  it('generates an aggregate under domain/modules/aggregates with --aggregate', () => {
+    const root = createProject('rest');
+    expect(
+      run(['make:model', 'billing', 'order', 'total:number', '--aggregate'], root)
+        .status,
+    ).toBe(0);
+    const orderAggregate = fs.readFileSync(
+      path.join(
+        root,
+        'apps/api/src/context/billing/domain/modules/aggregates/order.aggregate.ts',
+      ),
+      'utf8',
+    );
+    expect(orderAggregate).toContain('export class OrderAggregate extends Aggregate');
+    expect(orderAggregate.indexOf('public static create')).toBeLessThan(
+      orderAggregate.indexOf('get total'),
+    );
   });
 
   it('rejects api generators when the slice has no api', () => {

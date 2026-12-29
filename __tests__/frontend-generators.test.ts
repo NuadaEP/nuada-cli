@@ -170,6 +170,9 @@ describe('frontend make commands', () => {
       fs.readFileSync(path.join(root, 'apps/web/src/pages/inbox-page.tsx'), 'utf8'),
     ).toContain('export function InboxPage');
     expect(
+      fs.readFileSync(path.join(root, 'apps/web/src/pages/inbox-page.tsx'), 'utf8'),
+    ).toContain('NuadaPage');
+    expect(
       fs.existsSync(path.join(root, 'apps/web/test/pages/inbox-page.test.ts')),
     ).toBe(true);
   });
@@ -195,6 +198,12 @@ describe('frontend make commands', () => {
     expect(
       fs.existsSync(path.join(root, 'apps/mobile/src/screens/profile-screen.tsx')),
     ).toBe(true);
+    expect(
+      fs.readFileSync(
+        path.join(root, 'apps/mobile/src/screens/profile-screen.tsx'),
+        'utf8',
+      ),
+    ).toContain('nuadaStyles');
     expect(
       fs.readFileSync(
         path.join(root, 'apps/mobile/src/contexts/cart-context.tsx'),

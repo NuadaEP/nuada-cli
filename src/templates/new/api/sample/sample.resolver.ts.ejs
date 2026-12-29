@@ -14,9 +14,9 @@ export class SampleResolver {
 
   async samples(): Promise<SampleRecord[]> {
     const result = await this.listSamples.execute();
-    if (!result.ok) {
-      throw new Error(result.error);
+    if (result.isFail()) {
+      throw new Error(String(result.error()));
     }
-    return result.value;
+    return result.value();
   }
 }

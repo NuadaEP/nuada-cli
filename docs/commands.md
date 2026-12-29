@@ -24,15 +24,18 @@ The command writes `nuada.config.json`, skills, CI, and the quality gate.
 
 - `nuada make:authentication` (`make:auth`): `--jwt` (default) or `--oauth:<strategy>`
 - `nuada make:controller <context> <name> [--public]`
-- `nuada make:model <context> <name> <field:type> [...]`
+- `nuada make:model <context> <name> <field:type> [...] [--aggregate]`
 - `nuada make:scaffold <context> <name> <field:type> [...]`
 - `nuada make:validator <name> <field:type> [...]`
 - `nuada make:http [--fetch|--axios]`
 - `nuada make:multer`
+- `nuada make:adapter <name> [--context <bounded-context>|shared]` (prompts for target without `--context`)
 
 Canonical path: `apps/api/src/context/`. Tests: `apps/api/test/`.
 
 ### Web and mobile
+
+Web apps ship with Tailwind; Expo apps with NativeWind. Shared `packages/ui` tokens and layout components (`NuadaPage`, `nuadaStyles`) are used in sample pages and generator output.
 
 - `nuada make:page --web|--mobile <name>`
 - `nuada make:component --web|--mobile <name>`
@@ -60,15 +63,18 @@ O comando grava `nuada.config.json`, skills, CI e o quality gate.
 
 - `nuada make:authentication` (`make:auth`)
 - `nuada make:controller <context> <name> [--public]`
-- `nuada make:model <context> <name> <field:type> [...]`
+- `nuada make:model <context> <name> <field:type> [...] [--aggregate]`
 - `nuada make:scaffold <context> <name> <field:type> [...]`
 - `nuada make:validator <name> <field:type> [...]`
 - `nuada make:http [--fetch|--axios]`
 - `nuada make:multer`
+- `nuada make:adapter <name> [--context <bounded-context>|shared]`
 
 Caminho canônico: `apps/api/src/context/`. Testes: `apps/api/test/`.
 
 ### Web e mobile
+
+Web com Tailwind; mobile com NativeWind. Tokens e layouts compartilhados em `packages/ui` (`NuadaPage`, `nuadaStyles`) nas páginas de exemplo e na saída dos geradores.
 
 - `nuada make:page --web|--mobile <name>`
 - `nuada make:component --web|--mobile <name>`

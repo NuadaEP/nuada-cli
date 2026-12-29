@@ -1,10 +1,14 @@
-import { <%- props.pascal %>Entity } from '../../../../../src/context/<%- props.contextKebab %>/domain/modules/entities/<%- props.kebab %>.entity';
+import { <%- props.domainClass %> } from '<%- props.entityImportFromRepositoryTest %>';
 import { InMemory<%- props.pascal %>Repository } from '../../in-memory-<%- props.kebab %>.repository';
 
-test('stores <%- props.pluralKebab %> in memory', async () => {
+test('save upserts a <%- props.kebab %>', async () => {
   const repository = new InMemory<%- props.pascal %>Repository();
-  const entity = <%- props.pascal %>Entity.from(<%- props.sampleRecord %>);
-  await repository.create(entity);
-  await expect(repository.findById('1')).resolves.toBeDefined();
-  expect(await repository.list()).toHaveLength(1);
+  const created = <%- props.domainClass %>.create(<%- props.sampleRecord %>);
+  expect(created.isOk()).toBe(true);
+  const entity = created.value();
+  const persisted = await repository.save(entity);
+  expect(persisted.isOk()).toBe(true);
+  const found = await repository.findById('1');
+  expect(found.isOk()).toBe(true);
+  expect(found.value()).toBe(entity);
 });

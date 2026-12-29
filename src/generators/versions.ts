@@ -39,6 +39,8 @@ export const GENERATED_VERSIONS = {
   expoStatusBar: '58.0.6',
   nativewind: '4.2.7',
   tailwindcss3: '3.4.17',
+  postcss: '8.5.6',
+  autoprefixer: '10.4.21',
   reactNative: '0.88.2',
   reactNativeReanimated: '4.7.1',
   reactNativeSafeArea: '5.11.1',

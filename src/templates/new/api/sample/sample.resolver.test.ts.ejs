@@ -4,10 +4,10 @@ import { SampleEntity } from '../../../../../src/context/sample/domain/modules/e
 import { InMemorySampleRepository } from '../../in-memory-sample.repository';
 
 test('returns samples from the resolver', async () => {
+  const seeded = SampleEntity.create({ id: '1', name: 'alpha' });
+  expect(seeded.isOk()).toBe(true);
   const resolver = new SampleResolver(
-    makeListSamplesUseCase(
-      new InMemorySampleRepository([new SampleEntity('1', 'alpha')]),
-    ),
+    makeListSamplesUseCase(new InMemorySampleRepository([seeded.value()])),
   );
 
   await expect(resolver.samples()).resolves.toEqual([{ id: '1', name: 'alpha' }]);

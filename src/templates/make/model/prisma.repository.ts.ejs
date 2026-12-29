@@ -1,49 +1,80 @@
+import { Fail, Ok, type Result } from 'types-ddd';
 import { prisma } from '<%- props.scope %>/database';
 
-import { type <%- props.pascal %>Entity } from '../../domain/modules/entities/<%- props.kebab %>.entity';
+import { type <%- props.domainClass %> } from '../../<%- props.domainModulePath %>';
 import { type <%- props.pascal %>Repository } from '../../domain/repositories/<%- props.kebab %>.repository';
-import { to<%- props.pascal %>Entity } from '../mappers/<%- props.kebab %>.mapper';
+import {
+  type <%- props.pascal %>Row,
+  <%- props.mapperFnName %>,
+} from '../mappers/<%- props.kebab %>.mapper';
+
+function mapRows(rows: <%- props.pascal %>Row[]): Result<<%- props.domainClass %>[]> {
+  const items: <%- props.domainClass %>[] = [];
+  for (const row of rows) {
+    const mapped = <%- props.mapperFnName %>(row);
+    if (mapped.isFail()) {
+      return Fail(mapped.error());
+    }
+    items.push(mapped.value());
+  }
+  return Ok(items);
+}
+
+function rowData(record: ReturnType<<%- props.domainClass %>['toRecord']>) {
+  return {
+<% props.fields.forEach(function(field) { %>
+    <%- field.camel %>: record.<%- field.camel %><%- field.type === 'date' ? ' ? new Date(record.' + field.camel + ') : new Date()' : '' %>,
+<% }) %>
+  };
+}
 
 export class Prisma<%- props.pascal %>Repository implements <%- props.pascal %>Repository {
-  async list(): Promise<<%- props.pascal %>Entity[]> {
-    const rows = await prisma.<%- props.prismaDelegate %>.findMany({
-      orderBy: { createdAt: 'asc' },
-    });
-    return rows.map((row) => to<%- props.pascal %>Entity(row));
+  async list(): Promise<Result<<%- props.domainClass %>[]>> {
+    try {
+      const rows = await prisma.<%- props.prismaDelegate %>.findMany({
+        orderBy: { createdAt: 'asc' },
+      });
+      return mapRows(rows);
+    } catch (error) {
+      return Fail(error instanceof Error ? error.message : 'list failed');
+    }
   }
 
-  async findById(id: string): Promise<<%- props.pascal %>Entity | undefined> {
-    const row = await prisma.<%- props.prismaDelegate %>.findUnique({ where: { id } });
-    return row ? to<%- props.pascal %>Entity(row) : undefined;
+  async findById(id: string): Promise<Result<<%- props.domainClass %> | undefined>> {
+    try {
+      const row = await prisma.<%- props.prismaDelegate %>.findUnique({ where: { id } });
+      if (!row) {
+        return Ok(undefined);
+      }
+      return <%- props.mapperFnName %>(row);
+    } catch (error) {
+      return Fail(error instanceof Error ? error.message : 'find failed');
+    }
   }
 
-  async create(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity> {
-    const record = entity.toRecord();
-    const row = await prisma.<%- props.prismaDelegate %>.create({
-      data: {
-        id: record.id,
-<% props.fields.forEach(function(field) { %>
-        <%- field.camel %>: record.<%- field.camel %><%- field.type === 'date' ? ' ? new Date(record.' + field.camel + ') : new Date()' : '' %>,
-<% }) %>
-      },
-    });
-    return to<%- props.pascal %>Entity(row);
+  async save(entity: <%- props.domainClass %>): Promise<Result<<%- props.domainClass %>> {
+    try {
+      const record = entity.toRecord();
+      const row = await prisma.<%- props.prismaDelegate %>.upsert({
+        where: { id: record.id },
+        create: {
+          id: record.id,
+          ...rowData(record),
+        },
+        update: rowData(record),
+      });
+      return <%- props.mapperFnName %>(row);
+    } catch (error) {
+      return Fail(error instanceof Error ? error.message : 'save failed');
+    }
   }
 
-  async update(entity: <%- props.pascal %>Entity): Promise<<%- props.pascal %>Entity> {
-    const record = entity.toRecord();
-    const row = await prisma.<%- props.prismaDelegate %>.update({
-      where: { id: record.id },
-      data: {
-<% props.fields.forEach(function(field) { %>
-        <%- field.camel %>: record.<%- field.camel %><%- field.type === 'date' ? ' ? new Date(record.' + field.camel + ') : new Date()' : '' %>,
-<% }) %>
-      },
-    });
-    return to<%- props.pascal %>Entity(row);
-  }
-
-  async delete(id: string): Promise<void> {
-    await prisma.<%- props.prismaDelegate %>.delete({ where: { id } });
+  async destroy(id: string): Promise<Result<void>> {
+    try {
+      await prisma.<%- props.prismaDelegate %>.delete({ where: { id } });
+      return Ok();
+    } catch (error) {
+      return Fail(error instanceof Error ? error.message : 'destroy failed');
+    }
   }
 }

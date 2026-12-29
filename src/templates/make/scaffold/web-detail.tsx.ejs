@@ -1,7 +1,11 @@
+import { NuadaCard, NuadaPage } from '<%= props.scope %>/ui';
+
 export default function <%- props.pascal %>DetailPage() {
   return (
-    <main>
-      <h1><%- props.pascal %> detail</h1>
-    </main>
+    <NuadaPage title="<%- props.pascal %> detail" subtitle="Scaffold detail view for a single <%= props.kebab %>.">
+      <NuadaCard>
+        <p className="text-sm text-slate-200">Load one record by id and render it here.</p>
+      </NuadaCard>
+    </NuadaPage>
   );
 }

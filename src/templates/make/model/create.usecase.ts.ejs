@@ -1,9 +1,9 @@
 import 'reflect-metadata';
+import { Fail, Ok, type Result } from 'types-ddd';
 import { inject, injectable } from 'tsyringe';
 
-import { <%- props.pascal %>Entity } from '../../domain/modules/entities/<%- props.kebab %>.entity';
+import { <%- props.domainClass %> } from '../../<%- props.domainModulePath %>';
 import { type <%- props.pascal %>Repository } from '../../domain/repositories/<%- props.kebab %>.repository';
-import { ok, type Result } from '../../../../shared/result';
 import { type <%- props.pascal %>Record } from '<%- props.scope %>/domain-types';
 
 @injectable()
@@ -14,9 +14,17 @@ export class Create<%- props.pascal %>UseCase {
   ) {}
 
   async execute(input: Omit<<%- props.pascal %>Record, 'id'>): Promise<Result<<%- props.pascal %>Record>> {
-    const entity = <%- props.pascal %>Entity.from(input);
-    const created = await this.items.create(entity);
-    return ok(created.toRecord());
+    const created = <%- props.domainClass %>.create(input);
+    if (created.isFail()) {
+      return Fail(created.error());
+    }
+
+    const persisted = await this.items.save(created.value());
+    if (persisted.isFail()) {
+      return Fail(persisted.error());
+    }
+
+    return Ok(persisted.value().toRecord());
   }
 }
 

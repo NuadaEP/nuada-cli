@@ -1,11 +1,16 @@
+import { NuadaCard, nuadaStyles } from '<%= props.scope %>/ui';
+
 export function <%= props.camel %>Label(): string {
   return '<%= props.pascal %>';
 }
 
 export function <%= props.pascal %>() {
   return (
-    <section>
-      <h2>{<%= props.camel %>Label()}</h2>
-    </section>
+    <NuadaCard>
+      <h2 className={nuadaStyles.h2}>{<%= props.camel %>Label()}</h2>
+      <p className={`${nuadaStyles.body} mt-2 text-sm`}>
+        Generated component — drop into any NuadaPage layout.
+      </p>
+    </NuadaCard>
   );
 }

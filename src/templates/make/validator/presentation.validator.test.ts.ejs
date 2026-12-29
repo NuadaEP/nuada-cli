@@ -1,0 +1,25 @@
+import {
+  create<%- props.pascal %>BodySchema,
+  <%- props.camel %>ParamsSchema,
+  list<%- props.pluralPascal %>QuerySchema,
+} from '<%- props.presentationValidatorImportFromTest %>';
+
+test('accepts a valid create body', () => {
+  const parsed = create<%- props.pascal %>BodySchema.safeParse(<%- props.sampleCreateInput %>);
+  expect(parsed.success).toBe(true);
+});
+
+test('rejects an invalid create body', () => {
+  const parsed = create<%- props.pascal %>BodySchema.safeParse({});
+  expect(parsed.success).toBe(false);
+});
+
+test('accepts list query pagination', () => {
+  expect(list<%- props.pluralPascal %>QuerySchema.safeParse({ limit: '10', offset: '0' }).success).toBe(
+    true,
+  );
+});
+
+test('accepts route params with id', () => {
+  expect(<%- props.camel %>ParamsSchema.safeParse({ id: '1' }).success).toBe(true);
+});

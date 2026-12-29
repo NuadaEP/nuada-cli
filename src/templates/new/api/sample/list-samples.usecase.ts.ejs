@@ -1,8 +1,8 @@
 import 'reflect-metadata';
+import { Fail, Ok, type Result } from 'types-ddd';
 import { inject, injectable } from 'tsyringe';
 
 import { type SampleRepository } from '../../domain/repositories/sample.repository';
-import { ok, type Result } from '../../../../shared/result';
 import { type SampleRecord } from '<%= props.scope %>/domain-types';
 
 @injectable()
@@ -13,8 +13,12 @@ export class ListSamplesUseCase {
   ) {}
 
   async execute(): Promise<Result<SampleRecord[]>> {
-    const samples = await this.samples.list();
-    return ok(samples.map((sample) => sample.toRecord()));
+    const listed = await this.samples.list();
+    if (listed.isFail()) {
+      return Fail(listed.error());
+    }
+
+    return Ok(listed.value().map((sample) => sample.toRecord()));
   }
 }
 

@@ -17,6 +17,12 @@ const COMMAND_HELP: Record<string, string[]> = {
     '  --ttl <minutes>',
     '  --http fetch|axios',
   ],
+  'make:adapter': [
+    'Usage: nuada make:adapter <name> [--yes] [--context <bounded-context>|shared]',
+    '',
+    'Generate an outbound adapter under apps/api/src/context/.../infra/adapters or apps/api/src/shared/adapters.',
+    'Without --context, choose from existing bounded contexts plus shared.',
+  ],
   'make:authentication': [
     'Usage: nuada make:authentication [--jwt|--oauth:<strategy>|--none]',
     '',
@@ -33,14 +39,14 @@ const COMMAND_HELP: Record<string, string[]> = {
     'Generate an Express controller in apps/api/src/context.',
   ],
   'make:model': [
-    'Usage: nuada make:model <context> <name> <field:type> [...]',
+    'Usage: nuada make:model <context> <name> <field:type> [...] [--aggregate]',
     '',
-    'Generate a Prisma model, domain entity, mapper, and repository.',
+    'Generate a Prisma model, domain entity or aggregate, mapper, and repository.',
   ],
   'make:scaffold': [
     'Usage: nuada make:scaffold <context> <name> <field:type> [...]',
     '',
-    'Generate a full context module with model, API, and optional pages.',
+    'Generate a full context module with model, Zod HTTP validators, SDK schema, API, and optional pages.',
   ],
   'make:validator': [
     'Usage: nuada make:validator <name> <field:type> [...]',

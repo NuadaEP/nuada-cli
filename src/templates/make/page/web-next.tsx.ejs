@@ -1,11 +1,18 @@
+import { NuadaCard, NuadaPage } from '<%= props.scope %>/ui';
+
 export function <%= props.camel %>Title(): string {
   return '<%= props.pascal %>';
 }
 
 export default function <%= props.pascal %>Page() {
   return (
-    <main>
-      <h1>{<%= props.camel %>Title()}</h1>
-    </main>
+    <NuadaPage
+      title={<%= props.camel %>Title()}
+      subtitle="Generated with nuada make:page — styled with shared Nuada tokens."
+    >
+      <NuadaCard>
+        <p className="text-sm text-slate-200">Replace this card with your feature UI.</p>
+      </NuadaCard>
+    </NuadaPage>
   );
 }

@@ -18,10 +18,11 @@ Requires `apps/api` in `nuada.config.json`. Map the request to a command. Then e
 | Validator | `nuada make:validator <name> <field:type>` |
 | HTTP client | `nuada make:http --fetch` or `--axios` |
 | Upload | `nuada make:multer --yes --cardinality single --mime all` |
+| Outbound adapter | `nuada make:adapter <name> --yes --context <context>\|shared` |
 
 ## After the command
 
-Check `apps/api/src/context/<context>/`, parallel tests in `apps/api/test/context/<context>/`, and SDK validators in `packages/sdk`.
+Check `apps/api/src/context/<context>/`, HTTP Zod validators in `infra/presentation/validators/`, parallel tests in `apps/api/test/context/<context>/`, and SDK schemas in `packages/sdk`.
 
 ## Do not
 

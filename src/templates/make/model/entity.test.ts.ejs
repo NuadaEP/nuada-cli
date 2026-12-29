@@ -1,6 +1,15 @@
-import { <%- props.pascal %>Entity } from '<%- props.entityImportFromTest %>';
+import { <%- props.domainClass %> } from '<%- props.entityImportFromTest %>';
 
-test('maps a <%- props.kebab %> entity to a record', () => {
-  const entity = <%- props.pascal %>Entity.from(<%- props.sampleRecord %>);
-  expect(entity.toRecord()).toEqual(<%- props.sampleRecord %>);
+test('creates a <%- props.kebab %> via create()', () => {
+  const created = <%- props.domainClass %>.create(<%- props.sampleCreateInput %>);
+
+  expect(created.isOk()).toBe(true);
+  const entity = created.value();
+  expect(entity.toRecord()).toMatchObject(<%- props.sampleCreateInput %>);
+});
+
+test('maps a <%- props.kebab %> to a record with id', () => {
+  const created = <%- props.domainClass %>.create(<%- props.sampleRecord %>);
+  expect(created.isOk()).toBe(true);
+  expect(created.value().toRecord()).toEqual(<%- props.sampleRecord %>);
 });

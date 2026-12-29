@@ -1,0 +1,7 @@
+import { <%- props.adapterClass %> } from '<%- props.adapterImportFromTest %>';
+
+describe('<%- props.adapterClass %>', () => {
+  it('can be constructed', () => {
+    expect(new <%- props.adapterClass %>()).toBeInstanceOf(<%- props.adapterClass %>);
+  });
+});

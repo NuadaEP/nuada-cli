@@ -1,15 +1,13 @@
-import { makeList<%- props.pluralPascal %>UseCase } from '<%- props.usecaseImportFromTest %>';
+import { List<%- props.pluralPascal %>UseCase } from '<%- props.usecaseImportFromTest %>';
+import { <%- props.domainClass %> } from '<%- props.entityImportFromUsecaseTest %>';
 import { InMemory<%- props.pascal %>Repository } from '<%- props.inMemoryImportFromUsecaseTest %>';
-import { <%- props.pascal %>Entity } from '<%- props.usecaseImportFromTest.replace("/application/usecases/list-" + props.pluralKebab + ".usecase", "/domain/modules/entities/" + props.kebab + ".entity") %>';
 
-test('lists <%- props.pluralKebab %> from the repository', async () => {
-  const repository = new InMemory<%- props.pascal %>Repository([
-    <%- props.pascal %>Entity.from(<%- props.sampleRecord %>),
-  ]);
-  const result = await makeList<%- props.pluralPascal %>UseCase(repository).execute();
+test('lists <%- props.pluralKebab %>', async () => {
+  const seeded = <%- props.domainClass %>.create(<%- props.sampleRecord %>);
+  expect(seeded.isOk()).toBe(true);
+  const repository = new InMemory<%- props.pascal %>Repository([seeded.value()]);
+  const result = await new List<%- props.pluralPascal %>UseCase(repository).execute();
 
-  expect(result.ok).toBe(true);
-  if (result.ok) {
-    expect(result.value).toEqual([<%- props.sampleRecord %>]);
-  }
+  expect(result.isOk()).toBe(true);
+  expect(result.value()).toHaveLength(1);
 });

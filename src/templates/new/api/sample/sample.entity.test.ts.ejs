@@ -1,6 +1,13 @@
 import { SampleEntity } from '../../../../../../src/context/sample/domain/modules/entities/sample.entity';
 
+test('creates a sample via create()', () => {
+  const created = SampleEntity.create({ name: 'alpha' });
+  expect(created.isOk()).toBe(true);
+  expect(created.value().toRecord().name).toBe('alpha');
+});
+
 test('maps a sample entity to a record', () => {
-  const sample = new SampleEntity('1', 'alpha');
-  expect(sample.toRecord()).toEqual({ id: '1', name: 'alpha' });
+  const created = SampleEntity.create({ id: '1', name: 'alpha' });
+  expect(created.isOk()).toBe(true);
+  expect(created.value().toRecord()).toEqual({ id: '1', name: 'alpha' });
 });

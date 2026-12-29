@@ -1,7 +1,9 @@
 /** @type {import('tailwindcss').Config} */
+const nuadaPreset = require('../../packages/ui/tailwind-preset.cjs');
+
 module.exports = {
-  content: ['./App.tsx', './src/**/*.{ts,tsx}'],
-  presets: [require('nativewind/preset')],
+  content: ['./App.tsx', './src/**/*.{ts,tsx}', '../../packages/ui/src/**/*.{ts,tsx}'],
+  presets: [require('nativewind/preset'), nuadaPreset],
   theme: {
     extend: {},
   },

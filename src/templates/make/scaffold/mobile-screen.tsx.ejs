@@ -1,9 +1,17 @@
 import { Text, View } from 'react-native';
 
+import { nuadaStyles } from '<%= props.scope %>/ui';
+
 export function <%- props.pascal %><%- props.pagePascal %>Screen() {
   return (
-    <View>
-      <Text><%- props.pascal %> <%- props.pageKind %></Text>
+    <View className={`${nuadaStyles.screen} px-6 py-10`}>
+      <View className={nuadaStyles.card}>
+        <Text className={nuadaStyles.badge}><%- props.pageKind %></Text>
+        <Text className={`${nuadaStyles.h1} mt-4 text-2xl`}>
+          <%- props.pascal %> <%- props.pageKind %>
+        </Text>
+        <Text className={`${nuadaStyles.subtitle} mt-2`}>Scaffold mobile screen</Text>
+      </View>
     </View>
   );
 }

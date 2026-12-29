@@ -1,0 +1,58 @@
+import { Aggregate, Fail, ID, Ok, type Result, type UID } from 'types-ddd';
+
+export type SampleCatalogProps = {
+  id?: UID;
+  label: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+};
+
+export type CreateSampleCatalogInput = {
+  id?: string;
+  label: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+};
+
+/** Structural sample aggregate (not wired to persistence). */
+export class SampleCatalogAggregate extends Aggregate<SampleCatalogProps> {
+  private constructor(props: SampleCatalogProps) {
+    super(props);
+  }
+
+  public static create(input: CreateSampleCatalogInput): Result<SampleCatalogAggregate> {
+    const validation = SampleCatalogAggregate.validation(input);
+    if (validation.isFail()) {
+      return Fail(validation.error());
+    }
+
+    const props: SampleCatalogProps = {
+      id: input.id ? ID.create(input.id) : ID.create(),
+      label: input.label,
+      createdAt: input.createdAt ?? new Date(),
+      updatedAt: input.updatedAt ?? new Date(),
+    };
+
+    return Ok(new SampleCatalogAggregate(props));
+  }
+
+  get label(): string {
+    return this.props.label;
+  }
+
+  rename(label: string): Result<void> {
+    const validation = SampleCatalogAggregate.validation({ ...this.props, label });
+    if (validation.isFail()) {
+      return Fail(validation.error());
+    }
+    this.set('label').to(label);
+    return Ok();
+  }
+
+  private static validation(input: CreateSampleCatalogInput): Result<void> {
+    if (typeof input.label !== 'string' || !input.label.trim()) {
+      return Fail('label is required');
+    }
+    return Ok();
+  }
+}

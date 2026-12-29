@@ -53,6 +53,8 @@ describe('nuada new generation', () => {
     const root = path.join(cwd, 'harbor');
     expect(fs.existsSync(path.join(root, 'docker-compose.yml'))).toBe(true);
     expect(fs.existsSync(path.join(root, 'apps/web/src/app/page.tsx'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'apps/web/tailwind.config.ts'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'apps/web/src/globals.css'))).toBe(true);
     expect(fs.existsSync(path.join(root, 'apps/mobile/App.tsx'))).toBe(true);
     expect(fs.existsSync(path.join(root, 'packages/ui/src/index.ts'))).toBe(true);
     expect(
@@ -111,6 +113,10 @@ describe('nuada new generation', () => {
     expect(
       fs.existsSync(path.join(root, 'apps/mobile/src/contexts/sample-context.tsx')),
     ).toBe(true);
+    expect(fs.existsSync(path.join(root, 'apps/mobile/tailwind.config.js'))).toBe(true);
+    expect(
+      fs.readFileSync(path.join(root, 'apps/mobile/tailwind.config.js'), 'utf8'),
+    ).toContain('tailwind-preset.cjs');
     expect(fs.existsSync(path.join(root, 'apps/web'))).toBe(false);
     expect(fs.readFileSync(path.join(root, '.npmrc'), 'utf8')).toContain(
       'node-linker=hoisted',

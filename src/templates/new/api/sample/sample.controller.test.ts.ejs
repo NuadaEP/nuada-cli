@@ -4,10 +4,10 @@ import { SampleEntity } from '../../../../../src/context/sample/domain/modules/e
 import { InMemorySampleRepository } from '../../in-memory-sample.repository';
 
 test('returns samples from the controller', async () => {
+  const seeded = SampleEntity.create({ id: '1', name: 'alpha' });
+  expect(seeded.isOk()).toBe(true);
   const controller = new SampleController(
-    makeListSamplesUseCase(
-      new InMemorySampleRepository([new SampleEntity('1', 'alpha')]),
-    ),
+    makeListSamplesUseCase(new InMemorySampleRepository([seeded.value()])),
   );
 
   const json = jest.fn();

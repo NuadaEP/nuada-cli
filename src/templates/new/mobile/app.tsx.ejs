@@ -1,15 +1,23 @@
 import { StatusBar } from 'expo-status-bar';
 import { Text, View } from 'react-native';
 
+import { nuadaStyles } from '<%= props.scope %>/ui';
+
 import { SampleProvider, useSample } from './src/contexts/sample-context';
 
 function HomeScreen() {
   const { title } = useSample();
 
   return (
-    <View className="flex-1 items-center justify-center bg-white">
-      <Text className="text-xl font-bold">{title}</Text>
-      <StatusBar style="auto" />
+    <View className={`${nuadaStyles.screen} items-center justify-center px-6`}>
+      <View className={`${nuadaStyles.card} w-full max-w-md`}>
+        <Text className={nuadaStyles.badge}>Nuada</Text>
+        <Text className={`${nuadaStyles.h1} mt-4 text-2xl`}>{title}</Text>
+        <Text className={`${nuadaStyles.subtitle} mt-2`}>
+          Expo + NativeWind sample with shared Nuada tokens.
+        </Text>
+      </View>
+      <StatusBar style="light" />
     </View>
   );
 }

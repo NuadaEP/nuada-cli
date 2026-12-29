@@ -1,0 +1,23 @@
+import { z } from 'zod';
+
+/** Request body for POST /<%= props.pluralKebab %> */
+export const create<%- props.pascal %>BodySchema = z.object({
+<% props.fields.forEach(function(field) { %>
+  <%- field.camel %>: <%- field.zod %>,
+<% }) %>
+});
+
+/** Route params for /<%= props.pluralKebab %>/:id */
+export const <%- props.camel %>ParamsSchema = z.object({
+  id: z.string().min(1),
+});
+
+/** Query string for GET /<%= props.pluralKebab %> */
+export const list<%- props.pluralPascal %>QuerySchema = z.object({
+  limit: z.coerce.number().int().positive().max(100).optional(),
+  offset: z.coerce.number().int().nonnegative().optional(),
+});
+
+export type Create<%- props.pascal %>Body = z.infer<typeof create<%- props.pascal %>BodySchema>;
+export type <%- props.pascal %>Params = z.infer<typeof <%- props.camel %>ParamsSchema>;
+export type List<%- props.pluralPascal %>Query = z.infer<typeof list<%- props.pluralPascal %>QuerySchema>;

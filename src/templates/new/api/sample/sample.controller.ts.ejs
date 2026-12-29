@@ -13,11 +13,11 @@ export class SampleController {
 
   async index(_request: Request, response: Response): Promise<void> {
     const result = await this.listSamples.execute();
-    if (!result.ok) {
-      response.status(400).json({ message: result.error });
+    if (result.isFail()) {
+      response.status(400).json({ message: String(result.error()) });
       return;
     }
 
-    response.json(result.value);
+    response.json(result.value());
   }
 }

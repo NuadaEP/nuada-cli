@@ -9,6 +9,7 @@ import { defaultFields } from './fields';
 import { readProjectFile } from './patch';
 import { buildApiProps } from './props';
 import { loadProject, requireApi } from './project';
+import { generatePresentationValidator } from './presentation-validator';
 import { fileAction, runApiGeneration } from './run';
 import {
   ensureContextListed,
@@ -92,7 +93,7 @@ export async function generateController(input: {
 
   const isRest = (config.protocol ?? 'rest') === 'rest';
 
-  return runApiGeneration({
+  const generation = await runApiGeneration({
     projectRoot: root,
     message: `Generated controller ${names.pascal}.`,
     updateConfig: (current) => ensureContextListed(current, names.contextKebab),
@@ -150,4 +151,30 @@ export async function generateController(input: {
       return ok('Controller wiring completed.');
     },
   });
+
+  if (!generation.success) {
+    return generation;
+  }
+
+  if (!isRest) {
+    return generation;
+  }
+
+  const presentationValidator = await generatePresentationValidator({
+    context: input.context,
+    name: input.name,
+    fields,
+    command: 'make:controller',
+    cwd: input.cwd,
+  });
+  if (!presentationValidator.success) {
+    return presentationValidator;
+  }
+
+  const files = [
+    ...(generation.data.data?.files ?? []),
+    ...(presentationValidator.data.data?.files ?? []),
+  ];
+
+  return ok(`Generated controller ${names.pascal}.`, { files });
 }

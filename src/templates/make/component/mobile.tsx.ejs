@@ -1,13 +1,16 @@
 import { Text, View } from 'react-native';
 
+import { nuadaStyles } from '<%= props.scope %>/ui';
+
 import { <%= props.camel %>Label } from './<%= props.kebab %>-label';
 
 export { <%= props.camel %>Label };
 
 export function <%= props.pascal %>() {
   return (
-    <View className="p-4">
-      <Text className="text-base font-semibold">{<%= props.camel %>Label()}</Text>
+    <View className={nuadaStyles.card}>
+      <Text className={nuadaStyles.h2}>{<%= props.camel %>Label()}</Text>
+      <Text className={`${nuadaStyles.subtitle} mt-2`}>Nuada component</Text>
     </View>
   );
 }
