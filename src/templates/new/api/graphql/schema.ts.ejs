@@ -1,0 +1,22 @@
+import { createSchema } from 'graphql-yoga';
+import { container } from 'tsyringe';
+
+import { SampleResolver } from '../../context/sample/infra/presentation/sample.resolver';
+
+export const schema = createSchema({
+  typeDefs: /* GraphQL */ `
+    type Sample {
+      id: ID!
+      name: String!
+    }
+
+    type Query {
+      samples: [Sample!]!
+    }
+  `,
+  resolvers: {
+    Query: {
+      samples: () => container.resolve(SampleResolver).samples(),
+    },
+  },
+});

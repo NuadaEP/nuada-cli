@@ -1,0 +1,65 @@
+import 'dotenv/config';
+<% if (props.usesPrisma6) { %>
+import { PrismaClient } from '@prisma/client';
+
+export const prisma = new PrismaClient();
+<% } else if (props.database === 'sqlite') { %>
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
+
+import { PrismaClient } from './generated/prisma/client';
+
+const adapter = new PrismaBetterSqlite3({
+  url: process.env.DATABASE_URL ?? 'file:./dev.db',
+});
+
+export const prisma = new PrismaClient({ adapter });
+<% } else if (props.database === 'mysql') { %>
+import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+
+import { PrismaClient } from './generated/prisma/client';
+
+function mysqlConfig(url: string) {
+  const parsed = new URL(url);
+  return {
+    host: parsed.hostname,
+    port: parsed.port ? Number(parsed.port) : 3306,
+    user: decodeURIComponent(parsed.username),
+    password: decodeURIComponent(parsed.password),
+    database: parsed.pathname.replace(/^\//, ''),
+  };
+}
+
+const adapter = new PrismaMariaDb(
+  mysqlConfig(process.env.DATABASE_URL ?? 'mysql://nuada:nuada@localhost:3306/<%= props.packageName %>'),
+);
+
+export const prisma = new PrismaClient({ adapter });
+<% } else if (props.database === 'sqlserver') { %>
+import { PrismaMssql } from '@prisma/adapter-mssql';
+
+import { PrismaClient } from './generated/prisma/client';
+
+const adapter = new PrismaMssql({
+  server: process.env.SQLSERVER_HOST ?? 'localhost',
+  port: Number(process.env.SQLSERVER_PORT ?? 1433),
+  database: process.env.SQLSERVER_DATABASE ?? 'nuada',
+  user: process.env.SQLSERVER_USER ?? 'sa',
+  password: process.env.SQLSERVER_PASSWORD ?? 'Nuada_local_1',
+  options: {
+    encrypt: true,
+    trustServerCertificate: true,
+  },
+});
+
+export const prisma = new PrismaClient({ adapter });
+<% } else { %>
+import { PrismaPg } from '@prisma/adapter-pg';
+
+import { PrismaClient } from './generated/prisma/client';
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+});
+
+export const prisma = new PrismaClient({ adapter });
+<% } %>

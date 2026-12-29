@@ -1,0 +1,23 @@
+import { StatusBar } from 'expo-status-bar';
+import { Text, View } from 'react-native';
+
+import { SampleProvider, useSample } from './src/contexts/sample-context';
+
+function HomeScreen() {
+  const { title } = useSample();
+
+  return (
+    <View className="flex-1 items-center justify-center bg-white">
+      <Text className="text-xl font-bold">{title}</Text>
+      <StatusBar style="auto" />
+    </View>
+  );
+}
+
+export default function App() {
+  return (
+    <SampleProvider>
+      <HomeScreen />
+    </SampleProvider>
+  );
+}

@@ -1,0 +1,16 @@
+import { SampleController } from '../../../../../src/context/sample/infra/presentation/sample.controller';
+import { makeListSamplesUseCase } from '../../../../../src/context/sample/application/usecases/list-samples.usecase';
+import { SampleEntity } from '../../../../../src/context/sample/domain/modules/entities/sample.entity';
+import { InMemorySampleRepository } from '../../in-memory-sample.repository';
+
+test('returns samples from the controller', async () => {
+  const controller = new SampleController(
+    makeListSamplesUseCase(
+      new InMemorySampleRepository([new SampleEntity('1', 'alpha')]),
+    ),
+  );
+
+  const json = jest.fn();
+  await controller.index({} as never, { json, status: jest.fn() } as never);
+  expect(json).toHaveBeenCalledWith([{ id: '1', name: 'alpha' }]);
+});

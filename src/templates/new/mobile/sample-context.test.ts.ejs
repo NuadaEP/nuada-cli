@@ -1,0 +1,5 @@
+import { sampleTitle } from '../../src/contexts/sample-context';
+
+test('exposes the sample context title', () => {
+  expect(sampleTitle()).toBe('<%= props.name %>');
+});

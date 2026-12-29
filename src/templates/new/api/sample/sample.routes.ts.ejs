@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { container } from 'tsyringe';
+
+import { SampleController } from './sample.controller';
+
+export const sampleRoutes: Router = Router();
+
+sampleRoutes.get('/samples', (request, response) => {
+  void container.resolve(SampleController).index(request, response);
+});

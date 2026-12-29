@@ -1,0 +1,84 @@
+<% if (props.database === 'postgresql') { %>
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: <%= props.packageName %>-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nuada
+      POSTGRES_PASSWORD: nuada
+      POSTGRES_DB: <%= props.packageName %>
+    ports:
+      - '5432:5432'
+    volumes:
+      - <%= props.packageName %>_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U nuada -d <%= props.packageName %>']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  <%= props.packageName %>_pgdata:
+<% } else if (props.database === 'mysql') { %>
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: <%= props.packageName %>-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: nuada
+      MYSQL_DATABASE: <%= props.packageName %>
+      MYSQL_USER: nuada
+      MYSQL_PASSWORD: nuada
+    ports:
+      - '3306:3306'
+    volumes:
+      - <%= props.packageName %>_mysqldata:/var/lib/mysql
+
+volumes:
+  <%= props.packageName %>_mysqldata:
+<% } else if (props.database === 'sqlserver') { %>
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: <%= props.packageName %>-sqlserver
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: 'Y'
+      MSSQL_SA_PASSWORD: 'Nuada_local_1'
+    ports:
+      - '1433:1433'
+    volumes:
+      - <%= props.packageName %>_mssql:/var/opt/mssql
+
+volumes:
+  <%= props.packageName %>_mssql:
+<% } else if (props.database === 'mongodb') { %>
+services:
+  mongodb:
+    image: mongo:7
+    container_name: <%= props.packageName %>-mongodb
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - <%= props.packageName %>_mongodata:/data/db
+
+volumes:
+  <%= props.packageName %>_mongodata:
+<% } else if (props.database === 'cockroachdb') { %>
+services:
+  cockroach:
+    image: cockroachdb/cockroach:v24.3.0
+    container_name: <%= props.packageName %>-cockroach
+    command: start-single-node --insecure
+    ports:
+      - '26257:26257'
+      - '8080:8080'
+    volumes:
+      - <%= props.packageName %>_cockroach:/cockroach/cockroach-data
+
+volumes:
+  <%= props.packageName %>_cockroach:
+<% } %>

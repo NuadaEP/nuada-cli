@@ -1,0 +1,14 @@
+import { SampleResolver } from '../../../../../src/context/sample/infra/presentation/sample.resolver';
+import { makeListSamplesUseCase } from '../../../../../src/context/sample/application/usecases/list-samples.usecase';
+import { SampleEntity } from '../../../../../src/context/sample/domain/modules/entities/sample.entity';
+import { InMemorySampleRepository } from '../../in-memory-sample.repository';
+
+test('returns samples from the resolver', async () => {
+  const resolver = new SampleResolver(
+    makeListSamplesUseCase(
+      new InMemorySampleRepository([new SampleEntity('1', 'alpha')]),
+    ),
+  );
+
+  await expect(resolver.samples()).resolves.toEqual([{ id: '1', name: 'alpha' }]);
+});

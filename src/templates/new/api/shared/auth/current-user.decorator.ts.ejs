@@ -1,0 +1,9 @@
+import { type Request } from 'express';
+
+export interface AuthenticatedUser {
+  sub: string;
+}
+
+export function currentUser(request: Request): AuthenticatedUser | undefined {
+  return (request as Request & { user?: AuthenticatedUser }).user;
+}

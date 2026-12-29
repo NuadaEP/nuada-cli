@@ -1,0 +1,9 @@
+import { parseSample, sampleSchema } from '../src/index';
+
+test('parses a sample dto', () => {
+  expect(parseSample({ id: '1', name: 'alpha' })).toEqual({
+    id: '1',
+    name: 'alpha',
+  });
+  expect(sampleSchema.safeParse({ id: '', name: 'alpha' }).success).toBe(false);
+});

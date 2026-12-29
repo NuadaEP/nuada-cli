@@ -1,0 +1,6 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  transpilePackages: ['<%= props.scope %>/sdk', '<%= props.scope %>/ui', '<%= props.scope %>/domain-types'],
+};
+
+export default nextConfig;

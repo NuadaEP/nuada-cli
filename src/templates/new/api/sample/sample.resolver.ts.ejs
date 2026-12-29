@@ -1,0 +1,22 @@
+import 'reflect-metadata';
+import { inject, injectable } from 'tsyringe';
+
+import { type SampleRecord } from '<%= props.scope %>/domain-types';
+
+import { ListSamplesUseCase } from '../../application/usecases/list-samples.usecase';
+
+@injectable()
+export class SampleResolver {
+  constructor(
+    @inject(ListSamplesUseCase)
+    private readonly listSamples: ListSamplesUseCase,
+  ) {}
+
+  async samples(): Promise<SampleRecord[]> {
+    const result = await this.listSamples.execute();
+    if (!result.ok) {
+      throw new Error(result.error);
+    }
+    return result.value;
+  }
+}

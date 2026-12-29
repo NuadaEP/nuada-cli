@@ -1,0 +1,34 @@
+{
+  "name": "<%= props.scope %>/mobile",
+  "version": "0.0.1",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "dev": "expo start",
+    "lint": "tsc --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "<%= props.scope %>/sdk": "workspace:*",
+    "<%= props.scope %>/ui": "workspace:*",
+    "expo": "<%= props.versions.expo %>",
+    "expo-status-bar": "<%= props.versions.expoStatusBar %>",
+    "nativewind": "<%= props.versions.nativewind %>",
+    "react": "<%= props.versions.react %>",
+    "react-native": "<%= props.versions.reactNative %>",
+    "react-native-reanimated": "<%= props.versions.reactNativeReanimated %>",
+    "react-native-safe-area-context": "<%= props.versions.reactNativeSafeArea %>",
+    "react-native-worklets": "<%= props.versions.reactNativeWorklets %>"
+  },
+  "devDependencies": {
+    "@types/jest": "<%= props.versions.jestTypes %>",
+    "@types/react": "<%= props.versions.reactTypes %>",
+    "babel-preset-expo": "<%= props.versions.babelPresetExpo %>",
+    "jest": "<%= props.versions.jest %>",
+    "tailwindcss": "<%= props.versions.tailwindcss3 %>",
+    "ts-jest": "<%= props.versions.tsJest %>",
+    "typescript": "<%= props.versions.typescript %>"
+  }
+}

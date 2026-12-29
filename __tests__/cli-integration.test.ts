@@ -1,12 +1,14 @@
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
 const cli = path.join(__dirname, '..', 'bin', 'nuada');
 
-function run(args: string[]) {
+function run(args: string[], cwd = path.join(__dirname, '..')) {
   return spawnSync(process.execPath, [cli, ...args], {
     encoding: 'utf8',
-    cwd: path.join(__dirname, '..'),
+    cwd,
   });
 }
 
@@ -24,9 +26,13 @@ describe('nuada CLI', () => {
     expect(`${result.stdout}${result.stderr}`).toContain('make:component');
   });
 
-  it('parses nuada new flags without generating a project yet', () => {
-    const result = run(['new', 'demo', '--yes', '--api-only', '--database', 'sqlite']);
-    expect(result.status).toBe(1);
-    expect(`${result.stdout}${result.stderr}`).toContain('nuada new');
+  it('creates a project with nuada new --yes', () => {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'nuada-cli-'));
+    const result = run(
+      ['new', 'demo', '--yes', '--api-only', '--database', 'sqlite'],
+      cwd,
+    );
+    expect(result.status).toBe(0);
+    expect(fs.existsSync(path.join(cwd, 'demo', 'nuada.config.json'))).toBe(true);
   });
 });

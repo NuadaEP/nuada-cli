@@ -1,0 +1,11 @@
+import { prisma } from '<%= props.scope %>/database';
+
+import { SampleEntity } from '../../domain/modules/entities/sample.entity';
+import { type SampleRepository } from '../../domain/repositories/sample.repository';
+
+export class PrismaSampleRepository implements SampleRepository {
+  async list(): Promise<SampleEntity[]> {
+    const rows = await prisma.sample.findMany({ orderBy: { createdAt: 'asc' } });
+    return rows.map((row) => new SampleEntity(row.id, row.name));
+  }
+}

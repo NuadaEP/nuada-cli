@@ -1,0 +1,14 @@
+import { makeListSamplesUseCase } from '../../../../../src/context/sample/application/usecases/list-samples.usecase';
+import { InMemorySampleRepository } from '../../in-memory-sample.repository';
+import { SampleEntity } from '../../../../../src/context/sample/domain/modules/entities/sample.entity';
+
+test('lists samples from the repository', async () => {
+  const repository = new InMemorySampleRepository([new SampleEntity('1', 'alpha')]);
+  const useCase = makeListSamplesUseCase(repository);
+  const result = await useCase.execute();
+
+  expect(result.ok).toBe(true);
+  if (result.ok) {
+    expect(result.value).toEqual([{ id: '1', name: 'alpha' }]);
+  }
+});

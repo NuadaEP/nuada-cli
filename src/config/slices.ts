@@ -34,13 +34,21 @@ export function sliceFromApps(apps: NuadaApps): Processor<Slice> {
   return ok('Slice resolved from apps.', match[0]);
 }
 
-export function parseSliceFlags(flags: Record<string, unknown>): Processor<Slice> {
-  const selected = SLICES.filter((slice) => {
+export function selectedSliceFlags(flags: Record<string, unknown>): Slice[] {
+  return SLICES.filter((slice) => {
     const camel = slice.replace(/-([a-z])/g, (_, letter: string) =>
       letter.toUpperCase(),
     );
     return Boolean(flags[slice] ?? flags[camel]);
   });
+}
+
+export function hasSliceFlag(flags: Record<string, unknown>): boolean {
+  return selectedSliceFlags(flags).length > 0;
+}
+
+export function parseSliceFlags(flags: Record<string, unknown>): Processor<Slice> {
+  const selected = selectedSliceFlags(flags);
 
   if (selected.length > 1) {
     return fail(`Choose only one slice flag. Received: ${selected.join(', ')}.`);

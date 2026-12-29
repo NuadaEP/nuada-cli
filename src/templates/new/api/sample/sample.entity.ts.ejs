@@ -1,0 +1,12 @@
+import { type SampleRecord } from '<%= props.scope %>/domain-types';
+
+export class SampleEntity {
+  constructor(
+    public readonly id: string,
+    public readonly name: string,
+  ) {}
+
+  toRecord(): SampleRecord {
+    return { id: this.id, name: this.name };
+  }
+}

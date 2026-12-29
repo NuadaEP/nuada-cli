@@ -1,0 +1,26 @@
+import { type SampleRecord } from '<%= props.scope %>/domain-types';
+
+import { createHttpClient } from './http';
+import { parseSample } from './sample';
+
+export interface Sdk {
+  listSamples(): Promise<SampleRecord[]>;
+}
+
+export function createSdk(baseUrl: string): Sdk {
+  const http = createHttpClient(baseUrl);
+
+  return {
+    async listSamples(): Promise<SampleRecord[]> {
+<% if (props.isGraphql) { %>
+      const payload = await http.post<{ data: { samples: unknown[] } }>('/graphql', {
+        query: 'query { samples { id name } }',
+      });
+      return payload.data.samples.map((item) => parseSample(item));
+<% } else { %>
+      const payload = await http.get<unknown[]>('/samples');
+      return payload.map((item) => parseSample(item));
+<% } %>
+    },
+  };
+}

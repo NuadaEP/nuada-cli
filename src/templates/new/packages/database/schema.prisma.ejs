@@ -1,0 +1,33 @@
+<% if (props.usesPrisma6) { %>
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Sample {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  createdAt DateTime @default(now())
+}
+<% } else { %>
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
+}
+
+datasource db {
+  provider = "<%= props.prismaProvider %>"
+}
+
+model Sample {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+}
+<% } %>

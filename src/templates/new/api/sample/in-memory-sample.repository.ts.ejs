@@ -1,0 +1,10 @@
+import { SampleEntity } from '../../../src/context/sample/domain/modules/entities/sample.entity';
+import { type SampleRepository } from '../../../src/context/sample/domain/repositories/sample.repository';
+
+export class InMemorySampleRepository implements SampleRepository {
+  constructor(private readonly samples: SampleEntity[] = []) {}
+
+  async list(): Promise<SampleEntity[]> {
+    return this.samples;
+  }
+}
