@@ -41,7 +41,15 @@ export function arquivosVersionados() {
     const walk = (dir, acc = []) => {
       if (!fs.existsSync(dir)) return acc;
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === 'coverage') {
+        if (
+          entry.name === 'node_modules' ||
+          entry.name === '.git' ||
+          entry.name === 'coverage' ||
+          entry.name === 'dist' ||
+          entry.name === '.next' ||
+          entry.name === '.turbo' ||
+          entry.name === 'generated'
+        ) {
           continue;
         }
         const full = path.join(dir, entry.name);

@@ -33,8 +33,16 @@ function lerResumo(arq) {
   const t = JSON.parse(fs.readFileSync(arq, 'utf8')).total;
   const out = {};
   for (const m of ['lines', 'statements', 'functions', 'branches']) {
-    if (typeof t?.[m]?.pct !== 'number') throw new Error(`${arq} sem total.${m}.pct`);
-    out[m] = { pct: t[m].pct, covered: t[m].covered ?? 0, total: t[m].total ?? 0 };
+    const total = t?.[m]?.total ?? 0;
+    const pct = t?.[m]?.pct;
+    if (typeof pct !== 'number') {
+      if (total === 0) {
+        out[m] = { pct: 100, covered: 0, total: 0 };
+        continue;
+      }
+      throw new Error(`${arq} sem total.${m}.pct`);
+    }
+    out[m] = { pct, covered: t[m].covered ?? 0, total };
   }
   return out;
 }
