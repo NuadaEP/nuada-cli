@@ -17,6 +17,12 @@ const COMMAND_HELP: Record<string, string[]> = {
     '  --ttl <minutes>',
     '  --http fetch|axios',
   ],
+  'make:adapter': [
+    'Usage: nuada make:adapter <name> [--yes] [--context <bounded-context>|shared]',
+    '',
+    'Generate an outbound adapter under apps/api/src/context/.../infra/adapters or apps/api/src/shared/adapters.',
+    'Without --context, choose from existing bounded contexts plus shared.',
+  ],
   'make:authentication': [
     'Usage: nuada make:authentication [--jwt|--oauth:<strategy>|--none]',
     '',

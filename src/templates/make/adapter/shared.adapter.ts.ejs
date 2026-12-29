@@ -1,0 +1,8 @@
+/**
+ * Shared outbound adapter — use from any bounded context via injection.
+ */
+export class <%- props.adapterClass %> {
+  async connect(): Promise<void> {
+    // Wire credentials and clients for <%= props.kebab %>.
+  }
+}

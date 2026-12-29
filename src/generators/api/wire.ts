@@ -141,6 +141,7 @@ export function rebuildContextContainer(
     `${sourceDir}/infra/presentation`,
     '.resolver.ts',
   );
+  const adapters = listFiles(projectRoot, `${sourceDir}/infra/adapters`, '.adapter.ts');
 
   const imports: string[] = [
     "import 'reflect-metadata';",
@@ -183,6 +184,15 @@ export function rebuildContextContainer(
     const base = file.replace(/\.ts$/, '');
     const className = `${toPascalCase(base.replace(/\.resolver$/, ''))}Resolver`;
     imports.push(`import { ${className} } from './infra/presentation/${base}';`);
+    registrations.push(
+      `  container.register(${className}, { useClass: ${className} });`,
+    );
+  }
+
+  for (const file of adapters) {
+    const base = file.replace(/\.ts$/, '');
+    const className = `${toPascalCase(base.replace(/\.adapter$/, ''))}Adapter`;
+    imports.push(`import { ${className} } from './infra/adapters/${base}';`);
     registrations.push(
       `  container.register(${className}, { useClass: ${className} });`,
     );

@@ -12,6 +12,7 @@ module.exports = {
     print.info(
       '  nuada new <project-name> [--full|--api-only|--web-only|--mobile-only|--api-web|--api-mobile|--mobile-web] [--next|--react] [--yes]',
     );
+    print.info('  nuada make:adapter <name> [--context <context>|shared]');
     print.info('  nuada make:authentication [--jwt]');
     print.info('  nuada make:controller <context> <name>');
     print.info('  nuada make:model <context> <name> <field:type> [--aggregate]');

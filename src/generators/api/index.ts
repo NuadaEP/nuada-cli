@@ -1,3 +1,4 @@
+export * from './adapter';
 export * from './authentication';
 export * from './controller';
 export * from './fields';

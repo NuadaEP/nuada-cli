@@ -168,6 +168,28 @@ describe('api make commands', () => {
       true,
     );
 
+    expect(
+      run(['make:adapter', 'mailer', '--yes', '--context', 'shared'], root).status,
+    ).toBe(0);
+    expect(
+      fs.existsSync(path.join(root, 'apps/api/src/shared/adapters/mailer.adapter.ts')),
+    ).toBe(true);
+
+    expect(
+      run(['make:adapter', 'ledger', '--yes', '--context', 'sample'], root).status,
+    ).toBe(0);
+    expect(
+      fs.existsSync(
+        path.join(root, 'apps/api/src/context/sample/infra/adapters/ledger.adapter.ts'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.readFileSync(
+        path.join(root, 'apps/api/src/context/sample/sample.container.ts'),
+        'utf8',
+      ),
+    ).toContain('LedgerAdapter');
+
     expect(run(['make:http', '--axios', '--yes'], root).status).toBe(0);
     expect(
       fs.readFileSync(path.join(root, 'packages/sdk/src/http.ts'), 'utf8'),

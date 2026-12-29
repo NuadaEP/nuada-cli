@@ -29,6 +29,7 @@ The command writes `nuada.config.json`, skills, CI, and the quality gate.
 - `nuada make:validator <name> <field:type> [...]`
 - `nuada make:http [--fetch|--axios]`
 - `nuada make:multer`
+- `nuada make:adapter <name> [--context <bounded-context>|shared]` (prompts for target without `--context`)
 
 Canonical path: `apps/api/src/context/`. Tests: `apps/api/test/`.
 
@@ -67,6 +68,7 @@ O comando grava `nuada.config.json`, skills, CI e o quality gate.
 - `nuada make:validator <name> <field:type> [...]`
 - `nuada make:http [--fetch|--axios]`
 - `nuada make:multer`
+- `nuada make:adapter <name> [--context <bounded-context>|shared]`
 
 Caminho canônico: `apps/api/src/context/`. Testes: `apps/api/test/`.
 

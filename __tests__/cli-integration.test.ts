@@ -32,6 +32,10 @@ describe('nuada CLI', () => {
     expect(created.stdout).toContain('Usage: nuada new <project-name>');
     expect(created.stdout).not.toContain('Project name?');
 
+    const adapter = run(['make:adapter', '--help']);
+    expect(adapter.status).toBe(0);
+    expect(adapter.stdout).toContain('Usage: nuada make:adapter');
+
     const multer = run(['make:multer', '--help']);
     expect(multer.status).toBe(0);
     expect(multer.stdout).toContain('Usage: nuada make:multer');

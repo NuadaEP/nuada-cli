@@ -31,6 +31,8 @@ Repository ports extend `BaseRepository<TEntity>` in `apps/api/src/shared/domain
 
 HTTP payloads are validated with Zod in `infra/presentation/validators/` and `validateBody` / `validateQuery` / `validateParams` from `apps/api/src/shared/http/validate.ts` on Express routes. SDK packages mirror DTO schemas for clients.
 
+Generate outbound adapters with `nuada make:adapter <name>` (context `infra/adapters/` or `apps/api/src/shared/adapters/`).
+
 ## Auth
 
 `@Public()` marks a public endpoint. Without it the endpoint is private. JWT is the default.
