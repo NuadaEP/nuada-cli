@@ -1,0 +1,35 @@
+import { type NextFunction, type Request, type Response } from 'express';
+<% if (props.hasAuth) { %>
+import jwt from 'jsonwebtoken';
+
+import { env } from '../env';
+<% } %>
+
+export function authMiddleware(
+  request: Request,
+  response: Response,
+  next: NextFunction,
+): void {
+  if (request.path === '/health') {
+    next();
+    return;
+  }
+
+<% if (!props.hasAuth) { %>
+  next();
+<% } else { %>
+  const header = request.header('authorization');
+  if (!header?.startsWith('Bearer ')) {
+    response.status(401).json({ message: 'Unauthorized' });
+    return;
+  }
+
+  try {
+    const payload = jwt.verify(header.slice('Bearer '.length), env.jwtSecret);
+    (request as Request & { user?: unknown }).user = payload;
+    next();
+  } catch {
+    response.status(401).json({ message: 'Unauthorized' });
+  }
+<% } %>
+}

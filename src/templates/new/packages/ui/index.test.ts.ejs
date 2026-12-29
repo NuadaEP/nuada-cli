@@ -1,0 +1,5 @@
+import { brandLabel, uiTokens } from '../src/index';
+
+test('exposes shared ui tokens', () => {
+  expect(brandLabel()).toBe(uiTokens.brand);
+});

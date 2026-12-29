@@ -1,0 +1,16 @@
+import 'reflect-metadata';
+
+export const PUBLIC_ROUTE = Symbol('public-route');
+
+export function Public(): MethodDecorator {
+  return (_target, _propertyKey, descriptor) => {
+    if (descriptor.value) {
+      Reflect.defineMetadata(PUBLIC_ROUTE, true, descriptor.value);
+    }
+    return descriptor;
+  };
+}
+
+export function isPublic(handler: unknown): boolean {
+  return Boolean(handler && Reflect.getMetadata(PUBLIC_ROUTE, handler as object));
+}

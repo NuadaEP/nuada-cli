@@ -1,0 +1,6 @@
+import { SampleEntity } from '../../../../../../src/context/sample/domain/modules/entities/sample.entity';
+
+test('maps a sample entity to a record', () => {
+  const sample = new SampleEntity('1', 'alpha');
+  expect(sample.toRecord()).toEqual({ id: '1', name: 'alpha' });
+});

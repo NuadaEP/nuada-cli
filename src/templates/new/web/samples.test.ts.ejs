@@ -1,0 +1,5 @@
+import { projectTitle } from '../../src/lib/samples';
+
+test('reads the project title from the ui package', () => {
+  expect(projectTitle()).toBe('<%= props.name %>');
+});

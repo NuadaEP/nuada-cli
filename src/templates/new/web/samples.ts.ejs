@@ -1,0 +1,10 @@
+import { createSdk, type SampleRecord } from '<%= props.scope %>/sdk';
+import { brandLabel } from '<%= props.scope %>/ui';
+
+export function projectTitle(): string {
+  return brandLabel();
+}
+
+export async function loadSamples(baseUrl: string): Promise<SampleRecord[]> {
+  return createSdk(baseUrl).listSamples();
+}

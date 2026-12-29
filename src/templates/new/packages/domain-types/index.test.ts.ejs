@@ -1,0 +1,7 @@
+import { SAMPLE_CONTEXT, type SampleRecord } from '../src/index';
+
+test('exports the sample context name', () => {
+  const sample: SampleRecord = { id: '1', name: 'alpha' };
+  expect(SAMPLE_CONTEXT).toBe('sample');
+  expect(sample.name).toBe('alpha');
+});

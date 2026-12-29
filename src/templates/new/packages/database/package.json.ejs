@@ -1,0 +1,39 @@
+{
+  "name": "<%= props.scope %>/database",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "lint": "tsc --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "clean": "rm -rf dist src/generated",
+    "postinstall": "prisma generate",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push"
+  },
+  "dependencies": {
+    "@prisma/client": "<%= props.prismaVersion %>",
+    "dotenv": "<%= props.versions.dotenv %>"<% if (props.database === 'postgresql' || props.database === 'cockroachdb') { %>,
+    "@prisma/adapter-pg": "<%= props.versions.adapterPg %>",
+    "pg": "<%= props.versions.pg %>"<% } %><% if (props.database === 'sqlite') { %>,
+    "@prisma/adapter-better-sqlite3": "<%= props.versions.adapterSqlite %>",
+    "better-sqlite3": "<%= props.versions.betterSqlite3 %>"<% } %><% if (props.database === 'mysql') { %>,
+    "@prisma/adapter-mariadb": "<%= props.versions.adapterMariadb %>",
+    "mariadb": "<%= props.versions.mariadb %>"<% } %><% if (props.database === 'sqlserver') { %>,
+    "@prisma/adapter-mssql": "<%= props.versions.adapterMssql %>",
+    "mssql": "<%= props.versions.mssql %>"<% } %>
+  },
+  "devDependencies": {
+    "@types/jest": "<%= props.versions.jestTypes %>",
+    "@types/node": "<%= props.versions.nodeTypes %>",
+<% if (props.database === 'postgresql' || props.database === 'cockroachdb') { %>    "@types/pg": "<%= props.versions.pgTypes %>",
+<% } %><% if (props.database === 'sqlite') { %>    "@types/better-sqlite3": "<%= props.versions.betterSqlite3Types %>",
+<% } %>    "jest": "<%= props.versions.jest %>",
+    "prisma": "<%= props.prismaVersion %>",
+    "ts-jest": "<%= props.versions.tsJest %>",
+    "typescript": "<%= props.versions.typescript %>"
+  }
+}

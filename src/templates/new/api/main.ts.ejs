@@ -1,0 +1,11 @@
+import 'dotenv/config';
+import 'reflect-metadata';
+
+import { createApp } from './app';
+import { env } from './shared/env';
+
+const app = createApp();
+
+app.listen(env.port, () => {
+  console.log(`<%= props.name %> api listening on ${env.port}`);
+});

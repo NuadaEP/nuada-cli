@@ -1,0 +1,25 @@
+import { createContext, useContext, type ReactNode } from 'react';
+
+import { brandLabel } from '<%= props.scope %>/ui';
+
+interface SampleContextValue {
+  title: string;
+}
+
+const SampleContext = createContext<SampleContextValue>({ title: brandLabel() });
+
+export function SampleProvider({ children }: { children: ReactNode }) {
+  return (
+    <SampleContext.Provider value={{ title: brandLabel() }}>
+      {children}
+    </SampleContext.Provider>
+  );
+}
+
+export function useSample(): SampleContextValue {
+  return useContext(SampleContext);
+}
+
+export function sampleTitle(): string {
+  return brandLabel();
+}

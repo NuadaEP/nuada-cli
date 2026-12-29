@@ -1,0 +1,38 @@
+{
+  "name": "<%= props.scope %>/api",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/main.ts",
+    "lint": "tsc --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "<%= props.scope %>/database": "workspace:*",
+    "<%= props.scope %>/domain-types": "workspace:*",
+    "cors": "<%= props.versions.cors %>",
+    "dotenv": "<%= props.versions.dotenv %>",
+    "express": "<%= props.versions.express %>",
+    "jsonwebtoken": "<%= props.versions.jsonwebtoken %>",
+    "reflect-metadata": "<%= props.versions.reflectMetadata %>",
+    "tsyringe": "<%= props.versions.tsyringe %>",
+    "types-ddd": "<%= props.versions.typesDdd %>",
+    "zod": "<%= props.versions.zod %>"<% if (props.isGraphql) { %>,
+    "graphql": "<%= props.versions.graphql %>",
+    "graphql-yoga": "<%= props.versions.graphqlYoga %>"<% } %>
+  },
+  "devDependencies": {
+    "@types/cors": "<%= props.versions.corsTypes %>",
+    "@types/express": "<%= props.versions.expressTypes %>",
+    "@types/jest": "<%= props.versions.jestTypes %>",
+    "@types/jsonwebtoken": "<%= props.versions.jsonwebtokenTypes %>",
+    "@types/node": "<%= props.versions.nodeTypes %>",
+    "jest": "<%= props.versions.jest %>",
+    "ts-jest": "<%= props.versions.tsJest %>",
+    "tsx": "4.23.18",
+    "typescript": "<%= props.versions.typescript %>"
+  }
+}

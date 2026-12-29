@@ -1,0 +1,24 @@
+{
+  "name": "<%= props.scope %>/sdk",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "<%= props.scope %>/domain-types": "workspace:*",
+    "zod": "<%= props.versions.zod %>"<% if (props.isAxios) { %>,
+    "axios": "<%= props.versions.axios %>"<% } %>
+  },
+  "devDependencies": {
+    "@types/jest": "<%= props.versions.jestTypes %>",
+    "jest": "<%= props.versions.jest %>",
+    "ts-jest": "<%= props.versions.tsJest %>",
+    "typescript": "<%= props.versions.typescript %>"
+  }
+}

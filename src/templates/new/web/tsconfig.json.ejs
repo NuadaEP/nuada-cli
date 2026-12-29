@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "<%= props.isNext ? 'preserve' : 'react-jsx' %>",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "<%= props.isNext ? 'esnext' : 'ESNext' %>",
+    "moduleResolution": "<%= props.isNext ? 'bundler' : 'bundler' %>",
+    "noEmit": true,
+    "allowJs": true,
+    "incremental": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "next-env.d.ts", "vite.config.ts"]
+}

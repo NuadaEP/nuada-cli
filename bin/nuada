@@ -8,6 +8,7 @@ const { spawnSync } = require('node:child_process');
 const compiledCli = path.join(__dirname, '..', 'build', 'src', 'cli.js');
 const sourceCli = path.join(__dirname, '..', 'src', 'cli.ts');
 const forceCompiled = process.argv.includes('--compiled-build');
+process.argv = process.argv.filter((argument) => argument !== '--compiled-build');
 const hasSource = fs.existsSync(sourceCli);
 const hasCompiled = fs.existsSync(compiledCli);
 

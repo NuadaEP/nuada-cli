@@ -1,0 +1,14 @@
+import { z } from 'zod';
+
+import { type SampleRecord } from '<%= props.scope %>/domain-types';
+
+export const sampleSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+});
+
+export type SampleDto = z.infer<typeof sampleSchema>;
+
+export function parseSample(input: unknown): SampleRecord {
+  return sampleSchema.parse(input);
+}

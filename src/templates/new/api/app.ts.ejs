@@ -1,0 +1,33 @@
+import cors from 'cors';
+import express, { type Express } from 'express';
+<% if (props.isGraphql) { %>
+import { createYoga } from 'graphql-yoga';
+<% } %>
+
+import { authMiddleware } from './shared/auth/auth.middleware';
+import { registerContainer } from './shared/di/container';
+<% if (props.isGraphql) { %>
+import { schema } from './shared/http/graphql-schema';
+<% } %><% if (props.isRest) { %>
+import { sampleRoutes } from './context/sample/infra/presentation/sample.routes';
+<% } %>
+
+export function createApp(): Express {
+  registerContainer();
+
+  const app = express();
+  app.use(cors());
+  app.use(express.json());
+  app.get('/health', (_request, response) => {
+    response.json({ status: 'ok' });
+  });
+  app.use(authMiddleware);
+<% if (props.isRest) { %>
+  app.use(sampleRoutes);
+<% } %><% if (props.isGraphql) { %>
+  const yoga = createYoga({ schema });
+  app.use('/graphql', yoga);
+<% } %>
+
+  return app;
+}

@@ -1,0 +1,23 @@
+import 'reflect-metadata';
+import { inject, injectable } from 'tsyringe';
+
+import { type SampleRepository } from '../../domain/repositories/sample.repository';
+import { ok, type Result } from '../../../../shared/result';
+import { type SampleRecord } from '<%= props.scope %>/domain-types';
+
+@injectable()
+export class ListSamplesUseCase {
+  constructor(
+    @inject('SampleRepository')
+    private readonly samples: SampleRepository,
+  ) {}
+
+  async execute(): Promise<Result<SampleRecord[]>> {
+    const samples = await this.samples.list();
+    return ok(samples.map((sample) => sample.toRecord()));
+  }
+}
+
+export function makeListSamplesUseCase(samples: SampleRepository): ListSamplesUseCase {
+  return new ListSamplesUseCase(samples);
+}

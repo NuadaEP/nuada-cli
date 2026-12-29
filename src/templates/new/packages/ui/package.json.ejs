@@ -1,0 +1,19 @@
+{
+  "name": "<%= props.scope %>/ui",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/jest": "<%= props.versions.jestTypes %>",
+    "jest": "<%= props.versions.jest %>",
+    "ts-jest": "<%= props.versions.tsJest %>",
+    "typescript": "<%= props.versions.typescript %>"
+  }
+}

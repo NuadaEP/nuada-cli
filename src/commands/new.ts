@@ -1,8 +1,33 @@
 import { type GluegunToolbox } from 'gluegun';
 
-import { readNewCommandFlags, resolveNewConfig } from '../parsers';
+import { generateNewProject } from '../generators';
+import { readNewCommandFlags } from '../parsers';
+import { collectNewProjectConfig, type PromptAsk } from '../prompts';
 import { fail } from '../shared/domain';
-import { pendingGeneration, reportProcessor } from '../runtime/command-result';
+import { reportProcessor } from '../runtime/command-result';
+
+function gluegunAsk(toolbox: GluegunToolbox): PromptAsk {
+  return async (question) => {
+    if (question.choices && question.choices.length > 0) {
+      const result = await toolbox.prompt.ask({
+        type: 'select',
+        name: question.name,
+        message: question.message,
+        choices: [...question.choices],
+        initial: Math.max(question.choices.indexOf(question.defaultValue), 0),
+      });
+      return String(result[question.name] ?? question.defaultValue);
+    }
+
+    const result = await toolbox.prompt.ask({
+      type: 'input',
+      name: question.name,
+      message: question.message,
+      initial: question.defaultValue,
+    });
+    return String(result[question.name] ?? question.defaultValue);
+  };
+}
 
 module.exports = {
   name: 'new',
@@ -11,23 +36,29 @@ module.exports = {
     const flags = readNewCommandFlags(
       toolbox.parameters.options as Record<string, unknown>,
     );
-    const resolved = resolveNewConfig(toolbox.parameters.first, flags);
+    const ask = flags.yes ? undefined : gluegunAsk(toolbox);
+    const resolved = await collectNewProjectConfig({
+      projectName: toolbox.parameters.first,
+      flags,
+      ask,
+      askText: ask
+        ? async (question) =>
+            ask({
+              name: question.name,
+              message: question.message,
+              defaultValue: question.defaultValue,
+            })
+        : undefined,
+    });
 
-    if (!resolved.success) {
-      return reportProcessor(toolbox, resolved);
-    }
-
-    if (!flags.yes) {
-      toolbox.print.warning(
-        'Interactive setup will run in the new-command change. Pass --yes and flags for a deterministic config.',
+    if (!resolved.success || !resolved.data.data) {
+      return reportProcessor(
+        toolbox,
+        resolved.success ? fail('Could not resolve project config.') : resolved,
       );
     }
 
-    return reportProcessor(
-      toolbox,
-      resolved.data.data
-        ? pendingGeneration('nuada new')
-        : fail('Could not resolve project config.'),
-    );
+    const generated = await generateNewProject(resolved.data.data);
+    return reportProcessor(toolbox, generated);
   },
 };

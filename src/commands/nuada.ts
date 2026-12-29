@@ -9,7 +9,9 @@ module.exports = {
     print.info('Nuada CLI 2.0.0');
     print.info('');
     print.info('Usage:');
-    print.info('  nuada new <project-name> [--full] [--yes]');
+    print.info(
+      '  nuada new <project-name> [--full|--api-only|--web-only|--mobile-only|--api-web|--api-mobile|--mobile-web] [--next|--react] [--yes]',
+    );
     print.info('  nuada make:authentication [--jwt]');
     print.info('  nuada make:controller <context> <name>');
     print.info('  nuada make:model <context> <name> <field:type>');

@@ -1,0 +1,5 @@
+import { type SampleEntity } from '../modules/entities/sample.entity';
+
+export interface SampleRepository {
+  list(): Promise<SampleEntity[]>;
+}

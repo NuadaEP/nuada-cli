@@ -1,0 +1,36 @@
+{
+  "name": "<%= props.scope %>/web",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+<% if (props.isNext) { %>
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "tsc --noEmit",
+<% } else { %>
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "lint": "tsc --noEmit",
+<% } %>
+    "test": "jest --config jest.config.cjs",
+    "clean": "rm -rf dist .next"
+  },
+  "dependencies": {
+    "<%= props.scope %>/sdk": "workspace:*",
+    "<%= props.scope %>/ui": "workspace:*",
+    "react": "<%= props.versions.react %>",
+    "react-dom": "<%= props.versions.reactDom %>"<% if (props.isNext) { %>,
+    "next": "<%= props.versions.next %>"<% } %>
+  },
+  "devDependencies": {
+    "@types/jest": "<%= props.versions.jestTypes %>",
+    "@types/node": "<%= props.versions.nodeTypes %>",
+    "@types/react": "<%= props.versions.reactTypes %>",
+    "@types/react-dom": "<%= props.versions.reactDomTypes %>",
+    "jest": "<%= props.versions.jest %>",
+    "ts-jest": "<%= props.versions.tsJest %>",
+    "typescript": "<%= props.versions.typescript %>"<% if (props.isReactWeb) { %>,
+    "@vitejs/plugin-react": "<%= props.versions.viteReact %>",
+    "vite": "<%= props.versions.vite %>"<% } %>
+  }
+}
