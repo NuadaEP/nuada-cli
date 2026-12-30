@@ -19,6 +19,7 @@ export interface TemplateProps extends Record<string, unknown> {
   auth?: NuadaConfig['auth'];
   oauthStrategies: string[];
   authTtlMinutes: number;
+  rsa: boolean;
   webFramework?: NuadaConfig['webFramework'];
   httpClient: NonNullable<NuadaConfig['httpClient']>;
   versions: typeof GENERATED_VERSIONS;
@@ -59,6 +60,7 @@ export function buildTemplateProps(config: NuadaConfig): TemplateProps {
     auth,
     oauthStrategies: config.oauthStrategies ?? [],
     authTtlMinutes: config.authTtlMinutes ?? 60,
+    rsa: Boolean(config.rsa),
     webFramework: config.webFramework,
     httpClient,
     versions: GENERATED_VERSIONS,

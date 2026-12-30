@@ -15,7 +15,7 @@ nuada new <project-name> --yes --full
 
 Slice flags: `--full`, `--api-only`, `--web-only`, `--mobile-only`, `--api-web`, `--api-mobile`, `--mobile-web`. No slice flag equals `--full`.
 
-Web: `--next` (default) or `--react`. Database, protocol, and auth flags belong on API slices.
+Web: `--next` (default) or `--react`. Database, protocol, auth, and RSA flags belong on API slices. `--yes` leaves RSA off unless you pass `--rsa`.
 
 If the user already answered, pass those answers as flags. Do not start the interactive prompt.
 

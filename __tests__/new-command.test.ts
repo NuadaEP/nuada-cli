@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { createDefaultConfig } from '../src/config/defaults';
 import { readNuadaConfig } from '../src/config/io';
+import { generateNewProject } from '../src/generators/generate-new-project';
+import { writeRsaKeyPair } from '../src/generators/rsa-keys';
 
 const cli = path.join(__dirname, '..', 'bin', 'nuada');
 
@@ -36,6 +39,22 @@ describe('nuada new generation', () => {
     expect(fs.existsSync(path.join(root, 'docker-compose.yml'))).toBe(false);
     expect(fs.existsSync(path.join(root, 'turbo.json'))).toBe(true);
     expect(fs.existsSync(path.join(root, 'pnpm-workspace.yaml'))).toBe(true);
+
+    const app = fs.readFileSync(path.join(root, 'apps/api/src/app.ts'), 'utf8');
+    expect(app).toContain('helmet()');
+    expect(app).toContain('cors(');
+    expect(app).toContain('apiRateLimit');
+    expect(fs.readFileSync(path.join(root, 'apps/api/package.json'), 'utf8')).toContain(
+      '"helmet"',
+    );
+    expect(fs.readFileSync(path.join(root, 'apps/api/package.json'), 'utf8')).toContain(
+      '"express-rate-limit"',
+    );
+    expect(
+      fs.existsSync(path.join(root, 'apps/api/src/shared/http/rate-limit.ts')),
+    ).toBe(true);
+    expect(fs.existsSync(path.join(root, 'apps/api/keys/private.pem'))).toBe(false);
+    expect(readNuadaConfig(root).data.data?.rsa).toBe(false);
 
     const config = readNuadaConfig(root);
     expect(config.data.data).toMatchObject({
@@ -120,6 +139,81 @@ describe('nuada new generation', () => {
     expect(fs.existsSync(path.join(root, 'apps/web'))).toBe(false);
     expect(fs.readFileSync(path.join(root, '.npmrc'), 'utf8')).toContain(
       'node-linker=hoisted',
+    );
+  });
+
+  it('generates rsa keys and rs256 jwt wiring when --rsa is set', () => {
+    const cwd = tempDir();
+    const result = generate(
+      ['vault', '--yes', '--api-only', '--database', 'sqlite', '--rsa'],
+      cwd,
+    );
+    expect(result.status).toBe(0);
+
+    const root = path.join(cwd, 'vault');
+    expect(readNuadaConfig(root).data.data?.rsa).toBe(true);
+    expect(
+      fs.readFileSync(path.join(root, 'apps/api/keys/private.pem'), 'utf8'),
+    ).toContain('BEGIN PRIVATE KEY');
+    expect(
+      fs.readFileSync(path.join(root, 'apps/api/keys/public.pem'), 'utf8'),
+    ).toContain('BEGIN PUBLIC KEY');
+    expect(
+      fs.readFileSync(
+        path.join(root, 'apps/api/src/shared/auth/auth.middleware.ts'),
+        'utf8',
+      ),
+    ).toContain("algorithms: ['RS256']");
+    expect(fs.readFileSync(path.join(root, '.env.example'), 'utf8')).toContain(
+      'JWT_PRIVATE_KEY_PATH',
+    );
+    expect(fs.readFileSync(path.join(root, '.gitignore'), 'utf8')).toContain(
+      'apps/api/keys/*.pem',
+    );
+  });
+
+  it('skips rsa setup when --yes is used without --rsa', () => {
+    const cwd = tempDir();
+    const result = generate(
+      ['plain', '--yes', '--api-only', '--database', 'sqlite'],
+      cwd,
+    );
+    expect(result.status).toBe(0);
+
+    const root = path.join(cwd, 'plain');
+    expect(readNuadaConfig(root).data.data?.rsa).toBe(false);
+    expect(fs.existsSync(path.join(root, 'apps/api/keys'))).toBe(false);
+    expect(fs.readFileSync(path.join(root, '.env.example'), 'utf8')).toContain(
+      'JWT_SECRET',
+    );
+    expect(
+      fs.readFileSync(
+        path.join(root, 'apps/api/src/shared/auth/auth.middleware.ts'),
+        'utf8',
+      ),
+    ).toContain('env.jwtSecret');
+  });
+
+  it('writes rsa keys when generateNewProject is called with rsa enabled', async () => {
+    const cwd = tempDir();
+    const config = createDefaultConfig('direct', 'api-only');
+    config.database = 'sqlite';
+    config.rsa = true;
+    const result = await generateNewProject(config, cwd);
+    expect(result.success).toBe(true);
+    expect(fs.existsSync(path.join(cwd, 'direct', 'apps/api/keys/private.pem'))).toBe(
+      true,
+    );
+  });
+
+  it('writes a readable rsa key pair', () => {
+    const dir = tempDir();
+    writeRsaKeyPair(dir);
+    expect(fs.readFileSync(path.join(dir, 'keys/private.pem'), 'utf8')).toContain(
+      'BEGIN PRIVATE KEY',
+    );
+    expect(fs.readFileSync(path.join(dir, 'keys/public.pem'), 'utf8')).toContain(
+      'BEGIN PUBLIC KEY',
     );
   });
 });

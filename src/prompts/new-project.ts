@@ -5,6 +5,7 @@ import {
   DEFAULT_AUTH_TTL_MINUTES,
   DEFAULT_DATABASE,
   DEFAULT_PROTOCOL,
+  DEFAULT_RSA,
   DEFAULT_SLICE,
   DEFAULT_WEB_FRAMEWORK,
   PROTOCOLS,
@@ -208,6 +209,22 @@ export async function collectNewProjectConfig(
         return fail('Auth token TTL must be a positive number of minutes.');
       }
       flags.ttl = ttl;
+    }
+
+    if (interactive && flags.rsa === undefined) {
+      const rsa = await resolveAnswer(
+        {
+          name: 'rsa',
+          message: 'Configure RSA for JWT?',
+          choices: ['yes', 'no'],
+          defaultValue: DEFAULT_RSA ? 'yes' : 'no',
+        },
+        { yes: false, ask: input.ask },
+      );
+      if (!rsa.success || !rsa.data.data) {
+        return fail(rsa.data.message);
+      }
+      flags.rsa = rsa.data.data === 'yes';
     }
   } else if (interactive && (apps.web || apps.mobile) && !flags.protocol) {
     const protocol = await resolveAnswer<Protocol>(

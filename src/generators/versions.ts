@@ -7,6 +7,8 @@ export const GENERATED_VERSIONS = {
   expressTypes: '5.0.6',
   cors: '2.8.6',
   corsTypes: '2.8.19',
+  helmet: '9.0.0',
+  expressRateLimit: '8.7.6',
   tsyringe: '4.10.0',
   reflectMetadata: '0.2.2',
   zod: '4.6.7',

@@ -6,7 +6,7 @@ English first. Português abaixo.
 
 Nuada generates a pnpm + Turborepo monorepo.
 
-- `apps/api`: Express, TypeScript, ports and adapters, `tsyringe`, Prisma, Zod. REST or GraphQL Yoga.
+- `apps/api`: Express, TypeScript, ports and adapters, `tsyringe`, Prisma, Zod. REST or GraphQL Yoga. Server bootstrap enables Helmet, CORS, and a rate limiter. JWT uses HMAC by default, or RS256 when RSA was configured at project start.
 - `apps/web`: Next.js by default, or React + Vite with `--react`. Tailwind CSS is preconfigured; sample pages and `make:*` web output use `packages/ui` layout primitives.
 - `apps/mobile`: Expo + NativeWind + Context API, sharing `packages/ui` tokens via `tailwind-preset.cjs`.
 - `packages/database`, `packages/domain-types`, `packages/sdk`, and `packages/ui` when web and/or mobile are enabled.
@@ -32,7 +32,7 @@ Context repository ports extend `BaseRepository<T>` (`apps/api/src/shared/domain
 
 The sample context lists and creates samples. `GET /samples` is public so the Tailwind or NativeWind screen can load the list. `POST /samples` stays private under JWT.
 
-`nuada.config.json` stores the slice, apps, database, protocol, auth, web framework, and HTTP client. Later `make:*` commands read that file.
+`nuada.config.json` stores the slice, apps, database, protocol, auth, RSA, web framework, and HTTP client. Later `make:*` commands read that file.
 
 `nuada.manifest.json` lists contexts, models, adapters, and routes. Generators rebuild it after a successful command.
 
@@ -42,7 +42,7 @@ Generated projects receive `.agents/skills`, `.cursor/skills`, `skills-lock.json
 
 A Nuada gera um monorepo pnpm + Turborepo.
 
-- `apps/api`: Express, TypeScript, ports and adapters, `tsyringe`, Prisma, Zod. REST ou GraphQL Yoga.
+- `apps/api`: Express, TypeScript, ports and adapters, `tsyringe`, Prisma, Zod. REST ou GraphQL Yoga. O bootstrap liga Helmet, CORS e rate limiter. JWT usa HMAC por padrão, ou RS256 quando o RSA foi configurado no start.
 - `apps/web`: Next.js por padrão, ou React + Vite com `--react`. Tailwind já vem configurado.
 - `apps/mobile`: Expo + NativeWind + Context API.
 - `packages/database`, `packages/domain-types`, `packages/sdk` e `packages/ui` quando houver interface.
@@ -57,4 +57,4 @@ Portas de repositório estendem `BaseRepository<T>` (`list`, `findById`, `save` 
 
 `@Public()` marca endpoint público. Sem o decorator o endpoint é privado.
 
-`nuada.config.json` guarda o recorte e as respostas do setup. Os `make:*` leem esse arquivo. `nuada.manifest.json` lista contextos, models, adapters e rotas.
+`nuada.config.json` guarda o recorte e as respostas do setup, inclusive RSA. Os `make:*` leem esse arquivo. `nuada.manifest.json` lista contextos, models, adapters e rotas.

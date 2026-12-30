@@ -1,11 +1,14 @@
 import cors from 'cors';
 import express, { type Express } from 'express';
+import helmet from 'helmet';
 <% if (props.isGraphql) { %>
 import { createYoga } from 'graphql-yoga';
 <% } %>
 
 import { authMiddleware } from './shared/auth/auth.middleware';
 import { registerContainer } from './shared/di/container';
+import { env } from './shared/env';
+import { apiRateLimit } from './shared/http/rate-limit';
 <% if (props.isGraphql) { %>
 import { schema } from './shared/http/graphql-schema';
 <% } %><% if (props.isRest) { %>
@@ -16,7 +19,13 @@ export function createApp(): Express {
   registerContainer();
 
   const app = express();
-  app.use(cors());
+  app.use(helmet());
+  app.use(
+    cors({
+      origin: env.corsOrigin === '*' ? true : env.corsOrigin,
+    }),
+  );
+  app.use(apiRateLimit);
   app.use(express.json());
   app.get('/health', (_request, response) => {
     response.json({ status: 'ok' });

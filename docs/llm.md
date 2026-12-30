@@ -27,7 +27,7 @@ Map the request:
 
 | Request | Command |
 | --- | --- |
-| New project | `nuada new <name> --yes --full` |
+| New project | `nuada new <name> --yes --full` (`--rsa` enables RS256 keys; default is HMAC) |
 | CRUD | `nuada recipe:crud <context> <name> <field:type>` |
 | JWT | `nuada recipe:auth` |
 | Upload | `nuada recipe:upload` |

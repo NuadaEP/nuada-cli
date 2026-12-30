@@ -5,10 +5,10 @@ Use non-interactive flags. Read `nuada.config.json` before choosing a command. D
 ## Project
 
 ```shell
-nuada new <project-name> --yes [--full|--api-only|--web-only|--mobile-only|--api-web|--api-mobile|--mobile-web] [--next|--react] [--database postgresql|mysql|sqlite|sqlserver|mongodb|cockroachdb] [--protocol rest|graphql] [--auth jwt|oauth|none] [--oauth:<strategy>] [--ttl <minutes>] [--http fetch|axios]
+nuada new <project-name> --yes [--full|--api-only|--web-only|--mobile-only|--api-web|--api-mobile|--mobile-web] [--next|--react] [--database postgresql|mysql|sqlite|sqlserver|mongodb|cockroachdb] [--protocol rest|graphql] [--auth jwt|oauth|none] [--oauth:<strategy>] [--ttl <minutes>] [--http fetch|axios] [--rsa|--no-rsa]
 ```
 
-No slice flag means `--full`. Default web framework is Next.js (`--next`). Default database is PostgreSQL. Default protocol is REST. Default auth is JWT.
+No slice flag means `--full`. Default web framework is Next.js (`--next`). Default database is PostgreSQL. Default protocol is REST. Default auth is JWT. Default RSA is off.
 
 ## API (`apps/api`)
 

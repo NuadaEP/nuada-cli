@@ -25,7 +25,9 @@ cd my-app
 pnpm install
 ```
 
-Commit `pnpm-lock.yaml` after the first install so CI can use `--frozen-lockfile`.
+`--yes` skips prompts. RSA stays off unless you pass `--rsa`. Interactive setup asks `Configure RSA for JWT?` when the project includes the API.
+
+The generated API enables Helmet, CORS, and a rate limiter. Commit `pnpm-lock.yaml` after the first install so CI can use `--frozen-lockfile`.
 
 If the database is a server, start Docker Compose, then generate and migrate Prisma:
 
@@ -50,6 +52,6 @@ Requisitos: Node.js 20 ou mais novo, pnpm 9 ou mais novo.
 
 Instale a CLI a partir deste repositório com `pnpm install`, `pnpm build` e `pnpm link --global`.
 
-No projeto gerado, rode `pnpm install` e grave o `pnpm-lock.yaml`. Se o banco for servidor, suba o Docker Compose e rode o Prisma. Depois `pnpm test` e `pnpm build`.
+No projeto gerado, rode `pnpm install` e grave o `pnpm-lock.yaml`. `--yes` não configura RSA; passe `--rsa` se quiser chaves RS256. A API gerada já sobe com Helmet, CORS e rate limiter. Se o banco for servidor, suba o Docker Compose e rode o Prisma. Depois `pnpm test` e `pnpm build`.
 
 Leia `AGENTS.md`, `nuada.config.json` e `nuada.manifest.json` antes de criar módulos.

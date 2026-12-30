@@ -1,0 +1,11 @@
+import { rateLimit } from 'express-rate-limit';
+
+import { env } from '../env';
+
+export const apiRateLimit = rateLimit({
+  windowMs: env.rateLimitWindowMs,
+  max: env.rateLimitMax,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (request) => request.path === '/health',
+});
