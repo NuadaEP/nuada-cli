@@ -36,4 +36,4 @@ Exact flags live in `references/commands.md` and in `docs/llm/commands.md`.
 
 - Write a controller, model, page, or component by hand when a `nuada make:*` exists.
 - Invent paths outside `apps/api/src/context/`.
-- Use interactive prompts. Pass `--yes` and the answer flags.
+- Use interactive prompts, including `nuada generate`. Pass `--yes` and the answer flags.

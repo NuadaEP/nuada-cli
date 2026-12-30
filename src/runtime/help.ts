@@ -1,4 +1,11 @@
 const COMMAND_HELP: Record<string, string[]> = {
+  generate: [
+    'Usage: nuada generate',
+    '',
+    'Ask what you want to create, then run the matching recipe or make command.',
+    'Humans can use this menu. Scripts and LLMs should call recipe:* or make:* with flags.',
+    'Flags: --dry-run',
+  ],
   new: [
     'Usage: nuada new <project-name> [flags]',
     '',

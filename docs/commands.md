@@ -8,6 +8,12 @@ Run commands from the generated project root unless you are creating a project. 
 
 `make:*` and `recipe:*` accept `--dry-run` (show files and diffs, write nothing) and `--json` (machine-readable result).
 
+### `nuada generate`
+
+Interactive menu for humans. With no arguments it asks `What do you want to create?`, lists options such as CRUD, JWT authentication, and upload, then asks for the fields that choice needs. It then runs the matching `recipe:*` or `make:*` command.
+
+Scripts and LLMs should keep calling `recipe:*` and `make:*` with flags. Those commands do not start the generate menu. `nuada generate --yes` and `nuada generate --json` fail and point at the direct commands.
+
 ### `nuada new <project-name>`
 
 Creates a pnpm + Turborepo monorepo.
@@ -58,6 +64,12 @@ Web apps ship with Tailwind; Expo apps with NativeWind. Shared `packages/ui` tok
 Rode os comandos na raiz do projeto gerado, exceto ao criar o projeto. Passe `--yes` e as flags de resposta.
 
 `make:*` e `recipe:*` aceitam `--dry-run` e `--json`.
+
+### `nuada generate`
+
+Menu interativo para humanos. Sem argumentos, pergunta o que criar, mostra as opções e pede os campos do comando escolhido. Depois chama a receita ou o `make:*` correspondente.
+
+Scripts e LLMs devem continuar usando `recipe:*` e `make:*` com flags. Esses comandos não abrem o menu. `nuada generate --yes` e `nuada generate --json` falham e apontam para os comandos diretos.
 
 ### `nuada new <project-name>`
 
