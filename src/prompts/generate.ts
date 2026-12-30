@@ -15,7 +15,7 @@ import { type PromptAsk } from './resolve';
 export const GENERATE_MENU_MESSAGE = 'What do you want to create?';
 export const NEW_CONTEXT_CHOICE = 'new context';
 
-export const GENERATE_CHOICES = [
+const API_GENERATE_CHOICES = [
   'CRUD module',
   'JWT authentication',
   'File upload',
@@ -23,10 +23,14 @@ export const GENERATE_CHOICES = [
   'Controller',
   'Validator',
   'Adapter',
+] as const;
+
+const FRONTEND_GENERATE_CHOICES = ['Page', 'Component', 'Context'] as const;
+
+export const GENERATE_CHOICES = [
+  ...API_GENERATE_CHOICES,
   'HTTP client',
-  'Page',
-  'Component',
-  'Context',
+  ...FRONTEND_GENERATE_CHOICES,
 ] as const;
 
 export type GenerateChoice = (typeof GENERATE_CHOICES)[number];
@@ -71,21 +75,13 @@ export type GeneratePlan =
 export function generateMenuChoices(config: NuadaConfig): GenerateChoice[] {
   const choices: GenerateChoice[] = [];
   if (config.apps.api) {
-    choices.push(
-      'CRUD module',
-      'JWT authentication',
-      'File upload',
-      'Model',
-      'Controller',
-      'Validator',
-      'Adapter',
-    );
+    choices.push(...API_GENERATE_CHOICES);
   }
   if (config.apps.api || config.apps.web || config.apps.mobile) {
     choices.push('HTTP client');
   }
   if (config.apps.web || config.apps.mobile) {
-    choices.push('Page', 'Component', 'Context');
+    choices.push(...FRONTEND_GENERATE_CHOICES);
   }
   return choices;
 }
@@ -224,6 +220,26 @@ async function askApiFields(
   return ok('Fields collected.', fields);
 }
 
+async function askNamedRequiredFields(
+  ask: PromptAsk,
+  question: { name: string; message: string; label: string },
+): Promise<Processor<{ name: string; fields: FieldSpec[] }>> {
+  const name = await askRequiredName(ask, question);
+  if (!name.success || !name.data.data) {
+    return fail(name.data.message);
+  }
+
+  const fields = await askApiFields(ask, true);
+  if (!fields.success || !fields.data.data) {
+    return fail(fields.data.message);
+  }
+
+  return ok('Named fields collected.', {
+    name: name.data.data,
+    fields: fields.data.data,
+  });
+}
+
 async function askFrontendTarget(
   ask: PromptAsk,
   config: NuadaConfig,
@@ -335,22 +351,18 @@ export async function collectGeneratePlan(input: {
   }
 
   if (selected === 'Validator') {
-    const name = await askRequiredName(input.ask, {
+    const named = await askNamedRequiredFields(input.ask, {
       name: 'validatorName',
       message: 'Validator name?',
       label: 'validator name',
     });
-    if (!name.success || !name.data.data) {
-      return fail(name.data.message);
-    }
-    const fields = await askApiFields(input.ask, true);
-    if (!fields.success || !fields.data.data) {
-      return fail(fields.data.message);
+    if (!named.success || !named.data.data) {
+      return fail(named.data.message);
     }
     return ok('Plan collected.', {
       kind: 'validator',
-      name: name.data.data,
-      fields: fields.data.data,
+      name: named.data.data.name,
+      fields: named.data.data.fields,
     });
   }
 
@@ -429,26 +441,21 @@ export async function collectGeneratePlan(input: {
   }
 
   const artifactLabel = selected === 'CRUD module' ? 'module' : 'model';
-  const name = await askRequiredName(input.ask, {
+  const named = await askNamedRequiredFields(input.ask, {
     name: 'artifactName',
     message: `${selected === 'CRUD module' ? 'CRUD module' : 'Model'} name?`,
     label: `${artifactLabel} name`,
   });
-  if (!name.success || !name.data.data) {
-    return fail(name.data.message);
-  }
-
-  const fields = await askApiFields(input.ask, true);
-  if (!fields.success || !fields.data.data) {
-    return fail(fields.data.message);
+  if (!named.success || !named.data.data) {
+    return fail(named.data.message);
   }
 
   if (selected === 'CRUD module') {
     return ok('Plan collected.', {
       kind: 'crud',
       context: context.data.data,
-      name: name.data.data,
-      fields: fields.data.data,
+      name: named.data.data.name,
+      fields: named.data.data.fields,
     });
   }
 
@@ -461,8 +468,8 @@ export async function collectGeneratePlan(input: {
   return ok('Plan collected.', {
     kind: 'model',
     context: context.data.data,
-    name: name.data.data,
-    fields: fields.data.data,
+    name: named.data.data.name,
+    fields: named.data.data.fields,
     isAggregate,
   });
 }
