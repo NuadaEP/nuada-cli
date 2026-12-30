@@ -1,6 +1,6 @@
 # Nuada commands
 
-Use non-interactive flags. Read `nuada.config.json` before choosing a command.
+Use non-interactive flags. Read `nuada.config.json` before choosing a command. Do not run `nuada generate`.
 
 ## Project
 

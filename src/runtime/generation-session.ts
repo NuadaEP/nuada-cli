@@ -60,5 +60,9 @@ export function recordSessionFiles(
 }
 
 export function isMakeOrRecipeCommand(command: string): boolean {
-  return command.startsWith('make:') || command.startsWith('recipe:');
+  return (
+    command.startsWith('make:') ||
+    command.startsWith('recipe:') ||
+    command === 'generate'
+  );
 }

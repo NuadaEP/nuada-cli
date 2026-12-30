@@ -11,6 +11,7 @@ controller → use-case → domain → repository. Domain does not import Expres
 | Request          | Command                                                       |
 | ---------------- | ------------------------------------------------------------- |
 | Create a project | `nuada new <name> --yes --full`                               |
+| Human menu       | `nuada generate` (interactive; LLMs must not use this)        |
 | CRUD module      | `nuada recipe:crud <context> <name> <field:type>`             |
 | Model            | `nuada make:model <context> <name> <field:type>`              |
 | JWT auth         | `nuada recipe:auth`                                           |
@@ -24,7 +25,7 @@ controller → use-case → domain → repository. Domain does not import Expres
 
 - Express controllers, Prisma models, pages, or components when a `nuada make:*` exists
 - API paths outside `apps/api/src/context/`
-- Interactive prompts; pass `--yes` and answer flags
+- Interactive prompts, including `nuada generate`; pass `--yes` and answer flags
 - npm publish unless asked
 
 ## Links

@@ -1,6 +1,6 @@
 # LLM command table
 
-Pass `--yes` and answer flags. Do not start interactive prompts. `--help` prints flags for a command.
+Pass `--yes` and answer flags. Do not start interactive prompts. Do not run `nuada generate`. `--help` prints flags for a command.
 
 `make:*` and `recipe:*` accept `--dry-run` and `--json`.
 

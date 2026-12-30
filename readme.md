@@ -47,10 +47,11 @@ Web: `--next` (default) or `--react`.
 
 ### Commands
 
-Run `make:*` and `recipe:*` from the generated project root.
+Run `nuada generate` from the generated project root to pick what to create from a menu. Run `make:*` and `recipe:*` from the generated project root.
 
 | Request         | Command                                           |
 | --------------- | ------------------------------------------------- |
+| Guided menu     | `nuada generate`                                  |
 | CRUD module     | `nuada recipe:crud billing invoice amount:number` |
 | JWT auth        | `nuada recipe:auth`                               |
 | Upload          | `nuada recipe:upload`                             |

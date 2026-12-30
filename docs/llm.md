@@ -15,7 +15,7 @@ Use the CLI. Do not recreate generated folders, controllers, Prisma models, page
 
 ### Run commands
 
-Pass `--yes` and the answer flags. Do not start interactive prompts.
+Pass `--yes` and the answer flags. Do not start interactive prompts. Do not run `nuada generate`; that menu is for humans.
 
 Prefer `--dry-run --json` when you need the file list and diff without writing.
 
@@ -55,4 +55,4 @@ Exact flags: [docs/llm/commands.md](llm/commands.md).
 
 Use a CLI. Não recrie pastas, controllers, models Prisma, páginas ou componentes gerados.
 
-Leia `nuada.config.json`, `nuada.manifest.json` e `AGENTS.md`. Passe `--yes`. Prefira `--dry-run --json` para ver o diff. Depois do comando, leia `docs/llm/last-delta.md`. Se falhar, a mensagem traz `Next:` e um exemplo.
+Leia `nuada.config.json`, `nuada.manifest.json` e `AGENTS.md`. Passe `--yes`. Não rode `nuada generate`; esse menu é para humanos. Prefira `--dry-run --json` para ver o diff. Depois do comando, leia `docs/llm/last-delta.md`. Se falhar, a mensagem traz `Next:` e um exemplo.

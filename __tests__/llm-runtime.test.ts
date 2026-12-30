@@ -86,6 +86,9 @@ describe('llm runtime helpers', () => {
     );
     beginGenerationSession(['make:model', '--json']);
     expect(getGenerationSession().json).toBe(true);
+    beginGenerationSession(['generate', '--dry-run']);
+    expect(getGenerationSession().command).toBe('generate');
+    expect(getGenerationSession().dryRun).toBe(true);
     recordCommandResult(false, 'nope');
     recordSessionFiles(['a.ts'], [{ path: 'a.ts', status: 'created', diff: '' }]);
     expect(getGenerationSession().files).toEqual(['a.ts']);

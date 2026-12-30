@@ -6,6 +6,7 @@ export * from './frontend-target';
 export * from './frontend-types';
 export * from './generate-frontend';
 export * from './generate-new-project';
+export * from './run-generate';
 export * from './new-actions';
 export * from './prisma';
 export * from './template-props';
