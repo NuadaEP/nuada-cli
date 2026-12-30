@@ -47,6 +47,7 @@ export interface NuadaConfig {
   auth?: AuthMode;
   oauthStrategies?: string[];
   authTtlMinutes?: number;
+  rsa?: boolean;
   webFramework?: WebFramework;
   httpClient?: HttpClient;
   contexts: string[];

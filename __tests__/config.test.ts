@@ -12,6 +12,12 @@ describe('nuada.config.json', () => {
     expect(result.success).toBe(true);
   });
 
+  it('rejects a non-boolean rsa flag', () => {
+    const config = createDefaultConfig('demo') as { rsa?: unknown };
+    config.rsa = 'yes';
+    expect(validateNuadaConfig(config).success).toBe(false);
+  });
+
   it('rejects a mismatched slice and apps map', () => {
     const config = createDefaultConfig('demo');
     config.apps.mobile = false;

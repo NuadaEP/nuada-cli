@@ -17,7 +17,28 @@ describe('new command flags', () => {
       auth: 'jwt',
       webFramework: 'next',
       httpClient: 'fetch',
+      rsa: false,
     });
+  });
+
+  it('honors --rsa and rejects rsa flags without api', () => {
+    const enabled = resolveNewConfig(
+      'acme',
+      readNewCommandFlags({ yes: true, rsa: true }),
+    );
+    expect(enabled.data.data?.rsa).toBe(true);
+
+    const rejected = resolveNewConfig(
+      'site',
+      readNewCommandFlags({ yes: true, 'web-only': true, rsa: true }),
+    );
+    expect(rejected.success).toBe(false);
+
+    const disabled = resolveNewConfig(
+      'acme',
+      readNewCommandFlags({ yes: true, 'no-rsa': true }),
+    );
+    expect(disabled.data.data?.rsa).toBe(false);
   });
 
   it('honors slice and framework flags', () => {

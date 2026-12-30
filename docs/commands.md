@@ -22,9 +22,13 @@ Slice flags: `--full` (default), `--api-only`, `--web-only`, `--mobile-only`, `-
 
 Web: `--next` (default) or `--react`.
 
-API setup: `--database postgresql|mysql|sqlite|sqlserver|mongodb|cockroachdb`, `--protocol rest|graphql`, `--auth jwt|oauth|none`, `--oauth:<strategy>`, `--ttl <minutes>`.
+API setup: `--database postgresql|mysql|sqlite|sqlserver|mongodb|cockroachdb`, `--protocol rest|graphql`, `--auth jwt|oauth|none`, `--oauth:<strategy>`, `--ttl <minutes>`, `--rsa` or `--no-rsa`.
 
-`--yes` skips prompts and uses defaults for missing answers.
+`--yes` skips prompts and uses defaults for missing answers. The RSA default is off, so `--yes` keeps HMAC JWT (`JWT_SECRET`) unless you pass `--rsa`.
+
+Interactive `nuada new` asks whether to configure RSA when the slice includes the API. Answer `yes` to generate `apps/api/keys/private.pem` and `apps/api/keys/public.pem` and sign JWTs with RS256. Answer `no` to skip RSA.
+
+Generated API apps enable Helmet, CORS, and a rate limiter in `apps/api/src/app.ts`. Tune `CORS_ORIGIN`, `RATE_LIMIT_WINDOW_MS`, and `RATE_LIMIT_MAX` in `.env`.
 
 The command writes `nuada.config.json`, `nuada.manifest.json`, skills, CI, and the quality gate.
 
@@ -79,9 +83,13 @@ Flags de recorte: `--full` (padrão), `--api-only`, `--web-only`, `--mobile-only
 
 Web: `--next` (padrão) ou `--react`.
 
-Setup da API: `--database`, `--protocol`, `--auth`, `--oauth:<strategy>`, `--ttl`.
+Setup da API: `--database`, `--protocol`, `--auth`, `--oauth:<strategy>`, `--ttl`, `--rsa` ou `--no-rsa`.
 
-`--yes` pula as perguntas e usa os padrões. `--help` mostra as flags do comando.
+`--yes` pula as perguntas e usa os padrões. O padrão de RSA é desligado: `--yes` mantém JWT HMAC (`JWT_SECRET`), a menos que você passe `--rsa`.
+
+No modo interativo, `nuada new` pergunta se deve configurar RSA quando o recorte inclui a API. Responda `yes` para gerar as chaves e assinar JWT com RS256. Responda `no` para pular RSA.
+
+A API gerada liga Helmet, CORS e um rate limiter em `apps/api/src/app.ts`.
 
 O comando grava `nuada.config.json`, `nuada.manifest.json`, skills, CI e o quality gate.
 

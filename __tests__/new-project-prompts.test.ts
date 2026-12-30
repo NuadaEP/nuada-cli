@@ -16,6 +16,7 @@ describe('nuada new prompts', () => {
       protocol: 'rest',
       auth: 'jwt',
       webFramework: 'next',
+      rsa: false,
     });
   });
 
@@ -25,6 +26,7 @@ describe('nuada new prompts', () => {
       database: 'sqlite',
       protocol: 'graphql',
       auth: 'none',
+      rsa: 'yes',
     };
 
     const result = await collectNewProjectConfig({
@@ -40,6 +42,7 @@ describe('nuada new prompts', () => {
       database: 'sqlite',
       protocol: 'graphql',
       auth: 'none',
+      rsa: true,
     });
     expect(result.data.data?.webFramework).toBeUndefined();
   });
@@ -60,5 +63,44 @@ describe('nuada new prompts', () => {
     expect(asked).toEqual(['webFramework', 'protocol']);
     expect(result.data.data?.protocol).toBe('graphql');
     expect(result.data.data?.webFramework).toBe('next');
+    expect(asked).not.toContain('rsa');
+  });
+
+  it('asks whether to configure rsa and honors a no answer', async () => {
+    const asked: string[] = [];
+    const result = await collectNewProjectConfig({
+      projectName: 'api',
+      flags: readNewCommandFlags({ 'api-only': true, database: 'sqlite' }),
+      ask: async (question) => {
+        asked.push(question.name);
+        return question.name === 'rsa' ? 'no' : question.defaultValue;
+      },
+      askText: async (question) => question.defaultValue,
+    });
+
+    expect(result.success).toBe(true);
+    expect(asked).toContain('rsa');
+    expect(result.data.data?.rsa).toBe(false);
+  });
+
+  it('skips the rsa prompt when --rsa is set', async () => {
+    const asked: string[] = [];
+    const result = await collectNewProjectConfig({
+      projectName: 'api',
+      flags: readNewCommandFlags({
+        'api-only': true,
+        database: 'sqlite',
+        rsa: true,
+      }),
+      ask: async (question) => {
+        asked.push(question.name);
+        return question.defaultValue;
+      },
+      askText: async (question) => question.defaultValue,
+    });
+
+    expect(result.success).toBe(true);
+    expect(asked).not.toContain('rsa');
+    expect(result.data.data?.rsa).toBe(true);
   });
 });

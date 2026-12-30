@@ -9,5 +9,6 @@ export * from './generate-new-project';
 export * from './run-generate';
 export * from './new-actions';
 export * from './prisma';
+export * from './rsa-keys';
 export * from './template-props';
 export * from './versions';

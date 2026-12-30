@@ -178,6 +178,11 @@ function apiActions(props: TemplateProps): Action[] {
     file('new/api/main.ts.ejs', 'apps/api/src/main.ts', props),
     file('new/api/app.ts.ejs', 'apps/api/src/app.ts', props),
     file('new/api/shared/env.ts.ejs', 'apps/api/src/shared/env.ts', props),
+    file(
+      'new/api/shared/http/rate-limit.ts.ejs',
+      'apps/api/src/shared/http/rate-limit.ts',
+      props,
+    ),
     file('new/api/shared/errors.ts.ejs', 'apps/api/src/shared/errors.ts', props),
     file(
       'new/api/shared/http/validate.ts.ejs',

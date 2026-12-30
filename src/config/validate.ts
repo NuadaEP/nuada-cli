@@ -89,6 +89,10 @@ export function validateNuadaConfig(input: unknown): Processor<NuadaConfig> {
     return fail('authTtlMinutes must be a positive number.');
   }
 
+  if (input.rsa !== undefined && typeof input.rsa !== 'boolean') {
+    return fail('rsa must be a boolean.');
+  }
+
   if (
     input.oauthStrategies !== undefined &&
     (!Array.isArray(input.oauthStrategies) ||

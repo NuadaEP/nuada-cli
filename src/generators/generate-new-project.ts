@@ -9,6 +9,7 @@ import { fail, ok, type Processor } from '../shared/domain';
 import { teach } from '../runtime/teach';
 import { installProjectSupport } from '../support/install-project-support';
 import { buildNewProjectActions } from './new-actions';
+import { writeRsaKeyPair } from './rsa-keys';
 
 export async function generateNewProject(
   config: NuadaConfig,
@@ -65,6 +66,10 @@ export async function generateNewProject(
         'utf8',
       );
     }
+  }
+
+  if (nextConfig.apps.api && nextConfig.rsa) {
+    writeRsaKeyPair(path.join(projectRoot, 'apps/api'));
   }
 
   rebuildManifest(projectRoot);

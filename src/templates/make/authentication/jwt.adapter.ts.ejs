@@ -7,11 +7,24 @@ export interface JwtPayload {
 }
 
 export function signJwt(payload: JwtPayload): string {
+<% if (props.rsa) { %>
+  return jwt.sign(payload, env.jwtPrivateKey, {
+    algorithm: 'RS256',
+    expiresIn: `${env.authTtlMinutes}m`,
+  });
+<% } else { %>
   return jwt.sign(payload, env.jwtSecret, {
     expiresIn: `${env.authTtlMinutes}m`,
   });
+<% } %>
 }
 
 export function verifyJwt(token: string): JwtPayload {
+<% if (props.rsa) { %>
+  return jwt.verify(token, env.jwtPublicKey, {
+    algorithms: ['RS256'],
+  }) as JwtPayload;
+<% } else { %>
   return jwt.verify(token, env.jwtSecret) as JwtPayload;
+<% } %>
 }

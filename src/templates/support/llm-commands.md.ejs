@@ -6,7 +6,7 @@ Read `nuada.config.json` and `nuada.manifest.json` first. Pass `--yes` and answe
 
 | Intent | Command | Flags | Precondition |
 | --- | --- | --- | --- |
-| Create project | `nuada new <name>` | `--yes`, slice, `--next`/`--react`, `--database`, `--protocol`, `--auth` | No `nuada.config.json` |
+| Create project | `nuada new <name>` | `--yes`, slice, `--next`/`--react`, `--database`, `--protocol`, `--auth`, `--rsa`/`--no-rsa` | No `nuada.config.json` |
 <% if (props.apps.api) { %>| CRUD recipe | `nuada recipe:crud <context> <name> <field:type>` | field list; `--dry-run`, `--json` | `apps.api` |
 | Auth recipe | `nuada recipe:auth` | `--dry-run`, `--json` | `apps.api` |
 | Upload recipe | `nuada recipe:upload` | `--dry-run`, `--json` | `apps.api` |

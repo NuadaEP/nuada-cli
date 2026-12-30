@@ -5,6 +5,7 @@ import {
   DEFAULT_DATABASE,
   DEFAULT_HTTP_CLIENT,
   DEFAULT_PROTOCOL,
+  DEFAULT_RSA,
   DEFAULT_WEB_FRAMEWORK,
   HTTP_CLIENTS,
   type NuadaConfig,
@@ -27,6 +28,7 @@ export interface NewCommandFlags {
   oauth: string[];
   ttl?: number;
   http?: string;
+  rsa?: boolean;
 }
 
 function asString(value: unknown): string | undefined {
@@ -41,6 +43,22 @@ function asNumber(value: unknown): number | undefined {
   if (typeof value === 'string' && value.trim() !== '') {
     const parsed = Number(value);
     return Number.isFinite(parsed) ? parsed : undefined;
+  }
+
+  return undefined;
+}
+
+function asOptionalBoolean(value: unknown, negated: unknown): boolean | undefined {
+  if (negated === true || negated === 'true') {
+    return false;
+  }
+
+  if (value === true || value === 'true' || value === 'yes') {
+    return true;
+  }
+
+  if (value === false || value === 'false' || value === 'no') {
+    return false;
   }
 
   return undefined;
@@ -77,6 +95,7 @@ export function readNewCommandFlags(options: Record<string, unknown>): NewComman
     oauth: collectOauth(options),
     ttl: asNumber(options.ttl),
     http: asString(options.http),
+    rsa: asOptionalBoolean(options.rsa, options['no-rsa'] ?? options.noRsa),
   };
 }
 
@@ -163,6 +182,15 @@ export function resolveNewConfig(
     config.authTtlMinutes = flags.ttl;
   } else if (config.apps.api) {
     config.authTtlMinutes = DEFAULT_AUTH_TTL_MINUTES;
+  }
+
+  if (flags.rsa !== undefined) {
+    if (!config.apps.api) {
+      return fail('--rsa requires a slice that includes api.');
+    }
+    config.rsa = flags.rsa;
+  } else if (config.apps.api) {
+    config.rsa = DEFAULT_RSA;
   }
 
   if (flags.http) {

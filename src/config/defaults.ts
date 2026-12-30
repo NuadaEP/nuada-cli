@@ -15,6 +15,7 @@ export const DEFAULT_DATABASE: Database = 'postgresql';
 export const DEFAULT_PROTOCOL: Protocol = 'rest';
 export const DEFAULT_AUTH: AuthMode = 'jwt';
 export const DEFAULT_AUTH_TTL_MINUTES = 60;
+export const DEFAULT_RSA = false;
 export const DEFAULT_WEB_FRAMEWORK: WebFramework = 'next';
 export const DEFAULT_HTTP_CLIENT: HttpClient = 'fetch';
 
@@ -37,6 +38,7 @@ export function createDefaultConfig(
     config.protocol = DEFAULT_PROTOCOL;
     config.auth = DEFAULT_AUTH;
     config.authTtlMinutes = DEFAULT_AUTH_TTL_MINUTES;
+    config.rsa = DEFAULT_RSA;
   }
 
   if (apps.web) {

@@ -23,6 +23,7 @@ const COMMAND_HELP: Record<string, string[]> = {
     '  --oauth:<strategy>',
     '  --ttl <minutes>',
     '  --http fetch|axios',
+    '  --rsa | --no-rsa              RSA JWT keys (default: no)',
   ],
   'make:adapter': [
     'Usage: nuada make:adapter <name> [--yes] [--context <bounded-context>|shared]',

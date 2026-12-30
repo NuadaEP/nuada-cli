@@ -43,7 +43,7 @@ Slice flags: `--full` (default), `--api-only`, `--web-only`, `--mobile-only`, `-
 
 Web: `--next` (default) or `--react`.
 
-`nuada new` writes `nuada.config.json`, `nuada.manifest.json`, skills, CI, and the quality gate. The sample context shows Result, Zod, BaseRepository, and a Tailwind or NativeWind screen.
+`nuada new` writes `nuada.config.json`, `nuada.manifest.json`, skills, CI, and the quality gate. Generated APIs enable Helmet, CORS, and a rate limiter. Interactive setup asks whether to configure RSA; `--yes` leaves RSA off unless you pass `--rsa`. The sample context shows Result, Zod, BaseRepository, and a Tailwind or NativeWind screen.
 
 ### Commands
 
@@ -97,7 +97,7 @@ Instale a partir deste repositório com `pnpm install`, `pnpm build` e `pnpm lin
 nuada new my-app --yes --full
 ```
 
-Sem flag de recorte, `nuada new` equivale a `--full`. O padrão do web é Next.js. Use `make:*` e `recipe:*` para criar estrutura. Não publique no npm a menos que peçam. Não migramos projetos v1 automaticamente; veja [docs/migration-v1.md](docs/migration-v1.md).
+Sem flag de recorte, `nuada new` equivale a `--full`. O padrão do web é Next.js. A API gerada inclui Helmet, CORS e rate limiter. O setup interativo pergunta se deve configurar RSA; `--yes` deixa RSA desligado, salvo `--rsa`. Use `make:*` e `recipe:*` para criar estrutura. Não publique no npm a menos que peçam. Não migramos projetos v1 automaticamente; veja [docs/migration-v1.md](docs/migration-v1.md).
 
 ## License
 

@@ -30,7 +30,12 @@ export function authMiddleware(
   }
 
   try {
-    const payload = jwt.verify(header.slice('Bearer '.length), env.jwtSecret);
+    const token = header.slice('Bearer '.length);
+<% if (props.rsa) { %>
+    const payload = jwt.verify(token, env.jwtPublicKey, { algorithms: ['RS256'] });
+<% } else { %>
+    const payload = jwt.verify(token, env.jwtSecret);
+<% } %>
     (request as Request & { user?: unknown }).user = payload;
     next();
   } catch {
